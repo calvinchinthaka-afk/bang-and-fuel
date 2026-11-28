@@ -6,7 +6,7 @@ _Last updated 28 November 2026_
 
 - **Built, not live.** It's a static Astro 7 + Tailwind 4 site, and `npm run build` passes (15 pages).
 - **Checked** at mobile and desktop widths with no console errors.
-- **Not deployed**, with no git repo and no domain yet.
+- **Live on GitHub Pages** at https://calvinchinthaka-afk.github.io/bang-and-fuel/. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. There's no custom domain yet: when there is one, set `SITE_URL` to it and delete `BASE_PATH` in `.github/workflows/deploy.yml`.
 - **Placeholder content:** every image, the brand red (`#e1261c`), the text logo, the two example episodes, the address, the socials and the prices.
 - **Untested:** the forms (Formspree), Shopify checkout and GA4, because none of their keys are set.
 - **Brief:** the "Bang and Fuel" tab of the Claude Doc https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
@@ -64,8 +64,8 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 
 ## Next steps
 
-1. Make a git repo and push it to GitHub.
-2. Deploy to Cloudflare Pages (recommended) or GitHub Pages, following the README.
+1. ~~Make a git repo and deploy it~~ (done 28 November 2026, on GitHub Pages).
+2. Buy the domain and point it at GitHub Pages (repo → Settings → Pages → Custom domain), then update the workflow as described above.
 3. Put in the real content as it arrives.
 4. Set up Formspree, Shopify and GA4, then send a test through each form and checkout.
 5. Publish the drafts by setting `draft: false`. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
