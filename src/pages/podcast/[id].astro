@@ -1,0 +1,74 @@
+---
+import { withBase } from '../../lib/url';
+import { getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EpisodePlayer from '../../components/EpisodePlayer.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { getEpisodes, fmtDate } from '../../lib/content';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const episodes = await getEpisodes();
+  return episodes.map((episode) => ({ params: { id: episode.id }, props: { episode, episodes } }));
+}
+const { episode, episodes } = Astro.props as { episode: CollectionEntry<'episodes'>; episodes: CollectionEntry<'episodes'>[] };
+const d = episode.data;
+const { Content } = await render(episode);
+const more = episodes.filter((e) => e.id !== episode.id).slice(0, 3);
+const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: d.title,
+  episodeNumber: d.number,
+  datePublished: d.date.toISOString().slice(0, 10),
+  description: d.summary,
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+  image: new URL(og.src, Astro.site).toString(),
+  partOfSeries: { '@type': 'PodcastSeries', name: 'Bang and Fuel Podcast', url: new URL(withBase('/podcast'), Astro.site).toString() },
+  ...(d.youtube ? { associatedMedia: { '@type': 'VideoObject', embedUrl: d.youtube, name: d.title, thumbnailUrl: new URL(og.src, Astro.site).toString(), uploadDate: d.date.toISOString().slice(0, 10), description: d.summary } } : {}),
+};
+const links = [
+  d.youtube && { name: 'YouTube', url: d.youtube },
+  d.spotify && { name: 'Spotify', url: d.spotify },
+  d.apple && { name: 'Apple Podcasts', url: d.apple },
+].filter(Boolean) as { name: string; url: string }[];
+---
+
+<Base title={`EP ${String(d.number).padStart(3, '0')}: ${d.title}`} description={d.summary} image={og.src} type="article" schema={schema}>
+  <section class="mx-auto max-w-5xl px-4 pt-10">
+    <a href="/podcast" class="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-red">← All episodes</a>
+    <p class="kicker mt-6">EP {String(d.number).padStart(3, '0')} · {fmtDate(d.date)}{d.duration && ` · ${d.duration}`}</p>
+    <h1 class="mt-4 text-4xl md:text-6xl">{d.title}</h1>
+    <p class="mt-4 text-lg text-white/80">With <strong class="text-white">{d.guest}</strong>{d.car && <> · featuring <strong class="text-white">{d.car}</strong></>}</p>
+    <div class="mt-8"><EpisodePlayer title={d.title} cover={d.cover} youtube={d.youtube} spotify={d.spotify} episode={episode.id} /></div>
+    {links.length > 0 && (
+      <div class="mt-5 flex flex-wrap gap-2">
+        {links.map((l) => <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost !py-2.5">{l.name}</a>)}
+      </div>
+    )}
+  </section>
+
+  <article class="mx-auto max-w-3xl px-4 pt-12">
+    <p class="text-xl text-white/90">{d.summary}</p>
+    <div class="prose-bf mt-8"><Content /></div>
+  </article>
+
+  <section class="mx-auto max-w-5xl px-4 pt-16">
+    <div class="card p-8 md:p-10 grid gap-5 md:grid-cols-[1fr_auto] items-center">
+      <div>
+        <h2 class="text-2xl">Want your car in the studio?</h2>
+        <p class="mt-2 text-muted">Car owners, builders and brands — apply to be a guest.</p>
+      </div>
+      <a href="/podcast#be-a-guest" class="btn btn-red"><span class="on-air"></span>Be a guest</a>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-16">
+      <h2 class="text-2xl">More episodes</h2>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{more.map((e) => <EpisodeCard episode={e} />)}</div>
+    </section>
+  )}
+</Base>

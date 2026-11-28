@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+interface Props { empty?: string }
+const { empty = 'Brand logos coming soon.' } = Astro.props;
+const items = await getCollection('partners');
+---
+
+{items.length ? (
+  <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+    {items.map(({ data }) => (
+      <li class="card grid place-items-center h-24 p-5">
+        <a href={data.url} target="_blank" rel="noopener" class="grid place-items-center w-full h-full">
+          {data.logo
+            ? <Image src={data.logo} alt={data.name} height={56} class="max-h-12 w-auto object-contain grayscale brightness-200 hover:grayscale-0 hover:brightness-100 transition" />
+            : <span class="font-display uppercase text-center">{data.name}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="card p-6 text-muted text-sm">{empty}</p>
+)}

@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getProducts } from '../../lib/content';
+const products = await getProducts();
+---
+
+<Base title="Shop" description="Bang and Fuel merch: tees, shirts and more in the red and white branding. Printed to order and shipped to you.">
+  <PageHeader kicker="Shop" title="Merch" intro="Red and white, worn in the studio. Printed to order, so nothing's wasted." />
+  <section class="mx-auto max-w-6xl px-4 pt-14 grid gap-5 grid-cols-2 lg:grid-cols-3">
+    {products.map((p) => (
+      <a href={`/shop/${p.id}`} class="card group block">
+        <Image src={p.data.images[0].src} alt={p.data.images[0].alt} widths={[300, 600]} sizes="(min-width: 1024px) 360px, 50vw" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition duration-500" />
+        <div class="p-4 md:p-5">
+          <h2 class="text-base md:text-lg group-hover:text-red">{p.data.title}</h2>
+          <p class="mt-1 text-muted">{p.data.price}</p>
+        </div>
+      </a>
+    ))}
+  </section>
+</Base>

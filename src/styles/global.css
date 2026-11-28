@@ -1,0 +1,81 @@
+@import '@fontsource/archivo-black';
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+@theme {
+  /* TODO: set --color-red to the exact hex from the Bang and Fuel logo. */
+  --color-red: #e1261c;
+  --color-ink: #0a0a0b;
+  --color-panel: #141416;
+  --color-line: #2a2a2e;
+  --color-muted: #a1a1aa;
+  --font-display: 'Archivo Black', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-ink); color: #f5f5f4; scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+  ::selection { background: var(--color-red); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; }
+}
+
+@layer components {
+  .kicker {
+    display: inline-flex; align-items: center; gap: .55rem;
+    font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--color-muted);
+  }
+  .kicker::before { content: ''; width: 1.4rem; height: 2px; background: var(--color-red); }
+
+  /* Pulsing red "on air" light */
+  .on-air { position: relative; display: inline-block; width: .6rem; height: .6rem; border-radius: 999px; background: var(--color-red); box-shadow: 0 0 10px var(--color-red); }
+  .on-air::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--color-red); animation: on-air 1.8s ease-out infinite; }
+  @keyframes on-air { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem;
+    padding: .95rem 1.5rem; border-radius: 999px; transition: background .2s, color .2s, transform .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-red { background: var(--color-red); color: #fff; }
+  .btn-red:hover { background: #fff; color: #000; }
+  .btn-red .on-air { background: #fff; box-shadow: 0 0 8px #fff; }
+  .btn-red .on-air::after { background: #fff; }
+  .btn-white { background: #fff; color: #000; }
+  .btn-white:hover { background: var(--color-red); color: #fff; }
+  .btn-ghost { border: 1px solid #ffffff40; color: #fff; }
+  .btn-ghost:hover { border-color: #fff; }
+
+  .card { background: var(--color-panel); border: 1px solid var(--color-line); border-radius: 18px; overflow: hidden; transition: border-color .2s, transform .2s; }
+  a.card:hover { border-color: var(--color-red); transform: translateY(-2px); }
+
+  /* Hexagon ceiling-light pattern, used as a subtle texture */
+  .hex-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='2'%3E%3Cpath d='M28 2 52 16v28L28 58 4 44V16z'/%3E%3Cpath d='M28 58v38'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .prose-bf { color: #d6d3d1; line-height: 1.75; max-width: 68ch; }
+  .prose-bf > * + * { margin-top: 1em; }
+  .prose-bf h2 { font-size: 1.6rem; color: #fff; margin-top: 1.8em; }
+  .prose-bf h3 { font-size: 1.2rem; color: #fff; margin-top: 1.4em; }
+  .prose-bf a { color: #fff; text-decoration: underline; text-decoration-color: var(--color-red); text-underline-offset: 3px; }
+  .prose-bf strong { color: #fff; }
+  .prose-bf ul { list-style: disc; padding-left: 1.3em; }
+  .prose-bf ol { list-style: decimal; padding-left: 1.4em; }
+  .prose-bf li::marker { color: var(--color-red); }
+  .prose-bf blockquote { border-left: 4px solid var(--color-red); background: #e1261c14; padding: .8em 1.1em; border-radius: 0 10px 10px 0; }
+  .prose-bf table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
+  .prose-bf th { text-align: left; color: #fff; border-bottom: 2px solid var(--color-red); padding: .5em .8em; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
+  .prose-bf td { border-bottom: 1px solid var(--color-line); padding: .55em .8em; vertical-align: top; }
+
+  .field { font-weight: 400; text-transform: none; letter-spacing: normal; width: 100%; background: #0f0f11; border: 1px solid var(--color-line); border-radius: 12px; padding: .8rem 1rem; color: #fff; font-size: 1rem; }
+  .field:focus { border-color: var(--color-red); outline: none; box-shadow: 0 0 0 3px #e1261c33; }
+  .label { display: grid; gap: .4rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

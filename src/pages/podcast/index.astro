@@ -1,0 +1,59 @@
+---
+import { withBase } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import EpisodePlayer from '../../components/EpisodePlayer.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { getEpisodes, fmtDate } from '../../lib/content';
+import site from '../../data/site.json';
+
+const episodes = await getEpisodes();
+const [latest, ...rest] = episodes;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastSeries',
+  name: 'Bang and Fuel Podcast',
+  description: 'Car owners, builders and brands in the studio — with their cars in shot.',
+  url: new URL(withBase('/podcast'), Astro.site).toString(),
+  author: { '@type': 'Person', name: site.host },
+};
+---
+
+<Base title="The Bang and Fuel Podcast" description="Car owners, builders and brands in the Bang and Fuel studio, with their cars in shot. Watch on YouTube, listen on Spotify." schema={schema}>
+  <PageHeader kicker="The podcast" title="Bang and Fuel Podcast" intro="Car people, their cars and their stories — filmed with the car in the studio.">
+    <div class="mt-8 flex flex-wrap gap-3">
+      {site.listen.map((l) => <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">{l.name}</a>)}
+      <a href="#be-a-guest" class="btn btn-red"><span class="on-air"></span>Be a guest</a>
+    </div>
+  </PageHeader>
+
+  {latest && (
+    <section class="mx-auto max-w-6xl px-4 pt-16 grid gap-10 lg:grid-cols-[1.4fr_1fr] items-center">
+      <EpisodePlayer title={latest.data.title} cover={latest.data.cover} youtube={latest.data.youtube} spotify={latest.data.spotify} episode={latest.id} />
+      <div>
+        <p class="kicker">Latest · EP {String(latest.data.number).padStart(3, '0')}</p>
+        <h2 class="mt-4 text-3xl">{latest.data.title}</h2>
+        <p class="mt-2 text-sm text-muted">{fmtDate(latest.data.date)} · With {latest.data.guest}{latest.data.car && ` · ${latest.data.car}`}</p>
+        <p class="mt-4 text-white/80">{latest.data.summary}</p>
+        <a href={`/podcast/${latest.id}`} class="btn btn-white mt-6">Show notes & transcript</a>
+      </div>
+    </section>
+  )}
+
+  {rest.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-20">
+      <h2 class="text-3xl">All episodes</h2>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{rest.map((e) => <EpisodeCard episode={e} />)}</div>
+    </section>
+  )}
+
+  <section id="be-a-guest" class="mx-auto max-w-3xl px-4 pt-20 scroll-mt-20">
+    <div class="card p-6 md:p-10">
+      <p class="kicker">Be a guest</p>
+      <h2 class="mt-4 text-3xl">Bring your car. Tell your story.</h2>
+      <p class="mt-2 mb-8 text-muted">For car owners, builders and brands. Tell us about you and your car.</p>
+      <EnquiryForm variant="guest" submitLabel="Apply to be a guest" />
+    </div>
+  </section>
+</Base>

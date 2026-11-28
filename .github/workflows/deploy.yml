@@ -1,0 +1,38 @@
+# Option B: GitHub Pages. Builds and deploys on every push to main.
+# Repo → Settings → Pages → Source: "GitHub Actions". (Using Cloudflare Pages instead? Delete this file.)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
+      # Live at https://<owner>.github.io/<repo>/. With a custom domain, set SITE_URL to it and delete BASE_PATH.
+      SITE_URL: https://${{ github.repository_owner }}.github.io
+      BASE_PATH: /${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v4
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

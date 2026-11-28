@@ -1,0 +1,43 @@
+{
+  "name": "Bang and Fuel",
+  "tagline": "The podcast studio you can drive a car into.",
+  "description": "Bang and Fuel: a podcast and content studio in Chelmsford, Essex, with a drive-in car bay. Studio hire, filming and editing, training days, brand activations and the Bang and Fuel podcast.",
+  "host": "Calvin",
+
+  "formEndpoint": "https://formspree.io/f/YOUR_FORM_ID",
+
+  "address": {
+    "street": "STREET ADDRESS",
+    "locality": "Chelmsford",
+    "region": "Essex",
+    "postcode": "POSTCODE",
+    "country": "GB"
+  },
+  "phone": "",
+  "email": "",
+  "mapUrl": "",
+
+  "heroVideo": "",
+  "walkthroughVideo": "",
+  "videoNote": "heroVideo: short muted MP4 loop in public/video/ (e.g. /video/studio-loop.mp4). walkthroughVideo: a YouTube link to the studio walkthrough or 360 tour.",
+
+  "teamCalvinRacing": "https://teamcalvinracing.pages.dev",
+
+  "listen": [
+    { "name": "YouTube", "url": "https://www.youtube.com/@YOUR_CHANNEL" },
+    { "name": "Spotify", "url": "https://open.spotify.com/show/YOUR_SHOW_ID" },
+    { "name": "Apple Podcasts", "url": "https://podcasts.apple.com/YOUR_SHOW" }
+  ],
+  "socials": [
+    { "name": "Instagram", "url": "https://www.instagram.com/YOUR_HANDLE" },
+    { "name": "YouTube", "url": "https://www.youtube.com/@YOUR_CHANNEL" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@YOUR_HANDLE" },
+    { "name": "Facebook", "url": "https://www.facebook.com/YOUR_PAGE" }
+  ],
+
+  "shopify": {
+    "domain": "",
+    "storefrontAccessToken": "",
+    "note": "From Shopify admin → Sales channels → Buy Button. Leave empty until the shop is live: buttons show 'Coming soon'."
+  }
+}

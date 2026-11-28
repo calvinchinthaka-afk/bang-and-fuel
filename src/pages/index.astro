@@ -1,0 +1,117 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EpisodePlayer from '../components/EpisodePlayer.astro';
+import { getEpisodes, getProducts, fmtDate } from '../lib/content';
+import site from '../data/site.json';
+import hero from '../assets/images/hero-studio.jpg';
+import hire from '../assets/images/doors/hire.jpg';
+import training from '../assets/images/doors/training.jpg';
+import podcast from '../assets/images/doors/podcast.jpg';
+import activations from '../assets/images/doors/activations.jpg';
+
+const [latest] = await getEpisodes();
+const products = (await getProducts()).slice(0, 4);
+const poster = await getImage({ src: hero, width: 1600, format: 'webp' });
+
+// Four doors, one per audience.
+const doors = [
+  { href: '/studio', title: 'Hire the studio', text: 'Podcasts, shoots and content days — drive the car in.', img: hire },
+  { href: '/training', title: 'Run a training day', text: 'Paint, detailing and product courses for your team.', img: training },
+  { href: '/podcast#be-a-guest', title: 'Come on the podcast', text: 'Car owners, builders and brands: bring your car and your story.', img: podcast },
+  { href: '/activations', title: 'Brand activations', text: 'Launches, sales events and content days.', img: activations },
+];
+---
+
+<Base>
+  <section class="relative min-h-[90svh] grid items-end overflow-hidden">
+    <Image src={hero} alt="Inside the Bang and Fuel studio under the hexagon lights" widths={[640, 1024, 1600, 1920]} sizes="100vw"
+      loading="eager" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover" />
+    {site.heroVideo && (
+      <video class="absolute inset-0 w-full h-full object-cover" autoplay muted loop playsinline preload="none" poster={poster.src} data-hero-video aria-hidden="true">
+        <source src={site.heroVideo} type="video/mp4" />
+      </video>
+    )}
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10"></div>
+    <div class="relative mx-auto max-w-6xl w-full px-4 pb-16 md:pb-24">
+      <p class="kicker !text-white/80"><span class="on-air !ml-0"></span>&nbsp;Chelmsford, Essex</p>
+      <h1 class="mt-5 text-5xl sm:text-7xl md:text-8xl max-w-4xl">The studio you can drive a car into.</h1>
+      <p class="mt-6 text-lg md:text-xl max-w-xl text-white/80">Podcast and content studio with a drive-in car bay. Filmed and edited in-house.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="/studio" class="btn btn-red"><span class="on-air"></span>Book the studio</a>
+        <a href="/activations" class="btn btn-ghost">Partner with us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four doors -->
+  <section class="mx-auto max-w-6xl px-4 pt-20" aria-labelledby="doors">
+    <p class="kicker">Where do you want to go?</p>
+    <h2 id="doors" class="mt-4 text-3xl md:text-5xl">Pick your door</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {doors.map((d, i) => (
+        <a href={d.href} class="card group relative block aspect-[16/10] sm:aspect-[3/4]">
+          <Image src={d.img} alt="" widths={[400, 700]} sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6">
+            <span class="font-display text-red text-sm">0{i + 1}</span>
+            <h3 class="mt-2 text-2xl">{d.title}</h3>
+            <p class="mt-2 text-sm text-white/75">{d.text}</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest group-hover:text-red">Go <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Latest episode -->
+  {latest && (
+    <section class="mx-auto max-w-6xl px-4 pt-24 grid gap-10 lg:grid-cols-[1.4fr_1fr] items-center">
+      <EpisodePlayer title={latest.data.title} cover={latest.data.cover} youtube={latest.data.youtube} spotify={latest.data.spotify} episode={latest.id} />
+      <div>
+        <p class="kicker">Latest episode</p>
+        <h2 class="mt-4 text-3xl md:text-4xl">{latest.data.title}</h2>
+        <p class="mt-3 text-sm uppercase tracking-widest text-muted">EP {String(latest.data.number).padStart(3, '0')} · {fmtDate(latest.data.date)}</p>
+        <p class="mt-4 text-white/80">{latest.data.summary}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={`/podcast/${latest.id}`} class="btn btn-white">Show notes</a>
+          <a href="/podcast" class="btn btn-ghost">All episodes</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Merch strip -->
+  {products.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-24">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="kicker">Merch</p>
+          <h2 class="mt-4 text-3xl md:text-5xl">Wear the studio</h2>
+        </div>
+        <a href="/shop" class="text-sm font-bold uppercase tracking-widest hover:text-red">Shop all →</a>
+      </div>
+      <div class="mt-8 flex gap-4 overflow-x-auto snap-x pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-4 md:overflow-visible">
+        {products.map((p) => (
+          <a href={`/shop/${p.id}`} class="card group shrink-0 w-60 md:w-auto snap-start">
+            <Image src={p.data.images[0].src} alt={p.data.images[0].alt} widths={[300, 600]} sizes="(min-width: 768px) 270px, 240px" class="w-full aspect-square object-cover" />
+            <div class="p-4 flex justify-between gap-3">
+              <span class="font-semibold group-hover:text-red">{p.data.title}</span>
+              <span class="text-muted">{p.data.price}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const conn = (navigator as any).connection;
+  const slow = conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType ?? ''));
+  if (v) {
+    if (slow || matchMedia('(prefers-reduced-motion: reduce)').matches) v.remove();
+    else { v.preload = 'auto'; v.load(); v.play().catch(() => {}); }
+  }
+</script>

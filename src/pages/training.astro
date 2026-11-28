@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PackageGrid from '../components/PackageGrid.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Gallery from '../components/Gallery.astro';
+import { getPackages } from '../lib/content';
+import s1 from '../assets/images/training/session-1.jpg';
+import s2 from '../assets/images/training/session-2.jpg';
+import bay from '../assets/images/studio/car-bay.jpg';
+
+const packages = await getPackages('training');
+// TODO: confirm capacities.
+const layouts = [
+  { name: 'Classroom', seats: 'Up to XX', text: 'Rows facing the car — ideal for demos and talks.' },
+  { name: 'Workshop', seats: 'Up to XX', text: 'Hands-on around the car bay, in small groups.' },
+  { name: 'Panel / live show', seats: 'Up to XX + audience', text: 'Podcast set on stage, audience in front.' },
+];
+---
+
+<Base title="Training Days & Workshops in Essex" description="Run paint, detailing and product training days at the Bang and Fuel studio in Chelmsford, Essex — with a car bay, seating layouts and optional filming.">
+  <PageHeader kicker="Training & workshops" title="Teach it with the car in the room" intro="For brands and trainers: paint and detailing courses, product demos, workshops and community sessions." image={s1} imageAlt="A paint training session in the studio">
+    <a href="#enquire" class="btn btn-red mt-8"><span class="on-air"></span>Enquire about a date</a>
+  </PageHeader>
+
+  <section class="mx-auto max-w-6xl px-4 pt-20">
+    <p class="kicker">Capacity & layout</p>
+    <h2 class="mt-4 text-3xl md:text-4xl">Set it up your way</h2>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      {layouts.map((l) => (
+        <div class="card p-6">
+          <h3 class="text-xl">{l.name}</h3>
+          <p class="mt-1 font-display text-red">{l.seats}</p>
+          <p class="mt-3 text-sm text-white/75">{l.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {packages.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-20">
+      <p class="kicker">Packages</p>
+      <h2 class="mt-4 text-3xl md:text-4xl">Training packages</h2>
+      <div class="mt-8"><PackageGrid packages={packages} cta="Enquire" ctaHref="#enquire" /></div>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-6xl px-4 pt-20">
+    <p class="kicker">Past sessions</p>
+    <h2 class="mt-4 text-3xl md:text-4xl mb-8">From the studio floor</h2>
+    <Gallery images={[{ src: s1, alt: 'Paint training session' }, { src: s2, alt: 'Detailing demo' }, { src: bay, alt: 'The car bay set up for training' }]} />
+  </section>
+
+  <section id="enquire" class="mx-auto max-w-3xl px-4 pt-20 scroll-mt-20">
+    <div class="card p-6 md:p-10">
+      <p class="kicker">Enquire</p>
+      <h2 class="mt-4 text-3xl">Plan a training day</h2>
+      <p class="mt-2 mb-8 text-muted">Tell us what you're teaching and roughly how many people.</p>
+      <EnquiryForm variant="training" />
+    </div>
+  </section>
+</Base>

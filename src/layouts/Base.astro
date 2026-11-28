@@ -1,0 +1,102 @@
+---
+import { withBase } from '../lib/url';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  type?: 'website' | 'article';
+}
+
+const { title, description = site.description, image = '/og-default.jpg', schema, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — Podcast & Content Studio, Chelmsford, Essex`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(withBase(image), Astro.site);
+const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+const a = site.address;
+
+// LocalBusiness on every page so Google ties the site to the Chelmsford studio.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': new URL(withBase('/#business'), Astro.site).toString(),
+  name: site.name,
+  description: site.description,
+  url: new URL(withBase('/'), Astro.site).toString(),
+  image: ogImage.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    ...(a.street && !a.street.includes('STREET') ? { streetAddress: a.street } : {}),
+    addressLocality: a.locality,
+    addressRegion: a.region,
+    ...(a.postcode && !a.postcode.includes('POSTCODE') ? { postalCode: a.postcode } : {}),
+    addressCountry: a.country,
+  },
+  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.email ? { email: site.email } : {}),
+  sameAs: site.socials.map((s) => s.url),
+};
+const schemas = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} Journal`} href="/rss.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    {gaId && (
+      <script is:inline define:vars={{ gaId }}>
+        // Google Analytics 4 — skipped if the visitor opted out on /privacy.
+        window.bfTrack = function () {};
+        var optedOut = false;
+        try { optedOut = localStorage.getItem('bf-analytics-optout') === '1'; } catch (e) {}
+        if (!optedOut) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { dataLayer.push(arguments); };
+          gtag('js', new Date());
+          gtag('config', gaId);
+          window.bfTrack = function (name, params) { gtag('event', name, params || {}); };
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+          document.head.appendChild(s);
+        }
+      </script>
+    )}
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-red">Skip to content</a>
+    <Header />
+    <main id="main" class="flex-1"><slot /></main>
+    <Footer />
+    <script>
+      // [data-track="event_name"] clicks are sent to GA4 (if enabled).
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (el) (window as any).bfTrack?.(el.dataset.track, { page: location.pathname, label: el.dataset.label ?? '' });
+      });
+    </script>
+  </body>
+</html>

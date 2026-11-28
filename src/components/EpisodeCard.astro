@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate } from '../lib/content';
+interface Props { episode: CollectionEntry<'episodes'> }
+const { episode } = Astro.props;
+const d = episode.data;
+---
+
+<a href={`/podcast/${episode.id}`} class="card group block">
+  <div class="relative aspect-video overflow-hidden">
+    <Image src={d.cover} alt={d.coverAlt} widths={[400, 800]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+    <span class="absolute top-3 left-3 font-display text-sm bg-red text-white px-2.5 py-1 rounded-full">EP {String(d.number).padStart(3, '0')}</span>
+    {d.duration && <span class="absolute bottom-3 right-3 text-xs font-semibold bg-black/75 px-2 py-1 rounded">{d.duration}</span>}
+  </div>
+  <div class="p-5">
+    <p class="text-xs uppercase tracking-widest text-muted">{fmtDate(d.date)}{d.car && <> · <span class="text-white/80">{d.car}</span></>}</p>
+    <h3 class="mt-2 text-xl group-hover:text-red transition-colors">{d.title}</h3>
+    <p class="mt-2 text-sm text-muted">With {d.guest}</p>
+  </div>
+</a>

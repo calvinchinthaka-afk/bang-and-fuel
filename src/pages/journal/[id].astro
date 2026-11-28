@@ -1,0 +1,70 @@
+---
+import { withBase } from '../../lib/url';
+import { Image, getImage } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getJournal, clusters, fmtDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getJournal();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, posts } }));
+}
+const { post, posts } = Astro.props as { post: CollectionEntry<'journal'>; posts: CollectionEntry<'journal'>[] };
+const d = post.data;
+const { Content } = await render(post);
+const related = [
+  ...posts.filter((p) => p.id !== post.id && p.data.cluster === d.cluster),
+  ...posts.filter((p) => p.id !== post.id && p.data.cluster !== d.cluster),
+].slice(0, 3);
+const ctas = {
+  studio: { title: 'Hire the studio', text: 'Podcast studio with a drive-in car bay in Chelmsford, Essex.', href: '/studio', label: 'See packages' },
+  training: { title: 'Run a training day', text: 'Paint, detailing and product training with the car in the room.', href: '/training', label: 'Plan a session' },
+  activations: { title: 'Plan a brand activation', text: 'Launches, sales events and content days, filmed in-house.', href: '/activations', label: 'Enquire' },
+  podcast: { title: 'Come on the podcast', text: 'Bring your car and your story.', href: '/podcast#be-a-guest', label: 'Apply' },
+}[d.cta];
+const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  image: new URL(og.src, Astro.site).toString(),
+  datePublished: d.date.toISOString(),
+  dateModified: (d.updated ?? d.date).toISOString(),
+  author: { '@type': 'Person', name: d.author },
+  publisher: { '@id': new URL(withBase('/#business'), Astro.site).toString() },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<Base title={d.title} description={d.description} image={og.src} type="article" schema={schema}>
+  <article>
+    <header class="mx-auto max-w-3xl px-4 pt-12">
+      <a href="/journal" class="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-red">← Journal</a>
+      <p class="kicker mt-6">{clusters[d.cluster]}{d.draft && ' · DRAFT (not on the live site)'}</p>
+      <h1 class="mt-4 text-4xl md:text-5xl">{d.title}</h1>
+      <p class="mt-4 text-lg text-white/80">{d.description}</p>
+      <p class="mt-5 text-sm text-muted">By <span class="text-white">{d.author}</span> · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}</p>
+    </header>
+    <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="(min-width: 1152px) 1120px, 100vw" loading="eager" class="mt-8 mx-auto max-w-6xl w-full aspect-[16/8] object-cover md:rounded-2xl" />
+    <div class="mx-auto max-w-3xl px-4 pt-10"><div class="prose-bf text-lg"><Content /></div></div>
+  </article>
+
+  <section class="mx-auto max-w-3xl px-4 pt-14">
+    <div class="card p-8 grid gap-4 border-red">
+      <h2 class="text-2xl">{ctas.title}</h2>
+      <p class="text-white/75">{ctas.text}</p>
+      <a href={ctas.href} class="btn btn-red justify-self-start"><span class="on-air"></span>{ctas.label}</a>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="mx-auto max-w-6xl px-4 pt-14">
+      <h2 class="text-2xl">Keep reading</h2>
+      <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        {related.map((r) => <li><a href={`/journal/${r.id}`} class="card block p-5 h-full"><p class="text-xs uppercase tracking-widest text-muted">{clusters[r.data.cluster]}</p><p class="mt-2 font-display uppercase">{r.data.title}</p></a></li>)}
+      </ul>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getJournal, clusters, fmtDate } from '../../lib/content';
+
+const posts = await getJournal();
+const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluster === c));
+---
+
+<Base title="Journal" description="Podcasting guides, filming cars, studio hire advice and brand activation ideas from the Bang and Fuel studio in Essex.">
+  <PageHeader kicker="Journal" title="From the studio" intro="Guides on podcasting, filming cars and running great events — from real days in the studio." />
+  {posts.length === 0 ? <p class="mx-auto max-w-6xl px-4 pt-12 text-muted">First articles coming soon.</p> : used.map((c) => (
+    <section class="mx-auto max-w-6xl px-4 pt-14">
+      <h2 class="text-2xl md:text-3xl">{clusters[c]}</h2>
+      <ul class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {posts.filter((p) => p.data.cluster === c).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar)).map((p) => (
+          <li><a href={`/journal/${p.id}`} class="card group block h-full">
+            <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 800]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="w-full aspect-video object-cover" />
+            <div class="p-5">
+              <p class="text-xs uppercase tracking-widest text-muted">{p.data.pillar && <span class="text-red">Guide · </span>}{fmtDate(p.data.date)}{p.data.draft && <span class="ml-2 text-red">DRAFT</span>}</p>
+              <h3 class="mt-2 text-lg group-hover:text-red">{p.data.title}</h3>
+              <p class="mt-2 text-sm text-muted">{p.data.description}</p>
+            </div>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

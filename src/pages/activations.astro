@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import PackageGrid from '../components/PackageGrid.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import LogoGrid from '../components/LogoGrid.astro';
+import { getPackages } from '../lib/content';
+import launch from '../assets/images/activations/launch.jpg';
+import set from '../assets/images/studio/set.jpg';
+
+const packages = await getPackages('activation');
+const uses = [
+  { title: 'Product launches', text: 'Reveal a product with the car, the lights and an audience — filmed for social on the day.' },
+  { title: 'Sales events', text: 'Invite customers into the studio for demos, offers and a show they will talk about.' },
+  { title: 'Content days', text: 'Talk about your cars and products on the podcast set and leave with edited content.' },
+  { title: 'Talks & demos', text: 'Host experts and live demos with the car bay as your stage.' },
+];
+---
+
+<Base title="Brand Activations & Product Launches" description="Use the Bang and Fuel studio for automotive product launches, sales events, content days and brand activations in Chelmsford, Essex.">
+  <PageHeader kicker="Brand activations" title="Put your brand in the studio" intro="Sponsors and brands use the space to talk about their cars and products, launch, sell and create — all filmed in-house." image={launch} imageAlt="A product launch in the Bang and Fuel studio">
+    <a href="#enquire" class="btn btn-red mt-8"><span class="on-air"></span>Plan an activation</a>
+  </PageHeader>
+
+  <section class="mx-auto max-w-6xl px-4 pt-20 grid gap-4 sm:grid-cols-2">
+    {uses.map((u, i) => (
+      <article class="card p-7">
+        <span class="font-display text-red">0{i + 1}</span>
+        <h2 class="mt-3 text-2xl">{u.title}</h2>
+        <p class="mt-3 text-white/75">{u.text}</p>
+      </article>
+    ))}
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-20">
+    <p class="kicker">Example packages</p>
+    <h2 class="mt-4 text-3xl md:text-4xl">How it can work</h2>
+    <div class="mt-8"><PackageGrid packages={packages} cta="Enquire" ctaHref="#enquire" /></div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-20">
+    <p class="kicker">Brands we've worked with</p>
+    <div class="mt-6"><LogoGrid empty="Brand logos will appear here once added to src/content/partners." /></div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-20 grid gap-10 md:grid-cols-[1fr_1.2fr] items-start">
+    <Image src={set} alt="The podcast set ready for a brand session" widths={[500, 900]} sizes="(min-width: 768px) 45vw, 100vw" class="rounded-2xl w-full aspect-[4/3] object-cover md:sticky md:top-24" />
+    <div id="enquire" class="card p-6 md:p-10 scroll-mt-20">
+      <p class="kicker">Enquire</p>
+      <h2 class="mt-4 text-3xl">Let's plan it</h2>
+      <p class="mt-2 mb-8 text-muted">Tell us about your brand and what you'd like to do.</p>
+      <EnquiryForm variant="activation" />
+    </div>
+  </section>
+</Base>

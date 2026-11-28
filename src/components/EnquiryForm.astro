@@ -1,0 +1,167 @@
+---
+// One form, five variants. All post to Formspree (set formEndpoint in src/data/site.json).
+// On success it sends a GA4 event: studio_enquiry, training_enquiry, guest_application or activation_enquiry.
+import site from '../data/site.json';
+
+type Variant = 'studio' | 'training' | 'guest' | 'activation' | 'general';
+interface Props { variant: Variant; packages?: string[]; submitLabel?: string }
+const { variant, packages = [], submitLabel = 'Send enquiry' } = Astro.props;
+
+const meta: Record<Variant, { subject: string; event: string }> = {
+  studio: { subject: 'Studio hire enquiry', event: 'studio_enquiry' },
+  training: { subject: 'Training enquiry', event: 'training_enquiry' },
+  guest: { subject: 'Podcast guest application', event: 'guest_application' },
+  activation: { subject: 'Brand activation enquiry', event: 'activation_enquiry' },
+  general: { subject: 'Booking enquiry', event: 'studio_enquiry' },
+};
+// For the general form, the event follows the booking type picked.
+const bookingTypes = [
+  ['Studio hire', 'studio_enquiry'],
+  ['Training day / workshop', 'training_enquiry'],
+  ['Come on the podcast', 'guest_application'],
+  ['Brand activation', 'activation_enquiry'],
+  ['Something else', 'general_enquiry'],
+];
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<form action={site.formEndpoint} method="POST" class="grid gap-5" data-enquiry data-event={meta[variant].event}>
+  <input type="hidden" name="_subject" value={`${meta[variant].subject} — Bang and Fuel`} />
+  <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
+
+  {variant === 'general' && (
+    <label class="label">Booking type
+      <select class="field" name="booking_type" data-booking-type>
+        {bookingTypes.map(([t, ev]) => <option value={t} data-event={ev}>{t}</option>)}
+      </select>
+    </label>
+  )}
+
+  {variant === 'studio' && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="label">Package
+        <select class="field" name="package">
+          {packages.map((p) => <option>{p}</option>)}
+          <option>Not sure yet</option>
+        </select>
+      </label>
+      <label class="label">Project type
+        <select class="field" name="project_type">
+          <option>Podcast</option><option>Video shoot</option><option>Photo shoot</option><option>Livestream</option><option>Other creative project</option>
+        </select>
+      </label>
+    </div>
+  )}
+
+  {variant === 'training' && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="label">Session type
+        <select class="field" name="session_type">
+          <option>Paint training</option><option>Detailing course</option><option>Product demo</option><option>Workshop</option><option>Community session</option>
+        </select>
+      </label>
+      <label class="label">Group size
+        <input class="field" type="number" min="1" name="group_size" inputmode="numeric" />
+      </label>
+    </div>
+  )}
+
+  {variant === 'activation' && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="label">Brand / company
+        <input class="field" name="company" required autocomplete="organization" />
+      </label>
+      <label class="label">What are you planning?
+        <select class="field" name="activation_type">
+          <option>Product launch</option><option>Sales event</option><option>Content day</option><option>Training / demo</option><option>Something else</option>
+        </select>
+      </label>
+    </div>
+  )}
+
+  {variant === 'guest' && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="label">You are a…
+        <select class="field" name="guest_type">
+          <option>Car owner</option><option>Builder / garage</option><option>Brand</option><option>Other</option>
+        </select>
+      </label>
+      <label class="label">Your car (make, model, year)
+        <input class="field" name="car" />
+      </label>
+      <label class="label sm:col-span-2">Instagram / TikTok handle
+        <input class="field" name="social_handle" placeholder="@" />
+      </label>
+    </div>
+  )}
+
+  {variant !== 'guest' && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="label">Preferred date
+        <input class="field" type="date" name="date" min={today} />
+      </label>
+      {(variant === 'studio' || variant === 'general') ? (
+        <label class="label">Bringing a car?
+          <select class="field" name="bringing_car"><option>No</option><option>Yes</option><option>Not sure</option></select>
+        </label>
+      ) : <span class="hidden sm:block"></span>}
+    </div>
+  )}
+
+  {(variant === 'studio' || variant === 'general') && (
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="label">Car (if bringing one)
+        <input class="field" name="car" placeholder="Make and model" />
+      </label>
+      <label class="label">Crew size
+        <input class="field" type="number" min="1" name="crew_size" inputmode="numeric" />
+      </label>
+    </div>
+  )}
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="label">Name <input class="field" name="name" required autocomplete="name" /></label>
+    <label class="label">Email <input class="field" type="email" name="email" required autocomplete="email" /></label>
+    <label class="label sm:col-span-2">Phone (optional) <input class="field" type="tel" name="phone" autocomplete="tel" /></label>
+  </div>
+
+  <label class="label">{variant === 'guest' ? 'Why would you be a great guest?' : 'Tell us more'}
+    <textarea class="field min-h-32 font-normal normal-case tracking-normal" name="message" required></textarea>
+  </label>
+
+  <button type="submit" class="btn btn-red justify-self-start"><span class="on-air"></span>{submitLabel}</button>
+  <p class="text-sm" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  // /book?type=training etc. preselects the booking type on the general form.
+  const pre = new URLSearchParams(location.search).get('type');
+  const map: Record<string, string> = { studio: 'Studio hire', training: 'Training day / workshop', podcast: 'Come on the podcast', activations: 'Brand activation' };
+  const sel = document.querySelector<HTMLSelectElement>('[data-booking-type]');
+  if (sel && pre && map[pre]) sel.value = map[pre];
+
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error();
+        const typeSel = form.querySelector<HTMLSelectElement>('[data-booking-type]');
+        const ev = typeSel?.selectedOptions[0]?.dataset.event ?? form.dataset.event!;
+        (window as any).bfTrack?.(ev, { page: location.pathname });
+        form.reset();
+        status.textContent = "Thanks — we've got it and will be in touch soon.";
+        status.className = 'text-sm text-white';
+      } catch {
+        status.textContent = 'Something went wrong. Please try again, or message us on Instagram.';
+        status.className = 'text-sm text-red';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>

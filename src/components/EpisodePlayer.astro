@@ -1,0 +1,53 @@
+---
+// Click-to-play player: shows the cover until pressed, then loads YouTube (or Spotify).
+// Fast to load, and every press is tracked as an `episode_play` event.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { title: string; cover: ImageMetadata; youtube?: string; spotify?: string; episode?: string }
+const { title, cover, youtube, spotify, episode = title } = Astro.props;
+
+const ytId = (() => {
+  if (!youtube) return null;
+  try {
+    const u = new URL(youtube);
+    if (u.hostname === 'youtu.be') return u.pathname.slice(1);
+    return u.searchParams.get('v') ?? u.pathname.split('/').filter(Boolean).pop() ?? null;
+  } catch { return null; }
+})();
+const spotifyEmbed = spotify ? spotify.replace('open.spotify.com/', 'open.spotify.com/embed/') : null;
+const src = ytId && !ytId.includes('VIDEO_ID')
+  ? `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`
+  : spotifyEmbed && !spotifyEmbed.includes('EPISODE_ID') ? spotifyEmbed : null;
+const isSpotify = !!src && src.includes('spotify');
+const poster = await getImage({ src: cover, width: 1280, format: 'webp' });
+---
+
+<div class:list={['card relative w-full', isSpotify ? 'aspect-[16/9] sm:aspect-[21/9]' : 'aspect-video']} data-player data-src={src} data-episode={episode}>
+  <img src={poster.src} alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" decoding="async" />
+  <div class="absolute inset-0 bg-black/45"></div>
+  {src ? (
+    <button type="button" class="absolute inset-0 grid place-items-center group" aria-label={`Play: ${title}`}>
+      <span class="grid place-items-center w-20 h-20 rounded-full bg-red text-white shadow-[0_0_40px_#e1261c99] group-hover:scale-110 transition">
+        <svg viewBox="0 0 24 24" class="w-8 h-8 ml-1" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </button>
+  ) : (
+    <p class="absolute inset-0 grid place-items-center text-sm text-white/70 uppercase tracking-widest">Video coming soon</p>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-player]').forEach((box) => {
+    const btn = box.querySelector('button');
+    btn?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.src!;
+      f.title = btn.getAttribute('aria-label') ?? 'Episode player';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; clipboard-write';
+      f.allowFullscreen = true;
+      f.className = 'absolute inset-0 w-full h-full';
+      box.replaceChildren(f);
+      (window as any).bfTrack?.('episode_play', { episode: box.dataset.episode });
+    });
+  });
+</script>

@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Base title="Privacy" description="How Bang and Fuel uses Google Analytics and the contact form.">
+  <PageHeader kicker="Privacy" title="Privacy" intro="Short and plain: what this site collects and why." />
+  <div class="mx-auto max-w-3xl px-4 pt-10 prose-bf">
+    <h2>Analytics</h2>
+    <p>This site uses <strong>Google Analytics</strong> to count visits and see which pages people read, which episodes they play, and whether enquiry forms and shop buttons are used. It helps us improve the site and see which services people are interested in.</p>
+    <p>Google Analytics sets cookies and collects things like your approximate location, device and browser. It doesn't tell us who you are. Google processes this data — see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from sites that use its services</a>.</p>
+
+    <h2>Turn analytics off</h2>
+    <p>You can switch analytics off for this browser at any time:</p>
+    <p><button type="button" class="btn btn-ghost" data-optout>Turn off analytics</button></p>
+    <p class="text-sm" data-optout-status></p>
+
+    <h2>Contact forms</h2>
+    <p>If you send a message, your name, email and message are delivered to us by <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Formspree</a>. We only use them to reply to you.</p>
+
+    <h2>Shop</h2>
+    <p>Merch is sold through Shopify and printed and shipped by Printful. When you buy, your order and payment details go to Shopify, under <a href="https://www.shopify.com/legal/privacy" target="_blank" rel="noopener">Shopify's privacy policy</a>.</p>
+
+    <h2>Embedded posts</h2>
+    <p>Episodes and videos from YouTube and Spotify load only when you press play. Those platforms may collect data when you play them, under their own privacy policies.</p>
+
+    <h2>Questions</h2>
+    <p><a href="/book">Get in touch</a> and we'll answer.</p>
+  </div>
+</Base>
+
+<script>
+  const KEY = 'bf-analytics-optout';
+  const btn = document.querySelector<HTMLButtonElement>('[data-optout]')!;
+  const status = document.querySelector<HTMLElement>('[data-optout-status]')!;
+  const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } };
+  const render = () => {
+    const off = read();
+    btn.textContent = off ? 'Turn analytics back on' : 'Turn off analytics';
+    status.textContent = off ? 'Analytics is off in this browser.' : 'Analytics is on.';
+  };
+  btn.addEventListener('click', () => {
+    try { read() ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, '1'); } catch {}
+    render();
+  });
+  render();
+</script>
