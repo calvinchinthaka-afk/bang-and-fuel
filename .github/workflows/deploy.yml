@@ -21,9 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
-      # Live at https://<owner>.github.io/<repo>/. With a custom domain, set SITE_URL to it and delete BASE_PATH.
-      SITE_URL: https://${{ github.repository_owner }}.github.io
-      BASE_PATH: /${{ github.event.repository.name }}
+      # Custom domain (set in repo → Settings → Pages). To go back to https://<owner>.github.io/<repo>/,
+      # set SITE_URL to https://<owner>.github.io and add BASE_PATH: /<repo>.
+      SITE_URL: https://bangandfuel.com
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v4

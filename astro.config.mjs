@@ -6,11 +6,9 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// SITE_URL and BASE_PATH are set by .github/workflows/deploy.yml for GitHub Pages
-// (https://<user>.github.io + /bang-and-fuel). Locally, and on a custom domain, they're unset:
-// the site lives at the root. When the real domain is live, set SITE_URL to it and remove
-// BASE_PATH from the workflow.
-const site = process.env.SITE_URL || 'https://bangandfuel.pages.dev';
+// SITE_URL (and BASE_PATH, only if served under a sub-path such as https://<user>.github.io/<repo>/)
+// come from .github/workflows/deploy.yml. The live site is https://bangandfuel.com, at the root.
+const site = process.env.SITE_URL || 'https://bangandfuel.com';
 const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/');
 
 /**
