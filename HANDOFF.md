@@ -6,7 +6,8 @@ _Last updated 28 November 2026_
 
 - **Built, not live.** It's a static Astro 7 + Tailwind 4 site, and `npm run build` passes (15 pages).
 - **Checked** at mobile and desktop widths with no console errors.
-- **Live on GitHub Pages** at https://calvinchinthaka-afk.github.io/bang-and-fuel/. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. There's no custom domain yet: when there is one, set `SITE_URL` to it and delete `BASE_PATH` in `.github/workflows/deploy.yml`.
+- **Live at https://bangandfuel.com** on GitHub Pages. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. `www.bangandfuel.com` and the old `calvinchinthaka-afk.github.io/bang-and-fuel` address both redirect to it.
+- **DNS** is at one.com (Domain → DNS settings → DNS records). Under Personal DNS settings there are 4 A records for `bangandfuel.com` (185.199.108.153, .109.153, .110.153 and .111.153) and a CNAME making `www` point to `calvinchinthaka-afk.github.io`. one.com switched off its own standard website A records automatically. The email records (MX, SPF and DKIM) are still on and haven't been changed.
 - **Placeholder content:** every image, the brand red (`#e1261c`), the text logo, the two example episodes, the address, the socials and the prices.
 - **Untested:** the forms (Formspree), Shopify checkout and GA4, because none of their keys are set.
 - **Brief:** the "Bang and Fuel" tab of the Claude Doc https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
@@ -53,7 +54,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 
 ## Still needed from Calvin
 
-1. Domain name
+1. ~~Domain name~~ (bangandfuel.com, connected)
 2. Logo files and the exact red hex
 3. Studio street address, postcode, phone and email
 4. Package prices (they currently say `From £XXX` or `POA`), the studio kit list, training capacities and size charts
@@ -65,7 +66,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 ## Next steps
 
 1. ~~Make a git repo and deploy it~~ (done 28 November 2026, on GitHub Pages).
-2. Buy the domain and point it at GitHub Pages (repo → Settings → Pages → Custom domain), then update the workflow as described above.
+2. ~~Connect bangandfuel.com~~ (done 28 November 2026). Check that GitHub Pages shows "Enforce HTTPS" ticked (repo → Settings → Pages).
 3. Put in the real content as it arrives.
 4. Set up Formspree, Shopify and GA4, then send a test through each form and checkout.
 5. Publish the drafts by setting `draft: false`. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
