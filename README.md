@@ -14,7 +14,7 @@ npm run build      # builds the finished site into dist/
 
 | What | Where |
 |---|---|
-| Address, phone, email, socials, listen links, form address, Shopify keys, videos | `src/data/site.json` |
+| Address, phone, email, socials, listen links, form address, shop link, videos | `src/data/site.json` |
 | Podcast episodes | `src/content/episodes/` |
 | Studio, training and activation packages | `src/content/packages/` |
 | Brand logos ("brands we've worked with") | `src/content/partners/` |
@@ -100,8 +100,8 @@ url: https://brand.com
 
 ### A merch product
 
-1. Set the product up in Printful and push it to your Shopify store.
-2. In Shopify, copy the product ID (the number at the end of the product's admin URL).
+1. Create the product in Printify (store "Bang & Fuel") and publish it to the Pop-Up Store.
+2. Open it on https://bang-fuel.printify.me and copy its address.
 3. Create `src/content/products/hoodie.md`:
 
 ```markdown
@@ -116,7 +116,7 @@ images:
   - src: ../../assets/images/merch/hoodie-back.jpg
     alt: Hoodie, back
 sizeGuide: tee          # tee | shirt | none
-shopifyId: "1234567890"
+buyUrl: https://bang-fuel.printify.me/product/...
 ---
 
 Longer description, materials, fit.
@@ -164,15 +164,14 @@ All forms — studio booking, training, guest application, brand activation, and
 
 `/book?type=training` (or `studio`, `podcast`, `activations`) opens the Book page with that option already picked — handy for Instagram bio links.
 
-## Merch checkout (Shopify + Printful)
+## Merch checkout (Printify Pop-Up Store)
 
-GitHub Pages and Cloudflare Pages can't take payments, so checkout runs through Shopify buy buttons:
+GitHub Pages can't take payments, so checkout runs on the free Printify Pop-Up Store at https://bang-fuel.printify.me. Printify takes the payment, prints and ships, so there's no stock to hold.
 
-1. Connect Printful to your **Shopify Starter** store (Printful does the printing and shipping, so there's no stock to hold).
-2. In Shopify admin → Sales channels → add **Buy Button**. It gives you a domain (`your-store.myshopify.com`) and a **storefront access token**.
-3. Put both in `shopify` in `site.json`, and add `shopifyId` to each product file.
+1. Publish the product to the Pop-Up Store in Printify.
+2. Add its Pop-Up Store address as `buyUrl` in the product file.
 
-Until then, product pages show "Coming soon". Each buy-button click is tracked as `merch_click`.
+Until then, product pages show "Coming soon". Each "Buy now" click is tracked as `merch_click`. The store address lives in `shop.url` in `site.json`.
 
 ## Deploying (free)
 
@@ -207,7 +206,7 @@ The site already includes LocalBusiness schema with the address from `site.json`
 | `training_enquiry` | Training form sent |
 | `guest_application` | Be-a-guest form sent |
 | `activation_enquiry` | Brand activation form sent |
-| `merch_click` | Shopify buy button clicked |
+| `merch_click` | "Buy now" clicked on a product page |
 | `episode_play` | Play pressed on an episode |
 | `package_click` | A package's button clicked |
 
@@ -231,6 +230,6 @@ Mark the four enquiry events as **key events** in GA4 (Admin → Events).
 - Formspree endpoint, social handles, listen links (`site.json`)
 - Package prices, kit list, training capacities, size charts
 - Real episodes (delete the two examples), photos, hero video, walkthrough
-- Shopify keys and product IDs
+- Each product's Pop-Up Store link (`buyUrl`)
 - `[CALVIN: …]` notes on the About page and in the 5 draft articles
 - `PUBLIC_GA_ID`

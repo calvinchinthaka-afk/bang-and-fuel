@@ -1,52 +1,18 @@
 ---
-// Shopify Buy Button (size picker + checkout). Printful prints and ships each order.
-// Needs `shopify.domain` and `shopify.storefrontAccessToken` in site.json, and the product's `shopifyId`.
-// Until then it shows a "Coming soon" button.
-import site from '../data/site.json';
-interface Props { shopifyId?: string; title: string }
-const { shopifyId, title } = Astro.props;
-const ready = !!(shopifyId && site.shopify.domain && site.shopify.storefrontAccessToken);
+// Links to the product on the Bang & Fuel Printify Pop-Up Store, where Printify takes payment,
+// prints and ships. Until the product's `buyUrl` is set it shows a "Coming soon" button.
+interface Props { buyUrl?: string; title: string }
+const { buyUrl, title } = Astro.props;
 ---
 
-{ready ? (
-  <div data-buy-button data-id={shopifyId} data-title={title} data-domain={site.shopify.domain} data-token={site.shopify.storefrontAccessToken} class="min-h-14"></div>
+{buyUrl ? (
+  <a href={buyUrl} target="_blank" rel="noopener" class="btn btn-red" data-merch={title}>Buy now <span aria-hidden="true">↗</span></a>
 ) : (
   <button type="button" class="btn btn-ghost opacity-70 cursor-not-allowed" disabled>Coming soon</button>
 )}
 
 <script>
-  const nodes = document.querySelectorAll<HTMLElement>('[data-buy-button]');
-  if (nodes.length) {
-    const s = document.createElement('script');
-    s.src = 'https://sdks.shopifycdn.com/buy-button/latest/buy-button-storefront.min.js';
-    s.async = true;
-    s.onload = () => {
-      const SB = (window as any).ShopifyBuy;
-      const first = nodes[0];
-      const client = SB.buildClient({ domain: first.dataset.domain, storefrontAccessToken: first.dataset.token });
-      SB.UI.onReady(client).then((ui: any) => {
-        nodes.forEach((node) => {
-          ui.createComponent('product', {
-            id: node.dataset.id,
-            node,
-            moneyFormat: '%C2%A3%7B%7Bamount%7D%7D',
-            options: {
-              product: {
-                contents: { img: false, title: false, price: true },
-                text: { button: 'Add to bag' },
-                styles: {
-                  button: { 'background-color': '#e1261c', 'border-radius': '999px', 'font-weight': '800', 'text-transform': 'uppercase', 'letter-spacing': '.1em', ':hover': { 'background-color': '#ffffff', color: '#000' } },
-                  price: { color: '#ffffff' },
-                },
-              },
-              cart: { styles: { button: { 'background-color': '#e1261c', 'border-radius': '999px' } } },
-              toggle: { styles: { toggle: { 'background-color': '#e1261c' } } },
-            },
-          });
-          node.addEventListener('click', () => (window as any).bfTrack?.('merch_click', { product: node.dataset.title }), { capture: true });
-        });
-      });
-    };
-    document.head.appendChild(s);
-  }
+  document.querySelectorAll<HTMLElement>('[data-merch]').forEach((a) =>
+    a.addEventListener('click', () => (window as any).bfTrack?.('merch_click', { product: a.dataset.merch })),
+  );
 </script>

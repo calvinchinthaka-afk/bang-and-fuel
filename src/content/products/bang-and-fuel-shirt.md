@@ -9,4 +9,4 @@ images:
 sizeGuide: shirt
 ---
 
-Printed on demand by Printful and shipped direct to you.
+Printed on demand by Printify and shipped direct to you.

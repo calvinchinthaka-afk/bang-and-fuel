@@ -7,7 +7,7 @@ images:
   - src: ../../assets/images/merch/tee.jpg
     alt: Bang and Fuel t-shirt
 sizeGuide: tee
-# shopifyId: "1234567890"   # add once the product exists in Shopify
+# buyUrl: https://bang-fuel.printify.me/product/...   # add once the product is on the Pop-Up Store
 ---
 
-Printed on demand by Printful and shipped direct to you. Allow a few days for printing.
+Printed on demand by Printify and shipped direct to you. Allow a few days for printing.

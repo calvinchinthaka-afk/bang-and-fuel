@@ -9,7 +9,8 @@ _Last updated 29 November 2026_
 - **Live at https://bangandfuel.com** on GitHub Pages. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. `www.bangandfuel.com` and the old `calvinchinthaka-afk.github.io/bang-and-fuel` address both redirect to it. HTTPS is on and enforced (GitHub's certificate covers both names and renews itself).
 - **DNS** is at one.com (Domain → DNS settings → DNS records). Under Personal DNS settings there are 4 A records for `bangandfuel.com` (185.199.108.153, .109.153, .110.153 and .111.153) and a CNAME making `www` point to `calvinchinthaka-afk.github.io`. one.com switched off its own standard website A records automatically. The email records (MX, SPF and DKIM) are still on and haven't been changed.
 - **Placeholder content:** every image, the brand red (`#e1261c`), the text logo, the two example episodes, the address, the socials and the prices.
-- **Untested:** the forms (Formspree), Shopify checkout and GA4, because none of their keys are set.
+- **Untested:** the forms (Formspree) and GA4, because their keys aren't set.
+- **Shop:** merch checkout runs on the free Printify Pop-Up Store https://bang-fuel.printify.me (Printify store "Bang & Fuel", Minimal template, Dark palette). It has no products yet, so product pages say "Coming soon". Its GPSR setting is "Non-EU", which restricts UK shipping for some products: check it in Printify → Settings before selling.
 - **Brief:** the "Bang and Fuel" tab of the Claude Doc https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
 
 ## Run it
@@ -31,7 +32,7 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 | Training | `/training` | Packages and an enquiry form |
 | Activations | `/activations` | Brand activation packages and a form |
 | Podcast | `/podcast`, `/podcast/[id]` | Episode list, a be-a-guest form, show notes and transcripts |
-| Shop | `/shop`, `/shop/[id]` | Shopify Buy Button and a size guide. Shows "Coming soon" until the keys are set |
+| Shop | `/shop`, `/shop/[id]` | "Buy now" links to the Printify Pop-Up Store, and a size guide. Shows "Coming soon" until a product has a `buyUrl` |
 | Book | `/book` | General enquiry form. `?type=studio\|training\|podcast\|activations` preselects the type |
 | About | `/about` | Has `[CALVIN: …]` notes to fill in |
 | Journal | `/journal`, `/journal/[id]` | 5 launch articles, all `draft: true` |
@@ -42,7 +43,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 
 ## Key files
 
-- `src/data/site.json`: address, contact details, the Formspree endpoint, socials, listen links, Shopify keys and videos
+- `src/data/site.json`: address, contact details, the Formspree endpoint, socials, listen links, the shop link and videos
 - `src/content/`: episodes, packages, partners, products and journal articles, one Markdown file each
 - `src/styles/global.css`: the brand red, set as `--color-red`
 - `src/components/Logo.astro`: the placeholder text logo
@@ -50,7 +51,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 - `src/pages/robots.txt.ts`: generates robots.txt with the sitemap URL
 - `scripts/make-placeholders.mjs`: generates the placeholder images
 - `.github/workflows/deploy.yml`: deploys to GitHub Pages
-- `README.md`: the full how-to for adding content, deploying, forms, Shopify, Google Business Profile, GA4 and Search Console
+- `README.md`: the full how-to for adding content, deploying, forms, merch, Google Business Profile, GA4 and Search Console
 
 ## Still needed from Calvin
 
@@ -60,7 +61,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 4. Package prices (they currently say `From £XXX` or `POA`), the studio kit list, training capacities and size charts
 5. Real episodes, so the two example episodes can be deleted
 6. Real photos, a hero video loop and a studio walkthrough video
-7. Account keys: the Formspree form ID, social handles, Spotify/Apple/YouTube links, the Shopify domain and token with product IDs, and a GA4 ID
+7. Account keys: the Formspree form ID, social handles, Spotify/Apple/YouTube links, merch designs for Printify, and a GA4 ID
 8. Answers to the 24 `[CALVIN: …]` notes across the About page and the 5 draft articles. The cost article needs real prices.
 
 ## Next steps
@@ -68,7 +69,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 1. ~~Make a git repo and deploy it~~ (done 28 November 2026, on GitHub Pages).
 2. ~~Connect bangandfuel.com~~ (done 28 November 2026). HTTPS enforced 29 November 2026. If GitHub ever shows no certificate, remove and re-save the custom domain in repo → Settings → Pages.
 3. Put in the real content as it arrives.
-4. Set up Formspree, Shopify and GA4, then send a test through each form and checkout.
+4. Set up Formspree and GA4, add products in Printify and set each `buyUrl`, then test each form and a checkout.
 5. Publish the drafts by setting `draft: false`. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
 6. After launch, set up Google Business Profile and Search Console.
 

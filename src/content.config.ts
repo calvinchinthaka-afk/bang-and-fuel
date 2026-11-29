@@ -58,8 +58,8 @@ const products = defineCollection({
       price: z.string(), // shown on the site, e.g. "£25"
       images: z.array(z.object({ src: image(), alt: z.string() })).min(1),
       summary: z.string(),
-      // Shopify product ID from Shopify admin (the number at the end of the product URL).
-      shopifyId: z.string().optional(),
+      // The product's page on the Printify Pop-Up Store. Until it's set, the page shows "Coming soon".
+      buyUrl: z.string().url().optional(),
       sizeGuide: z.enum(['tee', 'shirt', 'none']).default('tee'),
       order: z.number().default(99),
     }),

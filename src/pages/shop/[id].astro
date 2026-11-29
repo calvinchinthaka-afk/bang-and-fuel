@@ -39,7 +39,8 @@ const schema = {
       <h1 class="text-4xl md:text-5xl">{d.title}</h1>
       <p class="mt-3 font-display text-2xl text-red">{d.price}</p>
       <p class="mt-5 text-lg text-white/80">{d.summary}</p>
-      <div class="mt-8"><BuyButton shopifyId={d.shopifyId} title={d.title} /></div>
+      <div class="mt-8"><BuyButton buyUrl={d.buyUrl} title={d.title} /></div>
+      {d.buyUrl && <p class="mt-3 text-sm text-white/60">Checkout opens on our Printify store.</p>}
       <div class="mt-8"><SizeGuide kind={d.sizeGuide} /></div>
       <div class="prose-bf mt-8 text-sm"><Content /></div>
     </div>

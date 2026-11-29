@@ -35,9 +35,8 @@
     { "name": "Facebook", "url": "https://www.facebook.com/YOUR_PAGE" }
   ],
 
-  "shopify": {
-    "domain": "",
-    "storefrontAccessToken": "",
-    "note": "From Shopify admin → Sales channels → Buy Button. Leave empty until the shop is live: buttons show 'Coming soon'."
+  "shop": {
+    "url": "https://bang-fuel.printify.me",
+    "note": "The Printify Pop-Up Store. Printify takes payment, prints and ships. Each product file's buyUrl links to its page on this store."
   }
 }
