@@ -1,12 +1,12 @@
 # Bang and Fuel website: handoff
 
-_Last updated 28 November 2026_
+_Last updated 29 November 2026_
 
 ## Current state
 
-- **Built, not live.** It's a static Astro 7 + Tailwind 4 site, and `npm run build` passes (15 pages).
+- **Built and live.** It's a static Astro 7 + Tailwind 4 site, and `npm run build` passes (15 pages).
 - **Checked** at mobile and desktop widths with no console errors.
-- **Live at https://bangandfuel.com** on GitHub Pages. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. `www.bangandfuel.com` and the old `calvinchinthaka-afk.github.io/bang-and-fuel` address both redirect to it.
+- **Live at https://bangandfuel.com** on GitHub Pages. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. `www.bangandfuel.com` and the old `calvinchinthaka-afk.github.io/bang-and-fuel` address both redirect to it. HTTPS is on and enforced (GitHub's certificate covers both names and renews itself).
 - **DNS** is at one.com (Domain → DNS settings → DNS records). Under Personal DNS settings there are 4 A records for `bangandfuel.com` (185.199.108.153, .109.153, .110.153 and .111.153) and a CNAME making `www` point to `calvinchinthaka-afk.github.io`. one.com switched off its own standard website A records automatically. The email records (MX, SPF and DKIM) are still on and haven't been changed.
 - **Placeholder content:** every image, the brand red (`#e1261c`), the text logo, the two example episodes, the address, the socials and the prices.
 - **Untested:** the forms (Formspree), Shopify checkout and GA4, because none of their keys are set.
@@ -46,8 +46,8 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 - `src/content/`: episodes, packages, partners, products and journal articles, one Markdown file each
 - `src/styles/global.css`: the brand red, set as `--color-red`
 - `src/components/Logo.astro`: the placeholder text logo
-- `astro.config.mjs`: `site:` must be changed to the real domain
-- `public/robots.txt`: its `Sitemap:` line must be changed to the real domain
+- `astro.config.mjs`: the site URL (`SITE_URL`, set in the deploy workflow) and optional `BASE_PATH`
+- `src/pages/robots.txt.ts`: generates robots.txt with the sitemap URL
 - `scripts/make-placeholders.mjs`: generates the placeholder images
 - `.github/workflows/deploy.yml`: deploys to GitHub Pages
 - `README.md`: the full how-to for adding content, deploying, forms, Shopify, Google Business Profile, GA4 and Search Console
@@ -66,7 +66,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 ## Next steps
 
 1. ~~Make a git repo and deploy it~~ (done 28 November 2026, on GitHub Pages).
-2. ~~Connect bangandfuel.com~~ (done 28 November 2026). Check that GitHub Pages shows "Enforce HTTPS" ticked (repo → Settings → Pages).
+2. ~~Connect bangandfuel.com~~ (done 28 November 2026). HTTPS enforced 29 November 2026. If GitHub ever shows no certificate, remove and re-save the custom domain in repo → Settings → Pages.
 3. Put in the real content as it arrives.
 4. Set up Formspree, Shopify and GA4, then send a test through each form and checkout.
 5. Publish the drafts by setting `draft: false`. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
