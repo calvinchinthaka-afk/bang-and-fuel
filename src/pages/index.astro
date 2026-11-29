@@ -54,10 +54,10 @@ const doors = [
           <Image src={d.img} alt="" widths={[400, 700]} sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
           <div class="absolute inset-x-0 bottom-0 p-6">
-            <span class="font-display text-red text-sm">0{i + 1}</span>
+            <span class="font-display text-red-bright text-sm">0{i + 1}</span>
             <h3 class="mt-2 text-2xl">{d.title}</h3>
             <p class="mt-2 text-sm text-white/75">{d.text}</p>
-            <span class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest group-hover:text-red">Go <span aria-hidden="true">→</span></span>
+            <span class="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest group-hover:text-red-bright">Go <span aria-hidden="true">→</span></span>
           </div>
         </a>
       ))}
@@ -89,14 +89,14 @@ const doors = [
           <p class="kicker">Merch</p>
           <h2 class="mt-4 text-3xl md:text-5xl">Wear the studio</h2>
         </div>
-        <a href="/shop" class="text-sm font-bold uppercase tracking-widest hover:text-red">Shop all →</a>
+        <a href="/shop" class="text-sm font-bold uppercase tracking-widest hover:text-red-bright">Shop all →</a>
       </div>
       <div class="mt-8 flex gap-4 overflow-x-auto snap-x pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-4 md:overflow-visible">
         {products.map((p) => (
           <a href={`/shop/${p.id}`} class="card group shrink-0 w-60 md:w-auto snap-start">
             <Image src={p.data.images[0].src} alt={p.data.images[0].alt} widths={[300, 600]} sizes="(min-width: 768px) 270px, 240px" class="w-full aspect-square object-cover" />
             <div class="p-4 flex justify-between gap-3">
-              <span class="font-semibold group-hover:text-red">{p.data.title}</span>
+              <span class="font-semibold group-hover:text-red-bright">{p.data.title}</span>
               <span class="text-muted">{p.data.price}</span>
             </div>
           </a>

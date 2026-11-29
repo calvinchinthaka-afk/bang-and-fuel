@@ -34,7 +34,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       </summary>
       <nav class="fixed left-0 right-0 top-16 bg-ink border-b border-line px-4 py-4 flex flex-col font-semibold uppercase tracking-wider" aria-label="Mobile">
         {links.map((l) => (
-          <a href={l.href} class:list={['py-3 border-b border-line/70', isActive(l.href) && 'text-red']}>{l.label}</a>
+          <a href={l.href} class:list={['py-3 border-b border-line/70', isActive(l.href) && 'text-red-bright']}>{l.label}</a>
         ))}
         <a href="/book" class="btn btn-red mt-4"><span class="on-air"></span>Book / enquire</a>
       </nav>

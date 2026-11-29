@@ -18,8 +18,8 @@ const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluste
           <li><a href={`/journal/${p.id}`} class="card group block h-full">
             <Image src={p.data.cover} alt={p.data.coverAlt} widths={[400, 800]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw" class="w-full aspect-video object-cover" />
             <div class="p-5">
-              <p class="text-xs uppercase tracking-widest text-muted">{p.data.pillar && <span class="text-red">Guide · </span>}{fmtDate(p.data.date)}{p.data.draft && <span class="ml-2 text-red">DRAFT</span>}</p>
-              <h3 class="mt-2 text-lg group-hover:text-red">{p.data.title}</h3>
+              <p class="text-xs uppercase tracking-widest text-muted">{p.data.pillar && <span class="text-red-bright">Guide · </span>}{fmtDate(p.data.date)}{p.data.draft && <span class="ml-2 text-red-bright">DRAFT</span>}</p>
+              <h3 class="mt-2 text-lg group-hover:text-red-bright">{p.data.title}</h3>
               <p class="mt-2 text-sm text-muted">{p.data.description}</p>
             </div>
           </a></li>

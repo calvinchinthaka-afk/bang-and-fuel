@@ -8,7 +8,8 @@ _Last updated 29 November 2026_
 - **Checked** at mobile and desktop widths with no console errors.
 - **Live at https://bangandfuel.com** on GitHub Pages. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. `www.bangandfuel.com` and the old `calvinchinthaka-afk.github.io/bang-and-fuel` address both redirect to it. HTTPS is on and enforced (GitHub's certificate covers both names and renews itself).
 - **DNS** is at one.com (Domain → DNS settings → DNS records). Under Personal DNS settings there are 4 A records for `bangandfuel.com` (185.199.108.153, .109.153, .110.153 and .111.153) and a CNAME making `www` point to `calvinchinthaka-afk.github.io`. one.com switched off its own standard website A records automatically. The email records (MX, SPF and DKIM) are still on and haven't been changed.
-- **Placeholder content:** every image, the brand red (`#e1261c`), the text logo, the two example episodes, the address, the socials and the prices.
+- **Brand:** the real logo is in (header, footer, favicon, home-screen icon and the default share image). The brand red is `#bb002d`; red text uses a brighter tint, `#ef2a52`, so it's readable on black. Logo files are in `brand/`: white, black and red on transparent, plus the original red square.
+- **Placeholder content:** every photo, the two example episodes, the address, the socials and the prices.
 - **Untested:** the forms (Formspree) and GA4, because their keys aren't set.
 - **Shop:** merch checkout runs on the free Printify Pop-Up Store https://bang-fuel.printify.me (Printify store "Bang & Fuel", Minimal template, Dark palette). It has no products yet, so product pages say "Coming soon". Its GPSR setting is "Non-EU", which restricts UK shipping for some products: check it in Printify → Settings before selling.
 - **Brief:** the "Bang and Fuel" tab of the Claude Doc https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
@@ -45,8 +46,9 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 
 - `src/data/site.json`: address, contact details, the Formspree endpoint, socials, listen links, the shop link and videos
 - `src/content/`: episodes, packages, partners, products and journal articles, one Markdown file each
-- `src/styles/global.css`: the brand red, set as `--color-red`
-- `src/components/Logo.astro`: the placeholder text logo
+- `src/styles/global.css`: the brand red `--color-red` and the text tint `--color-red-bright`
+- `src/components/Logo.astro`: the logo (`src/assets/images/logo.png`)
+- `brand/`: logo files for merch, Printify and socials
 - `astro.config.mjs`: the site URL (`SITE_URL`, set in the deploy workflow) and optional `BASE_PATH`
 - `src/pages/robots.txt.ts`: generates robots.txt with the sitemap URL
 - `scripts/make-placeholders.mjs`: generates the placeholder images
@@ -56,7 +58,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 ## Still needed from Calvin
 
 1. ~~Domain name~~ (bangandfuel.com, connected)
-2. Logo files and the exact red hex
+2. ~~Logo files and the exact red hex~~ (done 29 November 2026)
 3. Studio street address, postcode, phone and email
 4. Package prices (they currently say `From £XXX` or `POA`), the studio kit list, training capacities and size charts
 5. Real episodes, so the two example episodes can be deleted

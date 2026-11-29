@@ -1,4 +1,4 @@
-// Generates studio-style placeholder photos (hexagon lights, red accent) + a favicon.
+// Generates studio-style placeholder photos (hexagon lights, red accent).
 // Run: node scripts/make-placeholders.mjs   (never overwrites existing files unless --force)
 // Replace any image with a real photo of the same file name whenever you're ready.
 import sharp from 'sharp';
@@ -31,7 +31,6 @@ const images = [
   ['src/assets/images/journal/studio-cost.jpg', 1600, 900, 'STUDIO HIRE', 'WHAT IT COSTS'],
   ['src/assets/images/journal/film-a-car.jpg', 1600, 900, 'FILM A CAR', 'LIGHTING INDOORS'],
   ['src/assets/images/journal/activations.jpg', 1600, 900, 'BRAND ACTIVATIONS', 'IDEAS'],
-  ['public/og-default.jpg', 1200, 630, 'BANG AND FUEL', 'THE STUDIO YOU CAN DRIVE INTO'],
 ];
 
 const hex = (cx, cy, r) =>
@@ -56,11 +55,11 @@ const svg = (w, h, title, sub) => {
   <rect width="100%" height="100%" fill="url(#g)"/>
   <g mask="url(#m)" fill="none" stroke="#fff" stroke-width="${w / 420}" filter="url(#glow)">${hexes}</g>
   <g mask="url(#m)" fill="none" stroke="#fff" stroke-width="${w / 900}">${hexes}</g>
-  <rect x="${w * 0.06}" y="${h * 0.68}" width="${w * 0.05}" height="${w / 160}" fill="#e1261c"/>
+  <rect x="${w * 0.06}" y="${h * 0.68}" width="${w * 0.05}" height="${w / 160}" fill="#bb002d"/>
   <text x="${w * 0.06}" y="${h * 0.68 + w / 14}" font-family="Arial Black, Helvetica, sans-serif" font-weight="900"
         font-size="${Math.round(w / 15)}" fill="#fff">${esc(title)}</text>
   <text x="${w * 0.06}" y="${h * 0.68 + w / 14 + w / 26}" font-family="Helvetica, Arial, sans-serif" font-weight="700"
-        font-size="${Math.round(w / 45)}" fill="#e1261c" letter-spacing="${w / 300}">${esc(sub)}</text>
+        font-size="${Math.round(w / 45)}" fill="#bb002d" letter-spacing="${w / 300}">${esc(sub)}</text>
   <text x="${w * 0.06}" y="${h * 0.95}" font-family="Helvetica, Arial, sans-serif" font-size="${Math.round(w / 75)}" fill="#ffffff55">PLACEHOLDER — REPLACE WITH REAL PHOTO</text>
 </svg>`;
 };
@@ -73,6 +72,3 @@ for (const [path, w, h, title, sub] of images) {
   console.log('wrote', path);
 }
 
-const fav = out('public/favicon.svg');
-if (!existsSync(fav))
-  writeFileSync(fav, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0a0a0b"/><polygon points="16,4 26.4,10 26.4,22 16,28 5.6,22 5.6,10" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="16" cy="16" r="4.2" fill="#e1261c"/></svg>`);

@@ -38,7 +38,7 @@ const links = [
 
 <Base title={`EP ${String(d.number).padStart(3, '0')}: ${d.title}`} description={d.summary} image={og.src} type="article" schema={schema}>
   <section class="mx-auto max-w-5xl px-4 pt-10">
-    <a href="/podcast" class="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-red">← All episodes</a>
+    <a href="/podcast" class="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-red-bright">← All episodes</a>
     <p class="kicker mt-6">EP {String(d.number).padStart(3, '0')} · {fmtDate(d.date)}{d.duration && ` · ${d.duration}`}</p>
     <h1 class="mt-4 text-4xl md:text-6xl">{d.title}</h1>
     <p class="mt-4 text-lg text-white/80">With <strong class="text-white">{d.guest}</strong>{d.car && <> · featuring <strong class="text-white">{d.car}</strong></>}</p>

@@ -1,14 +1,17 @@
 ---
-// Text wordmark placeholder. When the real red and white logo arrives, save it as
-// src/assets/images/logo.svg (or .png) and swap the markup below for an <Image />.
+// The Bang & Fuel logo, white on transparent (from brand/logo-white-transparent.png).
+// Black and red versions and the original square artwork are in brand/.
+import { Image } from 'astro:assets';
+import logo from '../assets/images/logo.png';
 interface Props { size?: 'sm' | 'lg' }
 const { size = 'sm' } = Astro.props;
 ---
 
-<span class:list={['inline-flex items-center gap-2.5 font-display uppercase leading-none', size === 'lg' ? 'text-3xl' : 'text-lg']}>
-  <svg viewBox="0 0 32 32" class={size === 'lg' ? 'w-10 h-10' : 'w-7 h-7'} aria-hidden="true">
-    <polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" fill="none" stroke="#fff" stroke-width="2.4" />
-    <circle cx="16" cy="16" r="4.5" fill="var(--color-red)" />
-  </svg>
-  <span>Bang <span class="text-red">&amp;</span> Fuel</span>
-</span>
+<Image
+  src={logo}
+  alt="Bang & Fuel"
+  widths={size === 'lg' ? [240, 480] : [150, 300]}
+  sizes={size === 'lg' ? '240px' : '150px'}
+  class:list={['block w-auto', size === 'lg' ? 'h-16' : 'h-10']}
+  loading={size === 'lg' ? 'lazy' : 'eager'}
+/>

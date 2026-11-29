@@ -22,7 +22,7 @@ npm run build      # builds the finished site into dist/
 | Journal articles | `src/content/journal/` |
 | Photos | `src/assets/images/…` (resized and converted to WebP automatically) |
 | Brand red | `--color-red` at the top of `src/styles/global.css` |
-| Logo | `src/components/Logo.astro` |
+| Logo (file in `src/assets/images/logo.png`, more versions in `brand/`) | `src/components/Logo.astro` |
 | Studio kit list | top of `src/pages/studio.astro` |
 | Training capacities | top of `src/pages/training.astro` |
 | Size charts | `src/components/SizeGuide.astro` |
@@ -225,7 +225,6 @@ Mark the four enquiry events as **key events** in GA4 (Admin → Events).
 ## Still to fill in
 
 - Domain (`astro.config.mjs`, `public/robots.txt`)
-- Logo files and exact red hex (`Logo.astro`, `global.css`)
 - Studio address, phone, email (`site.json`) — and the same details in Google Business Profile
 - Formspree endpoint, social handles, listen links (`site.json`)
 - Package prices, kit list, training capacities, size charts
