@@ -9,6 +9,8 @@ _Last updated 30 November 2026_
 - **Live at https://bangandfuel.com** on GitHub Pages. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. `www.bangandfuel.com` and the old `calvinchinthaka-afk.github.io/bang-and-fuel` address both redirect to it. HTTPS is on and enforced (GitHub's certificate covers both names and renews itself).
 - **DNS** is at one.com (Domain → DNS settings → DNS records). Under Personal DNS settings there are 4 A records for `bangandfuel.com` (185.199.108.153, .109.153, .110.153 and .111.153) and a CNAME making `www` point to `calvinchinthaka-afk.github.io`. one.com switched off its own standard website A records automatically. The email records (MX, SPF and DKIM) are still on and haven't been changed.
 - **Brand:** headings use Roboto Condensed Black Italic, the closest free match to the logo's English lettering. The real logo is in (header, footer, favicon, home-screen icon and the default share image). The brand red is `#bb002d`; red text uses a brighter tint, `#ef2a52`, so it's readable on black. Logo files are in `brand/`: white, black and red on transparent, plus the original red square, a traced vector (`logo.svg`) and 4500px print files (`print-logo-*.png`).
+- **Google Search Console:** `https://bangandfuel.com/` is verified under Calvin's personal Google account (30 November 2026), the sitemap is submitted and home page indexing was requested. Verification uses `public/google4d38e0ee8fab78fa.html`: **don't delete that file**.
+- **SEO:** placeholder pages (example episodes, products without a `buyUrl`, the 404) are `noindex` and left out of the sitemap, and placeholder social links are hidden. Both come back automatically once the real content is filled in.
 - **Placeholder content:** every photo, the two example episodes, the address, the socials and the prices.
 - **Untested:** the forms (Formspree) and GA4, because their keys aren't set.
 - **Shop:** merch checkout runs on the free Printify Pop-Up Store https://bang-fuel.printify.me (Printify store "Bang & Fuel", Minimal template, Dark palette). Products so far: "Bang & Fuel Logo Tee" (Gildan 5000, black and red, S–5XL, printed in the UK by Shirt Monkey, cost about £7.09–£8.35), saved as an **unpublished draft with no price set**. To launch it: set the price in Printify, publish it, then put its Pop-Up Store link in `buyUrl` and the price in `src/content/products/bang-and-fuel-tee.md`. Until then the website says "Coming soon". The Pop-Up Store logo still needs adding by hand: More → Customize store → Brand → Add Logo, using `brand/logo-white-transparent.png`. Its GPSR setting is "Non-EU", which restricts UK shipping for some products: check it in Printify → Settings before selling.
@@ -73,7 +75,7 @@ There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode a
 3. Put in the real content as it arrives.
 4. Set up Formspree and GA4, add products in Printify and set each `buyUrl`, then test each form and a checkout.
 5. Publish the drafts by setting `draft: false`. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
-6. After launch, set up Google Business Profile and Search Console.
+6. ~~Search Console~~ (done 30 November 2026). Set up a Google Business Profile once the studio address is confirmed.
 
 ## History
 
