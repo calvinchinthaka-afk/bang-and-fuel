@@ -25,7 +25,7 @@ const schema = {
 };
 ---
 
-<Base title={d.title} description={d.summary} image={og.src} schema={schema}>
+<Base title={d.title} description={d.summary} image={og.src} schema={schema} noindex={!d.buyUrl}>
   <div class="mx-auto max-w-6xl px-4 pt-10">
     <a href="/shop" class="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-red-bright">← Shop</a>
   </div>

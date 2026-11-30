@@ -1,6 +1,7 @@
 ---
 import site from '../data/site.json';
 import SocialLinks from './SocialLinks.astro';
+import { socials } from '../lib/links';
 import Logo from './Logo.astro';
 const a = site.address;
 const year = new Date().getFullYear();
@@ -31,8 +32,7 @@ const showStreet = a.street && !a.street.includes('STREET');
       <a href="/privacy" class="hover:text-red-bright">Privacy</a>
     </nav>
     <div>
-      <p class="kicker mb-4">Follow</p>
-      <SocialLinks />
+      {socials.length > 0 && <><p class="kicker mb-4">Follow</p><SocialLinks /></>}
       <a href={site.teamCalvinRacing} target="_blank" rel="noopener" class="mt-6 block text-sm text-white/75 hover:text-red-bright">Team Calvin Racing ↗</a>
     </div>
   </div>

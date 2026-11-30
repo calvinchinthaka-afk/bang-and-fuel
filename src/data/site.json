@@ -1,7 +1,8 @@
 {
-  "name": "Bang and Fuel",
+  "name": "Bang & Fuel",
+  "alternateName": "Bang and Fuel",
   "tagline": "The podcast studio you can drive a car into.",
-  "description": "Bang and Fuel: a podcast and content studio in Chelmsford, Essex, with a drive-in car bay. Studio hire, filming and editing, training days, brand activations and the Bang and Fuel podcast.",
+  "description": "Podcast and content studio in Chelmsford, Essex, with a drive-in car bay. Studio hire, filming and editing, training days and brand activations.",
   "host": "Calvin",
 
   "formEndpoint": "https://formspree.io/f/YOUR_FORM_ID",

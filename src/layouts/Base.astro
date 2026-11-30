@@ -4,6 +4,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
+import { socials } from '../lib/links';
 
 interface Props {
   title?: string;
@@ -11,9 +12,11 @@ interface Props {
   image?: string;
   schema?: Record<string, unknown> | Record<string, unknown>[];
   type?: 'website' | 'article';
+  /** Keep this page out of Google (placeholders, 404). It's also dropped from the sitemap. */
+  noindex?: boolean;
 }
 
-const { title, description = site.description, image = '/og-default.jpg', schema, type = 'website' } = Astro.props;
+const { title, description = site.description, image = '/og-default.jpg', schema, type = 'website', noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — Podcast & Content Studio, Chelmsford, Essex`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(withBase(image), Astro.site);
@@ -26,9 +29,12 @@ const business = {
   '@type': 'LocalBusiness',
   '@id': new URL(withBase('/#business'), Astro.site).toString(),
   name: site.name,
+  alternateName: site.alternateName,
   description: site.description,
   url: new URL(withBase('/'), Astro.site).toString(),
-  image: ogImage.toString(),
+  logo: new URL(withBase('/icon-512.png'), Astro.site).toString(),
+  image: new URL(withBase('/og-default.jpg'), Astro.site).toString(),
+  areaServed: [{ '@type': 'City', name: 'Chelmsford' }, { '@type': 'AdministrativeArea', name: 'Essex' }],
   address: {
     '@type': 'PostalAddress',
     ...(a.street && !a.street.includes('STREET') ? { streetAddress: a.street } : {}),
@@ -39,9 +45,17 @@ const business = {
   },
   ...(site.phone ? { telephone: site.phone } : {}),
   ...(site.email ? { email: site.email } : {}),
-  sameAs: site.socials.map((s) => s.url),
+  ...(socials.length ? { sameAs: socials.map((s) => s.url) } : {}),
 };
-const schemas = [business, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+// WebSite on the home page so Google shows the brand name correctly.
+const website = Astro.url.pathname === withBase('/') ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  alternateName: site.alternateName,
+  url: new URL(withBase('/'), Astro.site).toString(),
+} : null;
+const schemas = [business, ...(website ? [website] : []), ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 ---
 
 <!doctype html>
@@ -53,6 +67,7 @@ const schemas = [business, ...(schema ? (Array.isArray(schema) ? schema : [schem
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" data-noindex />}
     <link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

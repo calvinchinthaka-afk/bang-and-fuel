@@ -1,5 +1,5 @@
 ---
-import site from '../data/site.json';
+import { socials } from '../lib/links';
 interface Props { size?: 'sm' | 'lg' }
 const { size = 'sm' } = Astro.props;
 
@@ -13,7 +13,7 @@ const px = size === 'lg' ? 'w-12 h-12' : 'w-10 h-10';
 ---
 
 <ul class="flex flex-wrap gap-3">
-  {site.socials.map((s) => (
+  {socials.map((s) => (
     <li>
       <a href={s.url} target="_blank" rel="noopener me" aria-label={s.name}
          class:list={[px, 'grid place-items-center rounded-full border border-line hover:border-red hover:text-red-bright transition']}>

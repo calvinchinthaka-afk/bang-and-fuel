@@ -1,4 +1,5 @@
 ---
+import { isReal } from '../../lib/links';
 import { withBase } from '../../lib/url';
 import { getImage } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
@@ -27,16 +28,16 @@ const schema = {
   url: new URL(Astro.url.pathname, Astro.site).toString(),
   image: new URL(og.src, Astro.site).toString(),
   partOfSeries: { '@type': 'PodcastSeries', name: 'Bang and Fuel Podcast', url: new URL(withBase('/podcast'), Astro.site).toString() },
-  ...(d.youtube ? { associatedMedia: { '@type': 'VideoObject', embedUrl: d.youtube, name: d.title, thumbnailUrl: new URL(og.src, Astro.site).toString(), uploadDate: d.date.toISOString().slice(0, 10), description: d.summary } } : {}),
+  ...(isReal(d.youtube) ? { associatedMedia: { '@type': 'VideoObject', embedUrl: d.youtube, name: d.title, thumbnailUrl: new URL(og.src, Astro.site).toString(), uploadDate: d.date.toISOString().slice(0, 10), description: d.summary } } : {}),
 };
 const links = [
-  d.youtube && { name: 'YouTube', url: d.youtube },
+  isReal(d.youtube) && { name: 'YouTube', url: d.youtube },
   d.spotify && { name: 'Spotify', url: d.spotify },
   d.apple && { name: 'Apple Podcasts', url: d.apple },
 ].filter(Boolean) as { name: string; url: string }[];
 ---
 
-<Base title={`EP ${String(d.number).padStart(3, '0')}: ${d.title}`} description={d.summary} image={og.src} type="article" schema={schema}>
+<Base title={`EP ${String(d.number).padStart(3, '0')}: ${d.title}`} description={d.summary} image={og.src} type="article" schema={schema} noindex={/replace me/i.test(d.title)}>
   <section class="mx-auto max-w-5xl px-4 pt-10">
     <a href="/podcast" class="text-sm font-bold uppercase tracking-widest text-white/60 hover:text-red-bright">← All episodes</a>
     <p class="kicker mt-6">EP {String(d.number).padStart(3, '0')} · {fmtDate(d.date)}{d.duration && ` · ${d.duration}`}</p>

@@ -1,4 +1,5 @@
 ---
+import { listen } from '../../lib/links';
 import { withBase } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
@@ -23,7 +24,7 @@ const schema = {
 <Base title="The Bang and Fuel Podcast" description="Car owners, builders and brands in the Bang and Fuel studio, with their cars in shot. Watch on YouTube, listen on Spotify." schema={schema}>
   <PageHeader kicker="The podcast" title="Bang and Fuel Podcast" intro="Car people, their cars and their stories — filmed with the car in the studio.">
     <div class="mt-8 flex flex-wrap gap-3">
-      {site.listen.map((l) => <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">{l.name}</a>)}
+      {listen.map((l) => <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">{l.name}</a>)}
       <a href="#be-a-guest" class="btn btn-red"><span class="on-air"></span>Be a guest</a>
     </div>
   </PageHeader>
