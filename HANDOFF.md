@@ -1,6 +1,6 @@
 # Bang and Fuel website: handoff
 
-_Last updated 29 November 2026_
+_Last updated 30 November 2026_
 
 ## Current state
 
@@ -11,7 +11,7 @@ _Last updated 29 November 2026_
 - **Brand:** headings use Roboto Condensed Black Italic, the closest free match to the logo's English lettering. The real logo is in (header, footer, favicon, home-screen icon and the default share image). The brand red is `#bb002d`; red text uses a brighter tint, `#ef2a52`, so it's readable on black. Logo files are in `brand/`: white, black and red on transparent, plus the original red square, a traced vector (`logo.svg`) and 4500px print files (`print-logo-*.png`).
 - **Placeholder content:** every photo, the two example episodes, the address, the socials and the prices.
 - **Untested:** the forms (Formspree) and GA4, because their keys aren't set.
-- **Shop:** merch checkout runs on the free Printify Pop-Up Store https://bang-fuel.printify.me (Printify store "Bang & Fuel", Minimal template, Dark palette). It has no products yet, so product pages say "Coming soon". Its GPSR setting is "Non-EU", which restricts UK shipping for some products: check it in Printify → Settings before selling.
+- **Shop:** merch checkout runs on the free Printify Pop-Up Store https://bang-fuel.printify.me (Printify store "Bang & Fuel", Minimal template, Dark palette). Products so far: "Bang & Fuel Logo Tee" (Gildan 5000, black and red, S–5XL, printed in the UK by Shirt Monkey, cost about £7.09–£8.35), saved as an **unpublished draft with no price set**. To launch it: set the price in Printify, publish it, then put its Pop-Up Store link in `buyUrl` and the price in `src/content/products/bang-and-fuel-tee.md`. Until then the website says "Coming soon". The Pop-Up Store logo still needs adding by hand: More → Customize store → Brand → Add Logo, using `brand/logo-white-transparent.png`. Its GPSR setting is "Non-EU", which restricts UK shipping for some products: check it in Printify → Settings before selling.
 - **Brief:** the "Bang and Fuel" tab of the Claude Doc https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
 
 ## Run it
