@@ -3,6 +3,7 @@ import { withBase } from '../lib/url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 import site from '../data/site.json';
 import { socials } from '../lib/links';
 
@@ -85,11 +86,12 @@ const schemas = [business, ...(website ? [website] : []), ...(schema ? (Array.is
 
     {gaId && (
       <script is:inline define:vars={{ gaId }}>
-        // Google Analytics 4 — skipped if the visitor opted out on /privacy.
+        // Google Analytics 4 loads only after the visitor accepts analytics cookies
+        // (UK PECR/GDPR). The choice is kept in localStorage as 'bf-analytics':
+        // 'granted' or 'denied'. Unset means the consent banner is shown.
         window.bfTrack = function () {};
-        var optedOut = false;
-        try { optedOut = localStorage.getItem('bf-analytics-optout') === '1'; } catch (e) {}
-        if (!optedOut) {
+        window.bfLoadGA = function () {
+          if (window.gtag) return;
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { dataLayer.push(arguments); };
           gtag('js', new Date());
@@ -99,7 +101,10 @@ const schemas = [business, ...(website ? [website] : []), ...(schema ? (Array.is
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
           document.head.appendChild(s);
-        }
+        };
+        var choice = null;
+        try { choice = localStorage.getItem('bf-analytics'); } catch (e) {}
+        if (choice === 'granted') window.bfLoadGA();
       </script>
     )}
   </head>
@@ -108,6 +113,7 @@ const schemas = [business, ...(website ? [website] : []), ...(schema ? (Array.is
     <Header />
     <main id="main" class="flex-1"><slot /></main>
     <Footer />
+    {gaId && <CookieBanner />}
     <script>
       // [data-track="event_name"] clicks are sent to GA4 (if enabled).
       document.addEventListener('click', (e) => {

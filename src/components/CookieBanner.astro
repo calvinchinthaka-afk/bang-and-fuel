@@ -1,0 +1,30 @@
+---
+// Asks before Google Analytics runs. Accept and Decline are equally prominent, as the
+// ICO expects. The choice can be changed any time on /privacy.
+---
+
+<div data-cookie-banner hidden class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-line bg-panel/95 backdrop-blur p-5 shadow-2xl">
+  <p class="text-sm text-white/85">
+    Can we use analytics cookies to see how the site is used? It helps us improve it. No ads, and nothing that identifies you.
+    <a href="/privacy" class="underline hover:text-red-bright">Privacy</a>
+  </p>
+  <div class="mt-4 flex gap-3">
+    <button type="button" class="btn btn-white flex-1" data-consent="granted">Accept</button>
+    <button type="button" class="btn btn-white flex-1" data-consent="denied">Decline</button>
+  </div>
+</div>
+
+<script>
+  const banner = document.querySelector<HTMLElement>('[data-cookie-banner]')!;
+  let choice: string | null = null;
+  try { choice = localStorage.getItem('bf-analytics'); } catch {}
+  if (!choice) banner.hidden = false;
+  banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const value = b.dataset.consent!;
+      try { localStorage.setItem('bf-analytics', value); } catch {}
+      if (value === 'granted') (window as any).bfLoadGA?.();
+      banner.hidden = true;
+    }),
+  );
+</script>
