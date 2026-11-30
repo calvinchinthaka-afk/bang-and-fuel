@@ -1,21 +1,117 @@
-# Bang and Fuel website: handoff
+# Bang & Fuel website: handoff
 
 _Last updated 30 November 2026_
 
-## Current state
+**Live at https://bangandfuel.com.** The site and all its services are set up, but most of the content is still placeholder. The forms don't work yet, and the shop has nothing for sale.
 
-- **Built and live.** It's a static Astro 7 + Tailwind 4 site, and `npm run build` passes (15 pages).
-- **Checked** at mobile and desktop widths with no console errors.
-- **Live at https://bangandfuel.com** on GitHub Pages. The repo is https://github.com/calvinchinthaka-afk/bang-and-fuel (public), and every push to `main` redeploys the site. `www.bangandfuel.com` and the old `calvinchinthaka-afk.github.io/bang-and-fuel` address both redirect to it. HTTPS is on and enforced (GitHub's certificate covers both names and renews itself).
-- **DNS** is at one.com (Domain → DNS settings → DNS records). Under Personal DNS settings there are 4 A records for `bangandfuel.com` (185.199.108.153, .109.153, .110.153 and .111.153) and a CNAME making `www` point to `calvinchinthaka-afk.github.io`. one.com switched off its own standard website A records automatically. The email records (MX, SPF and DKIM) are still on and haven't been changed.
-- **Brand:** headings use Roboto Condensed Black Italic, the closest free match to the logo's English lettering. The real logo is in (header, footer, favicon, home-screen icon and the default share image). The brand red is `#bb002d`; red text uses a brighter tint, `#ef2a52`, so it's readable on black. Logo files are in `brand/`: white, black and red on transparent, plus the original red square, a traced vector (`logo.svg`) and 4500px print files (`print-logo-*.png`).
-- **Google Search Console:** `https://bangandfuel.com/` is verified under Calvin's personal Google account (30 November 2026), the sitemap is submitted and home page indexing was requested. Verification uses `public/google4d38e0ee8fab78fa.html`: **don't delete that file**.
-- **Google Analytics 4:** property "Bang & Fuel - bangandfuel.com" (Measurement ID `G-ZRSRNTZTT6`) under Calvin's Google Analytics account. The ID is the `PUBLIC_GA_ID` repository variable on GitHub (Settings → Secrets and variables → Actions → Variables). GA only loads after a visitor clicks Accept on the cookie banner (`src/components/CookieBanner.astro`), and the choice can be changed on /privacy.
-- **SEO:** placeholder pages (example episodes, products without a `buyUrl`, the 404) are `noindex` and left out of the sitemap, and placeholder social links are hidden. Both come back automatically once the real content is filled in.
-- **Placeholder content:** every photo, the two example episodes, the address, the socials and the prices.
-- **Untested:** the forms (Formspree), because its key isn't set.
-- **Shop:** merch checkout runs on the free Printify Pop-Up Store https://bang-fuel.printify.me (Printify store "Bang & Fuel", Minimal template, Dark palette). Products so far: "Bang & Fuel Logo Tee" (Gildan 5000, black and red, S–5XL, printed in the UK by Shirt Monkey, cost about £7.09–£8.35), saved as an **unpublished draft with no price set**. To launch it: set the price in Printify, publish it, then put its Pop-Up Store link in `buyUrl` and the price in `src/content/products/bang-and-fuel-tee.md`. Until then the website says "Coming soon". The Pop-Up Store logo still needs adding by hand: More → Customize store → Brand → Add Logo, using `brand/logo-white-transparent.png`. Its GPSR setting is "Non-EU", which restricts UK shipping for some products: check it in Printify → Settings before selling.
-- **Brief:** the "Bang and Fuel" tab of the Claude Doc https://claude.ai/artifact/5WtJoiLRbVY6bJAQUdNXuS
+## At a glance
+
+| What | Where | Status |
+|---|---|---|
+| Website | https://bangandfuel.com | ✅ Live, HTTPS enforced |
+| Code | https://github.com/calvinchinthaka-afk/bang-and-fuel (public) | ✅ Every push to `main` redeploys automatically |
+| Hosting | GitHub Pages | ✅ Free |
+| Domain and DNS | one.com | ✅ Points at GitHub Pages; email records unchanged |
+| Search | Google Search Console | ✅ Verified, sitemap submitted |
+| Analytics | Google Analytics 4, `G-ZRSRNTZTT6` | ✅ Recording; only runs after cookie consent |
+| Merch | Printify Pop-Up Store https://bang-fuel.printify.me | ⚠️ Store is live, but the one product is an unpublished draft |
+| Enquiry forms | Formspree | ❌ Not connected: submissions fail |
+| Content | `src/content/`, `src/data/site.json` | ⚠️ Mostly placeholder |
+
+## Do these first
+
+1. **Connect the forms.** This is the most urgent. Sign up at formspree.io (free), create a form, and put its ID in `formEndpoint` in `src/data/site.json`. Until then, every enquiry form on the site fails, and nobody can book through it.
+2. **Add the studio address, postcode, phone and email** to `src/data/site.json`. They appear in the footer, on the Book page and in the business details Google reads. Then set up a **Google Business Profile**, which brings in most local search traffic.
+3. **Fix the Printify UK shipping setting.** Printify → Settings → Store name → GPSR is currently "Non-EU", which removes the UK from shipping for some products.
+4. **Launch the tee.** Set its price in Printify, publish it, then put its Pop-Up Store link in `buyUrl` and the price in `src/content/products/bang-and-fuel-tee.md`.
+5. **Add the logo to the Pop-Up Store.** Printify → More → Customize store → Brand → Add Logo, using `brand/logo-white-transparent.png`, then Publish changes.
+6. **Mark key events in GA4** once events have arrived (Admin → Events → star the event): `studio_enquiry`, `training_enquiry`, `activation_enquiry`, `guest_application` and `book_click`. GA only lets you star an event after it has received it, so the enquiry events can't be starred until the forms work.
+
+## Still needed from Calvin
+
+- Studio street address, postcode, phone and email
+- Formspree form ID
+- Social handles (Instagram, YouTube, TikTok, Facebook) and podcast links (Spotify, Apple Podcasts, YouTube)
+- Package prices (currently `From £XXX` or `POA`), the studio kit list, training capacities and size charts
+- Merch prices, and any more merch designs
+- Real podcast episodes, so the two example episodes can be deleted
+- Real photos, a hero video loop and a studio walkthrough video
+- Answers to the 11 `[CALVIN: …]` notes (1 on the About page, 10 across the 5 draft journal articles). The cost article needs real prices.
+
+## Services and accounts
+
+### Domain (one.com)
+
+Domain → DNS settings → DNS records, under Personal DNS settings:
+
+- 4 A records for `bangandfuel.com`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+- CNAME `www` → `calvinchinthaka-afk.github.io`
+
+one.com switched off its own standard website records automatically. The email records (MX, SPF and the DKIM CNAMEs) are untouched. There's an unpaid one.com invoice on the account; check it, because the domain depends on that account.
+
+### Hosting (GitHub Pages)
+
+- The custom domain is set in repo → Settings → Pages, with **Enforce HTTPS** on. The certificate covers `bangandfuel.com` and `www`, and renews itself.
+- If GitHub ever shows no certificate, remove the custom domain and save it again. That's what got the first one issued.
+- `.github/workflows/deploy.yml` builds with `SITE_URL=https://bangandfuel.com` and reads `PUBLIC_GA_ID` from the repository variables.
+
+### Google Search Console
+
+- `https://bangandfuel.com/` is verified (URL-prefix property) under Calvin's personal Google account. It is not under the Brand Human account; it was removed from there.
+- The sitemap `sitemap-index.xml` is submitted, and indexing of the home page was requested on 30 November 2026.
+- Verification relies on `public/google4d38e0ee8fab78fa.html`. **Don't delete that file.**
+
+### Google Analytics 4
+
+- Property **"Bang & Fuel - bangandfuel.com"** (ID 566307796, Measurement ID `G-ZRSRNTZTT6`), in Calvin's existing Analytics account. It's separate from his other properties. UK time zone, GBP.
+- The ID is the `PUBLIC_GA_ID` repository variable (GitHub → Settings → Secrets and variables → Actions → Variables).
+- **Consent:** GA loads only after a visitor clicks Accept on the cookie banner (`src/components/CookieBanner.astro`), as UK PECR/GDPR require. Accept and Decline are equally prominent. Visitors can change their choice on /privacy, and turning analytics off deletes the `_ga` cookies.
+- **Events sent by the site** (also listed in the README):
+
+| Event | When |
+|---|---|
+| `studio_enquiry`, `training_enquiry`, `activation_enquiry`, `guest_application` | An enquiry form is sent successfully. Can't happen until Formspree is connected |
+| `book_click` | Any link to the Book page |
+| `package_click` | A package's button |
+| `phone_click`, `email_click` | Phone number or email address clicked |
+| `social_click` | Instagram, TikTok, Facebook, YouTube, Spotify or Apple Podcasts link |
+| `store_click` | Link to the Printify store from the Shop page |
+| `merch_click` | "Buy now" on a product page |
+| `episode_play` | Play pressed on an episode |
+
+`book_click`, `package_click` and page views were tested on the live site, and GA Realtime showed the visits.
+
+### Printify (merch)
+
+- Store **"Bang & Fuel"**, sold through the free **Pop-Up Store** at https://bang-fuel.printify.me (Minimal template, Dark palette, United Kingdom). Printify takes the payment, prints and ships, so there's no stock to hold.
+- **Bang & Fuel Logo Tee:** Gildan 5000 heavy cotton, black and red, S–5XL, white logo across the chest. Printed in the UK by Shirt Monkey. Costs about £7.09 (S–XL) to £8.35 (2XL+), with shipping charged to the buyer. **Unpublished draft, no price set.**
+- The product editor shows prices in USD, although the store was switched to GBP. Check the price shown on the live Pop-Up Store after publishing.
+- On the website, each product page's "Buy now" goes to `buyUrl`. With no `buyUrl`, the page says "Coming soon" and is hidden from Google.
+
+## Brand
+
+- **Logo:** the white version is used in the header and footer (`src/assets/images/logo.png`, via `src/components/Logo.astro`).
+- **Colours:** brand red `#bb002d` (`--color-red`) for buttons and blocks of colour; `#ef2a52` (`--color-red-bright`) for red text, because the brand red is too dark to read as small text on black. Both are in `src/styles/global.css`.
+- **Font:** headings use Roboto Condensed Black Italic, the closest free match to the logo's English lettering. Body text is Inter.
+- **Icons and share image:** `public/favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png`, `icon-512.png` and `og-default.jpg`, all generated from the logo.
+- **`brand/` folder** (for merch, Printify and socials):
+  - `logo-white-transparent.png`, `logo-black-transparent.png`, `logo-red-transparent.png`: for screens
+  - `logo.svg`: a vector traced from the logo
+  - `print-logo-white-4500.png`, `-black-`, `-red-`: 4500px print files, 300 DPI at 15 inches
+  - `logo-square-red.jpg`: the original artwork
+
+  The black and white versions were made from the red artwork. Swap in the original files if you have them.
+
+## SEO
+
+- Every page has a unique title, a description, a canonical link, Open Graph and Twitter tags, and valid structured data:
+  - LocalBusiness on every page, with logo and area served (Chelmsford, Essex)
+  - WebSite on the home page
+  - Service, PodcastSeries, PodcastEpisode or Product on their own pages
+- The brand name is **"Bang & Fuel"**, with "Bang and Fuel" as `alternateName`.
+- **Hidden from Google until real:** the example episodes (title contains "replace me"), products without a `buyUrl`, and the 404 page. They get `noindex` and are dropped from the sitemap after each build (`dropNoindexFromSitemap` in `astro.config.mjs`). This lifts automatically once the content is real.
+- **Placeholder links are hidden:** social and listen links still containing `YOUR_…` aren't shown and aren't in the schema (`src/lib/links.ts`). They appear once filled in.
+- **Biggest SEO wins still to come:** the real address, a Google Business Profile, and publishing the 5 journal articles. Set `draft: false` on each. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
 
 ## Run it
 
@@ -25,7 +121,7 @@ npm run dev      # http://localhost:4321
 npm run build    # output in dist/
 ```
 
-Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/opt/homebrew/bin:$PATH` first.
+Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/opt/homebrew/bin:$PATH` first. To test analytics locally, build with `PUBLIC_GA_ID=G-ZRSRNTZTT6 npm run build`.
 
 ## What's on the site
 
@@ -36,48 +132,37 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 | Training | `/training` | Packages and an enquiry form |
 | Activations | `/activations` | Brand activation packages and a form |
 | Podcast | `/podcast`, `/podcast/[id]` | Episode list, a be-a-guest form, show notes and transcripts |
-| Shop | `/shop`, `/shop/[id]` | "Buy now" links to the Printify Pop-Up Store, and a size guide. Shows "Coming soon" until a product has a `buyUrl` |
+| Shop | `/shop`, `/shop/[id]` | "Buy now" goes to the Printify Pop-Up Store. Shows "Coming soon" until a product has a `buyUrl` |
 | Book | `/book` | General enquiry form. `?type=studio\|training\|podcast\|activations` preselects the type |
-| About | `/about` | Has `[CALVIN: …]` notes to fill in |
+| About | `/about` | Has a `[CALVIN: …]` note to fill in |
 | Journal | `/journal`, `/journal/[id]` | 5 launch articles, all `draft: true` |
-| Privacy | `/privacy` | Analytics opt-out |
-| Also | `/rss.xml`, sitemap, 404 | |
-
-There's LocalBusiness schema on every page, plus PodcastSeries, PodcastEpisode and Product schema on their own pages. GA4 loads only when `PUBLIC_GA_ID` is set. The README lists the tracked events.
+| Privacy | `/privacy` | Explains analytics, forms and Printify; switch analytics on or off |
+| Also | `/rss.xml`, sitemap, robots.txt, 404 | |
 
 ## Key files
 
-- `src/data/site.json`: address, contact details, the Formspree endpoint, socials, listen links, the shop link and videos
+- `src/data/site.json`: name, description, address, contact details, Formspree endpoint, socials, listen links, shop link and videos
 - `src/content/`: episodes, packages, partners, products and journal articles, one Markdown file each
-- `src/styles/global.css`: the brand red `--color-red` and the text tint `--color-red-bright`
-- `src/components/Logo.astro`: the logo (`src/assets/images/logo.png`)
-- `brand/`: logo files for merch, Printify and socials
-- `astro.config.mjs`: the site URL (`SITE_URL`, set in the deploy workflow) and optional `BASE_PATH`
-- `src/pages/robots.txt.ts`: generates robots.txt with the sitemap URL
-- `scripts/make-placeholders.mjs`: generates the placeholder images
-- `.github/workflows/deploy.yml`: deploys to GitHub Pages
-- `README.md`: the full how-to for adding content, deploying, forms, merch, Google Business Profile, GA4 and Search Console
-
-## Still needed from Calvin
-
-1. ~~Domain name~~ (bangandfuel.com, connected)
-2. ~~Logo files and the exact red hex~~ (done 29 November 2026)
-3. Studio street address, postcode, phone and email
-4. Package prices (they currently say `From £XXX` or `POA`), the studio kit list, training capacities and size charts
-5. Real episodes, so the two example episodes can be deleted
-6. Real photos, a hero video loop and a studio walkthrough video
-7. Account keys: the Formspree form ID, social handles, Spotify/Apple/YouTube links, merch designs for Printify, and a GA4 ID
-8. Answers to the 24 `[CALVIN: …]` notes across the About page and the 5 draft articles. The cost article needs real prices.
-
-## Next steps
-
-1. ~~Make a git repo and deploy it~~ (done 28 November 2026, on GitHub Pages).
-2. ~~Connect bangandfuel.com~~ (done 28 November 2026). HTTPS enforced 29 November 2026. If GitHub ever shows no certificate, remove and re-save the custom domain in repo → Settings → Pages.
-3. Put in the real content as it arrives.
-4. Set up Formspree and GA4, add products in Printify and set each `buyUrl`, then test each form and a checkout.
-5. Publish the drafts by setting `draft: false`. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
-6. ~~Search Console~~ (done 30 November 2026). Set up a Google Business Profile once the studio address is confirmed.
+- `src/layouts/Base.astro`: head tags, schema, the GA loader and site-wide click tracking
+- `src/components/CookieBanner.astro`: the consent banner
+- `src/lib/links.ts`: hides placeholder links
+- `src/styles/global.css`: colours and fonts
+- `astro.config.mjs`: site URL, sitemap and the noindex filter
+- `public/google4d38e0ee8fab78fa.html`: Search Console verification (keep it)
+- `brand/`: logo and print files
+- `README.md`: the full how-to for adding content, forms, merch, GA4, Search Console and Google Business Profile
 
 ## History
 
-The site was built in the "Team Calvin Racing website" Claude session. It was moved to the "Bang & Fuel website" session on 28 November 2026, which is now the only session for this site.
+- **28 Nov 2026:**
+  - Built in the "Team Calvin Racing website" Claude session, then moved to the "Bang & Fuel website" session, which is now the only session for this site.
+  - Pushed to GitHub, deployed on GitHub Pages, and connected bangandfuel.com through one.com DNS.
+- **29 Nov 2026:**
+  - HTTPS enforced.
+  - Printify Pop-Up Store created, and the shop switched from Shopify to Printify.
+  - Real logo, brand red and matching heading font added.
+- **30 Nov 2026:**
+  - First tee drafted in Printify.
+  - SEO pass done, Search Console verified and the sitemap submitted.
+  - GA4 set up behind a consent banner.
+  - Click-event tracking added, and all tags checked.
