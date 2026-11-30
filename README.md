@@ -209,6 +209,11 @@ The site already includes LocalBusiness schema with the address from `site.json`
 | `merch_click` | "Buy now" clicked on a product page |
 | `episode_play` | Play pressed on an episode |
 | `package_click` | A package's button clicked |
+| `book_click` | Any link to the Book page (header button, hero, page CTAs) |
+| `phone_click` | Phone number tapped |
+| `email_click` | Email address clicked |
+| `store_click` | Link to the Printify store on the Shop page |
+| `social_click` | Instagram, TikTok, Facebook, YouTube, Spotify or Apple Podcasts link |
 
 Mark the four enquiry events as **key events** in GA4 (Admin → Events).
 

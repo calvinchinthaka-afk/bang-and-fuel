@@ -115,10 +115,26 @@ const schemas = [business, ...(website ? [website] : []), ...(schema ? (Array.is
     <Footer />
     {gaId && <CookieBanner />}
     <script>
-      // [data-track="event_name"] clicks are sent to GA4 (if enabled).
+      // Click tracking for GA4 (only sends anything once the visitor has accepted analytics).
+      // 1. Elements with data-track="event_name" send that event.
+      // 2. Links are also tracked by where they go, so every Book button, phone number,
+      //    social icon and store link is covered without tagging each one.
       document.addEventListener('click', (e) => {
-        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
-        if (el) (window as any).bfTrack?.(el.dataset.track, { page: location.pathname, label: el.dataset.label ?? '' });
+        const track = (window as any).bfTrack;
+        if (!track) return;
+        const target = e.target as HTMLElement;
+        const el = target.closest<HTMLElement>('[data-track]');
+        if (el) track(el.dataset.track, { page: location.pathname, label: el.dataset.label ?? '' });
+        const a = target.closest<HTMLAnchorElement>('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href')!;
+        const label = (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 80);
+        const params = { page: location.pathname, label, link_url: a.href };
+        if (/^\/book\/?(\?|#|$)/.test(href)) track('book_click', params);
+        else if (href.startsWith('tel:')) track('phone_click', params);
+        else if (href.startsWith('mailto:')) track('email_click', params);
+        else if (/printify\.me/.test(a.hostname) && !a.dataset.merch) track('store_click', params);
+        else if (/(instagram|tiktok|facebook|youtube|spotify|apple)\.com$/.test(a.hostname.replace(/^www\.|^open\.|^podcasts\./, ''))) track('social_click', params);
       });
     </script>
   </body>
