@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import site from '../data/site.json';
+import { fmtDate } from '../lib/content';
+type Event = { name: string; date: string; place: string; url?: string };
+const events = (site.events as Event[]).filter((e) => new Date(e.date) >= new Date(new Date().toDateString())).sort((a, b) => a.date.localeCompare(b.date));
+---
+<Base title="Car Events and Meets" description="Where to find Bang & Fuel in person: car shows, meets and recordings. Events are listed here once the date and the place have been confirmed." noindex={events.length === 0}>
+  <PageHeader photo="track" pos="50% 60%" title="Events" intro="Where to find us in person." />
+  <section class="mx-auto max-w-[88rem] px-5 md:px-12 py-16 md:py-24">
+    {events.length > 0 ? (
+      <ul class="border-b border-line">{events.map((e) => (
+        <li class="border-t border-line py-8"><h2 class="text-3xl">{e.name}</h2>
+          <p class="mt-2 text-lg"><time datetime={e.date}>{fmtDate(new Date(e.date))}</time>, {e.place}</p>
+          {e.url && <a href={e.url} class="btn mt-5">Event details</a>}</li>
+      ))}</ul>
+    ) : (
+      <>
+        <h2 class="big mb-5">Nothing booked yet</h2>
+        <p class="text-lg max-w-2xl">Shows and meets will be listed here once they're confirmed.</p>
+        <div class="mt-8 flex flex-wrap gap-4"><a href="/partnerships" class="btn">Running an event?</a><a href="/podcast" class="btn">Go to the podcast</a></div>
+      </>
+    )}
+  </section>
+</Base>

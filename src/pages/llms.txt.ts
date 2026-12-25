@@ -19,6 +19,9 @@ export async function GET(ctx: APIContext) {
 - [Studio hire](${url('/studio/')}): what the studio has and how it can be hired
 - [Reviews and articles](${url('/journal/')}): all articles
 - [About](${url('/about/')}): who runs it
+- [Our mission](${url('/mission/')})
+- [Partnerships](${url('/partnerships/')}): for car brands, builders, clubs and creators
+- [Help](${url('/help/')})
 
 ## Articles
 
@@ -31,6 +34,7 @@ ${posts.map((p) => `- [${p.data.title}](${url(`/journal/${p.id}/`)}): ${p.data.d
 - [Terms of use](${url('/terms/')})
 - [Accessibility](${url('/accessibility/')})
 - [Images and AI](${url('/images-and-ai/')})
+- [Environmental responsibility](${url('/environmental-responsibility/')})
 `;
   return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

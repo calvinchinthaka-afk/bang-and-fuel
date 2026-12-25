@@ -36,6 +36,9 @@
     { "name": "Facebook", "url": "https://www.facebook.com/YOUR_PAGE" }
   ],
 
+  "events": [],
+  "eventsNote": "Add confirmed events only: { \"name\": \"\", \"date\": \"2027-05-01\", \"place\": \"\", \"url\": \"\" }. The events page stays out of Google until there is one.",
+
   "shop": {
     "url": "https://bang-fuel.printify.me",
     "note": "The Printify Pop-Up Store. Printify takes payment, prints and ships. Each product file's buyUrl links to its page on this store."

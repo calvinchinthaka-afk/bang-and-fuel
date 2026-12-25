@@ -1,0 +1,16 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { canBook } from '../lib/links';
+// Signposts only. The answers live on the pages linked, so nothing is answered twice.
+const groups = [
+  { title: 'Hiring the studio', links: [['/studio#packages', 'Half days and full days'], ['/studio', 'What is in the studio'], ['/book', canBook ? 'Ask for a date' : 'Booking, opening soon']] },
+  { title: 'Bringing a car', links: [['/journal/how-to-prepare-a-car-for-filming', 'Get your car ready to film'], ['/journal/how-to-film-and-light-a-car-indoors', 'Light a car indoors'], ['/journal/how-to-film-a-car-review', 'Plan a car review']] },
+  { title: 'The podcast', links: [['/podcast', 'About the show'], ['/podcast#be-a-guest', 'Be a guest'], ['/journal/how-to-start-a-car-podcast', 'Start a car podcast of your own']] },
+  { title: 'This website', links: [['/cookies', 'Change your cookie choice'], ['/accessibility', 'Accessibility'], ['/policies', 'All policies'], ['/site-map', 'Site map']] },
+];
+---
+<Policy title="Help With Studio Hire, Cars and the Podcast" heading="Help" description="Find the right page fast: hiring the Bang & Fuel studio in Essex, getting a car ready to film, being a podcast guest, and your cookie and privacy choices.">
+  <p>Choose what you need help with.</p>
+  {groups.map((g) => <><h2>{g.title}</h2><ul class="tap">{g.links.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul></>)}
+  <p>Can't find it? Go to <a href="/contact">contact</a>.</p>
+</Policy>

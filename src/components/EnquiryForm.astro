@@ -5,8 +5,8 @@ import site from '../data/site.json';
 import { isReal } from '../lib/links';
 
 type Variant = 'studio' | 'guest' | 'general';
-interface Props { variant: Variant; packages?: string[]; submitLabel?: string }
-const { variant, packages = [], submitLabel = 'Send enquiry' } = Astro.props;
+interface Props { variant: Variant; packages?: string[]; submitLabel?: string; closedTitle?: string; closedText?: string }
+const { variant, packages = [], submitLabel = 'Send enquiry', closedTitle, closedText } = Astro.props;
 
 const meta: Record<Variant, { subject: string; event: string }> = {
   studio: { subject: 'Studio hire enquiry', event: 'studio_enquiry' },
@@ -28,8 +28,8 @@ const today = new Date().toISOString().slice(0, 10);
 
 {!connected && !mailto ? (
   <div class="border-l-2 border-red pl-5">
-    <p class="font-display uppercase text-2xl">{variant === 'guest' ? 'Guest applications open soon' : 'Online booking opens soon'}</p>
-    <p class="mt-2">{variant === 'guest' ? 'You will be able to apply here.' : 'You will be able to ask for a date and a price here.'}</p>
+    <p class="font-display uppercase text-2xl">{closedTitle ?? (variant === 'guest' ? 'Guest applications open soon' : 'Online booking opens soon')}</p>
+    <p class="mt-2">{closedText ?? (variant === 'guest' ? 'You will be able to apply here.' : 'You will be able to ask for a date and a price here.')}</p>
   </div>
 ) : (
 <form action={connected ? site.formEndpoint : `mailto:${mailto}`} method="POST" class="grid gap-5" data-enquiry data-mailto={mailto} data-event={meta[variant].event}>

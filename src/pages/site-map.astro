@@ -1,0 +1,12 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { footerGroups } from '../data/footer';
+import { getJournal } from '../lib/content';
+const posts = await getJournal();
+---
+<Policy title="Site Map: Every Page on Bang & Fuel" heading="Site map" description="A list of every page on the Bang & Fuel website: the car podcast, studio hire near Chelmsford, all guides and articles, help pages and our policies.">
+  <p><a href="/">Home</a></p>
+  {footerGroups.map((g) => <><h2>{g.title}</h2><ul class="tap">{g.links.map(([href, name]) => <li><a href={href}>{name}</a></li>)}</ul></>)}
+  <h2>All articles</h2>
+  <ul class="tap">{posts.map((p) => <li><a href={`/journal/${p.id}`}>{p.data.title}</a></li>)}</ul>
+</Policy>

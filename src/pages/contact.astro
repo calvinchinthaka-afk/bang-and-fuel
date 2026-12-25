@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import site from '../data/site.json';
+import { canBook } from '../lib/links';
+const links = [['/studio', 'Hire the studio'], ['/podcast#be-a-guest', 'Be a podcast guest'], ['/partnerships', 'Work with us'], ['/help', 'Get help']];
+---
+<Base title="Contact Bang & Fuel" description="Contact Bang & Fuel, the car podcast and studio near Chelmsford, Essex, about hiring the studio, being a podcast guest or working together on something." noindex={!canBook}>
+  <PageHeader photo="studioRed" pos="50% 60%" title="Contact" intro="Studio hire, the podcast or an idea to share." />
+  <div class="mx-auto max-w-[88rem] px-5 md:px-12 py-16 md:py-24 grid gap-14 lg:grid-cols-[1.6fr_1fr]">
+    <section>
+      <h2 class="big mb-6">Send a message</h2>
+      <EnquiryForm variant="general" submitLabel="Send message" closedTitle="Messages open soon" closedText="We can't receive messages here yet. Please check back." />
+      {site.phone && <p class="mt-6">Or call <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="font-semibold underline underline-offset-4">{site.phone}</a>.</p>}
+    </section>
+    <section>
+      <h2 class="text-3xl mb-4">What is it about?</h2>
+      <ul class="border-b border-line">{links.map(([href, name]) => <li class="border-t border-line"><a href={href} class="flex items-center min-h-14 text-lg hover:text-red-bright">{name}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

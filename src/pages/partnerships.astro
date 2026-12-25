@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+const who = [
+  { name: 'Car and parts brands', text: 'Film a product, or bring a car and someone who knows it well.' },
+  { name: 'Builders and workshops', text: 'Show how the work is done, with the finished car in shot.' },
+  { name: 'Clubs and events', text: 'Tell us about your meet, your show or your members.' },
+  { name: 'Podcasters and creators', text: 'Swap guests or make an episode together.' },
+];
+---
+<Base title="Partnerships for Car Brands and Creators" description="Work with Bang & Fuel, a car podcast and studio near Chelmsford, Essex. For car brands, builders, workshops, clubs, events, podcasters and creators.">
+  <PageHeader photo="night" pos="62% 50%" title="Partnerships" intro="Got a car, a product or an event? Let's make something worth watching." />
+  <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-16 md:pt-24">
+    <h2 class="big mb-8">Who we'd like to work with</h2>
+    <ul class="grid gap-x-12 gap-y-8 md:grid-cols-2">{who.map((w) => <li class="border-t border-line pt-5"><h3 class="text-2xl">{w.name}</h3><p class="mt-2 text-lg">{w.text}</p></li>)}</ul>
+    <p class="mt-10 text-lg max-w-2xl">If we're paid, given something or lent something for a video or post, we'll label it as an ad. For ideas, read <a href="/journal/automotive-brand-activation-ideas" class="font-semibold underline underline-offset-4">content ideas for car brands</a>.</p>
+  </section>
+  <section class="mx-auto max-w-[88rem] px-5 md:px-12 py-16 md:py-24">
+    <h2 class="big mb-6">Tell us your idea</h2>
+    <div class="max-w-3xl"><EnquiryForm variant="general" submitLabel="Send your idea" closedTitle="Partnership requests open soon" closedText="We can't receive messages here yet. Please check back." /></div>
+  </section>
+</Base>
