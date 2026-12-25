@@ -64,7 +64,7 @@ const journal = defineCollection({
       date: z.coerce.date(),
       updated: z.coerce.date().optional(),
       author: z.string().default('Bang & Fuel'),
-      cluster: z.enum(['podcasting', 'filming-cars', 'studio-hire', 'activations', 'training', 'episodes']),
+      cluster: z.enum(['reviews', 'podcasting', 'filming-cars', 'studio-hire', 'activations', 'training', 'episodes']),
       pillar: z.boolean().default(false),
       cover: image(),
       coverAlt: z.string(),

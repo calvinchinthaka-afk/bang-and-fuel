@@ -117,7 +117,7 @@ Create `src/content/journal/my-article.md`:
 title: "How to Prepare as a Podcast Guest"
 description: "~150 characters. Shown on Google and when shared."
 date: 2027-02-01
-cluster: podcasting     # podcasting | filming-cars | studio-hire | activations | training | episodes
+cluster: reviews        # reviews (car reviews) | podcasting | filming-cars | studio-hire | activations | training | episodes
 pillar: false           # true for the one big guide in each cluster
 cover: ../../assets/images/journal/guest-prep.jpg
 coverAlt: Describe the photo

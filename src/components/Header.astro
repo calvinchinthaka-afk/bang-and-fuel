@@ -1,24 +1,24 @@
 ---
 import Logo from './Logo.astro';
 const links = [
-  { href: '/studio', label: 'Studio hire' },
   { href: '/podcast', label: 'Podcast' },
-  { href: '/journal', label: 'Guides' },
+  { href: '/journal', label: 'Reviews & articles' },
+  { href: '/studio', label: 'Studio hire' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 
-<header class="sticky top-0 z-40 bg-ink">
+<header class="band-steel sticky top-0 z-40">
   <div class="mx-auto max-w-7xl px-4 h-20 flex items-center justify-between gap-4">
     <a href="/" aria-label="Bang and Fuel home"><Logo /></a>
 
     <nav class="hidden lg:flex items-center gap-9 text-lg font-semibold" aria-label="Main">
       {links.map((l) => (
-        <a href={l.href} class:list={['hover:text-white transition-colors', isActive(l.href) ? 'text-white underline decoration-pink decoration-4 underline-offset-8' : 'text-white']}
+        <a href={l.href} class:list={['hover:text-white transition-colors', isActive(l.href) ? 'text-white underline decoration-red decoration-4 underline-offset-8' : 'text-white']}
            aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
-      <a href="/book" class="btn btn-red !py-2.5 !px-4">Book the studio</a>
+      <a href="/podcast#be-a-guest" class="btn btn-red !py-2.5 !px-4">Be a guest</a>
     </nav>
 
     <details class="lg:hidden group">
@@ -28,11 +28,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </summary>
-      <nav class="fixed left-0 right-0 top-20 bg-ink border-b border-line px-4 py-4 flex flex-col font-display uppercase text-3xl" aria-label="Mobile">
+      <nav class="fixed left-0 right-0 top-20 band-steel border-b border-line px-4 py-4 flex flex-col font-display uppercase text-3xl" aria-label="Mobile">
         {links.map((l) => (
-          <a href={l.href} class:list={['py-3 border-b border-line/70', isActive(l.href) && 'text-red-bright']}>{l.label}</a>
+          <a href={l.href} class:list={['py-3 border-b border-line/70', isActive(l.href) && 'underline decoration-red decoration-4 underline-offset-8']}>{l.label}</a>
         ))}
-        <a href="/book" class="btn btn-red mt-4">Book the studio</a>
+        <a href="/podcast#be-a-guest" class="btn btn-red mt-4">Be a guest</a>
       </nav>
     </details>
   </div>

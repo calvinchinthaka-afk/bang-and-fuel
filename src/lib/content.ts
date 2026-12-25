@@ -14,8 +14,9 @@ export const getProducts = async () =>
   (await getCollection('products', (p) => import.meta.env.DEV || !!p.data.buyUrl)).sort((a, b) => a.data.order - b.data.order);
 
 export const clusters: Record<string, string> = {
-  podcasting: 'Podcasting',
+  reviews: 'Car reviews',
   'filming-cars': 'Filming cars',
+  podcasting: 'Podcasting',
   'studio-hire': 'Studio hire',
   activations: 'For car brands',
   training: 'Training & workshops',

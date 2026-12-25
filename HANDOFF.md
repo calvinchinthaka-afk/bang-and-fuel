@@ -90,8 +90,8 @@ one.com switched off its own standard website records automatically. The email r
 ## Brand
 
 - **Logo:** the white version is used in the header and footer (`src/assets/images/logo.png`, via `src/components/Logo.astro`).
-- **Colours:** neon red `#e0002f` (`--color-red`; the logo artwork's red is `#bb002d`), pink, cyan and violet, all at the top of `src/styles/global.css`.
-- **Font:** headings use Chakra Petch Bold Italic. Body text is Inter. Japanese signs use the visitor's own Japanese font.
+- **Colours:** red `#be0428` (`--color-red`; the logo artwork's red is `#bb002d`), dark steel and light concrete, at the top of `src/styles/global.css`.
+- **Font:** headings use Roboto Condensed Black Italic, the closest free match to the logo's English lettering (Calvin's choice; he rejected the squarer Chakra Petch). If the original logo font file turns up, use that. Body text is Inter. 
 - **Icons and share image:** `public/favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png`, `icon-512.png` and `og-default.jpg`, all generated from the logo.
 - **`brand/` folder** (for merch, Printify and socials):
   - `logo-white-transparent.png`, `logo-black-transparent.png`, `logo-red-transparent.png`: for screens
@@ -126,13 +126,13 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 
 | Page | Path | Notes |
 |---|---|---|
-| Home | `/` | Neon street hero, studio and podcast panels, access, how booking works, guides |
+| Home | `/` | The car podcast first: topics, be a guest, guides. Studio hire is a smaller section at the end |
 | Studio hire | `/studio` | Kit list, packages and booking form. The kit list is at the top of `studio.astro` |
 | Podcast | `/podcast`, `/podcast/[id]` | Episode list, a be-a-guest form, show notes and transcripts |
 | Shop | `/shop`, `/shop/[id]` | "Buy now" goes to the Printify Pop-Up Store. Shows "Coming soon" until a product has a `buyUrl` |
 | Book | `/book` | General enquiry form. `?type=studio\|podcast` preselects the type |
 | About | `/about` | Linked from the footer |
-| Guides | `/journal`, `/journal/[id]` | 8 guides, live |
+| Reviews & articles | `/journal`, `/journal/[id]` | 8 articles live, no car reviews yet |
 | Privacy | `/privacy` | Explains analytics, forms and Printify; switch analytics on or off |
 | Also | `/rss.xml`, sitemap, robots.txt, 404 | |
 
@@ -149,12 +149,14 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 - `brand/`: logo and print files
 - `README.md`: the full how-to for adding content, forms, merch, GA4, Search Console and Google Business Profile
 
-## Design (neon redesign, December 2026)
+## Design (industrial garage, December 2026)
 
-- Japanese neon street look: violet night base, red, pink and cyan neon, upright Japanese signs. Calvin asked for this and rejected the earlier black design and its line-drawn car, so don't bring either back.
-- `src/assets/images/neon-street.jpg` is **AI-made artwork** (ElevenLabs), not a photo of the studio. Don't caption it as the studio. Swap in real photos when they exist.
-- Guide covers are neon signs drawn by `scripts/make-covers.mjs`; each word's meaning is noted in that file.
-- The menu is only Studio hire, Podcast and Guides. `/training`, `/activations` and `/car-reviews` were removed and redirect to `/studio` (`astro.config.mjs`). The shop page still exists but nothing links to it.
+- Calvin's direction: an industrial garage feel, with the car podcast first, reviews and articles second and studio hire third. The reference is driven.site for its culture and structure, **without its card boxes**. Earlier versions he turned down: black with a line-drawn car, and Japanese neon. The Japanese line in the logo stays.
+- Materials: light concrete, chipped red paint, dark steel, and a roller door with a red and white safety rail. `scripts/make-textures.mjs` makes the concrete, paint, article covers and share image. The door rolls up once on the home page.
+- Articles are listed as long headline rows (`src/components/GuideList.astro`), not cards.
+- There are no photos yet. Real pictures of the studio and cars are the biggest improvement left.
+- The menu is Podcast, Reviews & articles and Studio hire, plus Be a guest. `/training`, `/activations` and `/car-reviews` redirect to `/studio` (`astro.config.mjs`). The shop page still exists but nothing links to it.
+- **Car reviews:** add an article with `cluster: reviews`. The newest ones then lead the home page list and the "first reviews are on the way" notice disappears.
 - Example episodes and products without a `buyUrl` only show on `npm run dev`. Prices containing `XXX` or `POA` show as "Ask for a price".
 - The cost guide quotes two local studios' published prices, checked in December 2026. Recheck them now and then.
 
@@ -162,6 +164,7 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 
 - **25 Dec 2026:** Redesign, car reviews page, 8 guides published, placeholder images and prices removed.
 
+- **25 Dec 2026 (latest):** Industrial garage redesign, logo-matched heading font, car podcast first, reviews and articles section.
 - **25 Dec 2026 (later):** Neon redesign; car drawing, training, activations and car reviews pages removed.
 
 - **28 Nov 2026:**

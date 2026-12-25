@@ -1,15 +1,14 @@
 ---
-import { Image } from 'astro:assets';
+// Articles as long headline rows, not cards.
 import type { CollectionEntry } from 'astro:content';
 interface Props { posts: CollectionEntry<'journal'>[] }
 const { posts } = Astro.props;
 ---
-<ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+<ul class="border-b-4 border-current">
   {posts.map((p) => (
-    <li><a href={`/journal/${p.id}`} class="group block">
-      <Image src={p.data.cover} alt="" widths={[400, 800]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" class="w-full aspect-video object-cover" />
-      <h3 class="mt-4 text-2xl group-hover:text-cyan">{p.data.title}{p.data.draft && ' (draft)'}</h3>
-      <p class="mt-2 text-muted">{p.data.description}</p>
+    <li class="border-t-4 border-current"><a href={`/journal/${p.id}`} class="group grid gap-3 py-7 md:py-9 md:grid-cols-[1.7fr_1fr] md:gap-12 md:items-center">
+      <h3 class="text-3xl md:text-5xl group-hover:text-red-bright group-hover:underline decoration-4 underline-offset-4">{p.data.title}{p.data.draft && ' (draft)'}</h3>
+      <p class="text-lg">{p.data.description}</p>
     </a></li>
   ))}
 </ul>

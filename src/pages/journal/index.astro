@@ -8,11 +8,17 @@ const posts = await getJournal();
 const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluster === c));
 ---
 
-<Base title="Podcast and Car Filming Guides" description="Guides to starting a podcast, hiring a podcast studio and filming cars, from Bang & Fuel in Essex.">
-  <PageHeader title="Podcast and car guides" intro="Plain guides to starting a podcast, hiring a studio and filming cars." />
-  {posts.length === 0 ? <p class="mx-auto max-w-6xl px-4 pt-12 text-muted">First guides coming soon.</p> : used.map((c) => (
-    <section class="mx-auto max-w-7xl px-4 py-12">
-      <h2 class="text-4xl md:text-5xl neon neon-cyan">{clusters[c]}</h2>
+<Base title="Car Reviews and Articles" description="Car reviews and articles from the Bang & Fuel podcast in Essex, plus guides to filming cars and starting a podcast.">
+  <PageHeader title="Reviews and articles" intro="Car reviews, plus how to film cars and make a show of your own." />
+  {!used.includes('reviews') && (
+    <section class="band-red"><div class="mx-auto max-w-7xl px-4 py-14 md:py-20">
+      <h2 class="big">Car reviews</h2>
+      <p class="mt-4 text-xl">The first reviews are on the way.</p>
+    </div></section>
+  )}
+  {posts.length === 0 ? <p class="mx-auto max-w-6xl px-4 pt-12 text-muted">First articles coming soon.</p> : used.map((c) => (
+    <section class="mx-auto max-w-7xl px-4 py-12 md:py-16">
+      <h2 class="text-4xl md:text-5xl">{clusters[c]}</h2>
       <div class="mt-8"><GuideList posts={posts.filter((p) => p.data.cluster === c).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar))} /></div>
     </section>
   ))}

@@ -41,7 +41,7 @@ const schema = [{
 ---
 
 <Base title="Podcast Studio Hire in Essex, Near Chelmsford" description="Hire a podcast studio near Chelmsford, Essex, with a drive-in car bay. Record it yourself or have our team film and edit it. Half days and full days." schema={schema}>
-  <PageHeader title="Podcast studio hire in Essex" intro="A podcast and video studio near Chelmsford with room for a car. Record it yourself, or turn up, talk and let us film and edit it.">
+  <PageHeader title="Podcast studio hire in Essex" intro="The home of the Bang & Fuel car podcast, near Chelmsford. When we are not filming in it, you can: by the half day or the full day, with room for your car.">
     <div class="mt-8 flex flex-wrap gap-4 pl-1">
       <a href="#book" class="btn btn-red">Check a date</a>
       <a href="#packages" class="btn btn-ghost">See the options</a>
@@ -50,15 +50,15 @@ const schema = [{
 
   <section id="packages" class="scroll-mt-20">
     <div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
-      <h2 class="big neon neon-cyan mb-12">Ways to book</h2>
+      <h2 class="big mb-12">Ways to book</h2>
       <PackageGrid packages={packages} cta="Book this" ctaHref="#book" />
     </div>
   </section>
 
-  <section class="band-cyan"><div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
+  <section class="band-steel"><div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
     <h2 class="big">In the studio</h2>
     <dl class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-      {kit.map((k) => <div class="border-t-4 border-ink pt-5"><dt class="font-display uppercase text-3xl">{k.group}</dt><dd class="mt-2 text-lg">{k.text}</dd></div>)}
+      {kit.map((k) => <div class="border-t-4 border-current pt-5"><dt class="font-display uppercase text-3xl">{k.group}</dt><dd class="mt-2 text-lg">{k.text}</dd></div>)}
     </dl>
     {site.walkthroughVideo && <div class="mt-14"><EpisodePlayer title="Studio walkthrough" cover={cover} youtube={site.walkthroughVideo} episode="studio-walkthrough" /></div>}
   </div></section>
@@ -72,8 +72,8 @@ const schema = [{
   </section>
 
   <section id="book" class="mx-auto max-w-3xl px-4 py-20 md:py-28 scroll-mt-20">
-    <h2 class="big neon mb-5">Check a date</h2>
-    <p class="mb-10 text-lg text-white/85">Tell us when and what you're making. We'll reply with availability and a price.</p>
+    <h2 class="big mb-5">Check a date</h2>
+    <p class="mb-10 text-lg">Tell us when and what you're making. We'll reply with availability and a price.</p>
     <EnquiryForm variant="studio" packages={packages.map((p) => p.data.title)} submitLabel="Send booking request" />
   </section>
 </Base>

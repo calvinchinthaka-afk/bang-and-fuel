@@ -29,7 +29,7 @@ const today = new Date().toISOString().slice(0, 10);
 {!connected && !mailto ? (
   <div class="border-l-8 border-red pl-5">
     <p class="font-display uppercase text-2xl">Online booking opens soon</p>
-    <p class="mt-2 text-white/85">We're getting the diary ready. Check back shortly to pick your date.</p>
+    <p class="mt-2">We're getting the diary ready. Check back shortly to pick your date.</p>
   </div>
 ) : (
 <form action={connected ? site.formEndpoint : `mailto:${mailto}`} method="POST" class="grid gap-5" data-enquiry data-mailto={mailto} data-event={meta[variant].event}>
@@ -144,7 +144,7 @@ const today = new Date().toISOString().slice(0, 10);
         (window as any).bfTrack?.(ev, { page: location.pathname });
         form.reset();
         status.textContent = "Thanks — we've got it and will be in touch soon.";
-        status.className = 'text-sm text-white';
+        status.className = 'text-sm';
       } catch {
         status.textContent = "That didn't send. Check your connection and try again.";
         status.className = 'text-sm text-red-bright';

@@ -1,88 +1,93 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import GuideList from '../components/GuideList.astro';
 import EpisodePlayer from '../components/EpisodePlayer.astro';
-import { getEpisodes, getJournal } from '../lib/content';
-import street from '../assets/images/neon-street.jpg';
+import { getEpisodes, getJournal, getPackages } from '../lib/content';
+import { listen } from '../lib/links';
 
 const [latest] = await getEpisodes();
-const lead = ['podcast-studio-hire-chelmsford-essex', 'how-to-start-a-car-podcast', 'how-to-film-a-car-review'];
-const guides = (await getJournal()).filter((g) => lead.includes(g.id)).sort((a, b) => lead.indexOf(a.id) - lead.indexOf(b.id));
-const steps = [
-  { title: 'Send a date', text: 'Tell us what you want to make and whether a car is coming.' },
-  { title: 'We confirm', text: 'You get the price, the address and arrival details.' },
-  { title: 'Roll in and record', text: 'Film it yourself, or have our team film and edit it for you.' },
+const packages = await getPackages('studio');
+const lead = ['how-to-film-a-car-review', 'how-to-start-a-car-podcast', 'how-to-film-and-light-a-car-indoors', 'how-to-prepare-a-car-for-filming'];
+const posts = await getJournal();
+// Newest car reviews lead the list as soon as there are any.
+const guides = [
+  ...posts.filter((p) => p.data.cluster === 'reviews'),
+  ...posts.filter((p) => lead.includes(p.id)).sort((a, b) => lead.indexOf(a.id) - lead.indexOf(b.id)),
+].slice(0, 4);
+const topics = [
+  { title: 'Japanese imports', text: 'The cars that came over from Japan, and why people love them.' },
+  { title: 'Builds', text: 'What was changed, what went wrong and what it took to finish.' },
+  { title: 'Car reviews', text: 'Honest talk about what a car is like to own and drive.' },
+  { title: 'Owners', text: 'The person behind the wheel and the story behind the car.' },
 ];
 ---
 
-<Base title="Podcast Studio Hire Near Chelmsford, Essex">
+<Base title="The Car Podcast From Essex">
   <section class="relative isolate overflow-hidden min-h-[calc(100svh-5rem)] flex items-end">
-    <Image src={street} alt="" widths={[640, 1024, 1536]} sizes="100vw" loading="eager" fetchpriority="high" decoding="sync" class="absolute inset-0 -z-10 w-full h-full object-cover object-[72%_50%]" />
-    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
-    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/45 to-transparent"></div>
-    <div class="mx-auto w-full max-w-7xl px-4 pt-24 pb-12 md:pb-16">
-      <h1 class="mega neon">Podcast studio hire, Essex</h1>
-      <p class="mt-7 text-xl md:text-2xl max-w-2xl leading-snug font-medium">For import car people, podcasters and anyone with a story. Drive your car onto the set. Near Chelmsford.</p>
-      <div class="mt-9 flex flex-wrap gap-4 pl-1">
-        <a href="/book" class="btn btn-red">Book the studio</a>
-        <a href="/studio" class="btn btn-ghost">See the studio</a>
+    <div class="mx-auto w-full max-w-7xl px-4 pt-44 pb-14 md:pb-20">
+      <h1 class="mega">The car podcast</h1>
+      <div class="mt-8 grid gap-8 md:grid-cols-[1.3fr_1fr] md:items-end">
+        <p class="text-xl md:text-2xl max-w-2xl leading-snug font-medium">Japanese imports, builds, reviews and the people behind them. Filmed in Essex, with the car in the studio.</p>
+        <div class="flex flex-wrap gap-4 pl-1 md:justify-end">
+          <a href="/podcast" class="btn btn-red">Go to the podcast</a>
+          <a href="/podcast#be-a-guest" class="btn btn-ghost">Be a guest</a>
+        </div>
       </div>
     </div>
+    <div class="door" aria-hidden="true"><div class="shutter flex-1"></div><div class="rail"></div></div>
+    <script is:inline>
+      // Only play the door when someone is looking, so it can never get stuck shut.
+      if (!document.hidden) { const d = document.querySelector('.door'); d.classList.add('opening'); setTimeout(() => d.classList.remove('opening'), 1600); }
+    </script>
   </section>
 
-  <section class="band-night"><div class="mx-auto max-w-7xl px-4 py-20 md:py-28 grid gap-8 md:grid-cols-2">
-    <a href="/studio" class="tile bg-ink/70 p-7 md:p-10 flex justify-between gap-6 min-h-96" style="--glow:#ff2fa0">
-      <span class="flex flex-col justify-between">
-        <span><span class="big font-display uppercase neon block">Studio hire</span>
-        <span class="block mt-6 text-lg">Record your podcast or film your car review. Half days, full days, or let us film and edit it.</span></span>
-        <span class="mt-8 font-bold underline underline-offset-4 decoration-2">See how to book</span>
-      </span>
-      <span lang="ja" aria-hidden="true" class="sign sign-pink self-start text-4xl md:text-5xl">スタジオ</span>
-    </a>
-    <a href="/podcast" class="tile bg-ink/70 p-7 md:p-10 flex justify-between gap-6 min-h-96" style="--glow:#00b7ff">
-      <span class="flex flex-col justify-between">
-        <span><span class="big font-display uppercase neon neon-cyan block">Our podcast</span>
-        <span class="block mt-6 text-lg">Car people, their builds and their stories. Bring yours and be a guest.</span></span>
-        <span class="mt-8 font-bold underline underline-offset-4 decoration-2">Go to the podcast</span>
-      </span>
-      <span lang="ja" aria-hidden="true" class="sign sign-cyan self-start text-4xl md:text-5xl">録音中</span>
-    </a>
+  {latest && (
+    <section class="mx-auto max-w-7xl px-4 py-20 grid gap-10 lg:grid-cols-[1.4fr_1fr] items-center">
+      <EpisodePlayer title={latest.data.title} cover={latest.data.cover} youtube={latest.data.youtube} spotify={latest.data.spotify} episode={latest.id} />
+      <div>
+        <h2 class="text-4xl">{latest.data.title}</h2>
+        <p class="mt-4 text-lg">{latest.data.summary}</p>
+        <div class="mt-6 flex flex-wrap gap-4">
+          <a href={`/podcast/${latest.id}`} class="btn btn-white">Show notes</a>
+          {listen.map((l) => <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">{l.name}</a>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band-steel"><div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
+    <h2 class="text-3xl md:text-4xl">What we talk about</h2>
+    <ul class="mt-8">
+      {topics.map((t) => (
+        <li class="border-t border-white/40 py-6 md:py-8 grid gap-3 md:grid-cols-[1.7fr_1fr] md:gap-12 md:items-center">
+          <h3 class="big">{t.title}</h3><p class="text-lg">{t.text}</p>
+        </li>
+      ))}
+    </ul>
   </div></section>
 
   <section class="band-red">
-    <div class="mx-auto max-w-7xl px-4 py-20 md:py-28 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-      <h2 class="big">Near Chelmsford, with easy access</h2>
+    <div class="mx-auto max-w-7xl px-4 py-20 md:py-28 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+      <h2 class="big">Bring your car. Tell your story.</h2>
       <div class="text-lg leading-relaxed">
-        <p>Drive in, unload next to the set and get started. It suits hosts and guests coming from Chelmsford, across Essex and out of London.</p>
-        <a href="/book" class="btn btn-red mt-8 ml-1">Check a date</a>
+        <p>{!latest && 'The first episodes are on the way. '}If you own, build or restore something worth talking about, come on the show.</p>
+        <a href="/podcast#be-a-guest" class="btn btn-red mt-8 ml-1">Be a guest</a>
       </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-20 md:py-28">
-    <h2 class="big neon neon-cyan">How booking works</h2>
-    <ol class="mt-12 grid gap-10 md:grid-cols-3">
-      {steps.map((s, i) => (
-        <li><h3 class="text-3xl">{i + 1}. {s.title}</h3><p class="mt-3 text-lg text-muted">{s.text}</p></li>
-      ))}
-    </ol>
+    <h2 class="big mb-12">Reviews and articles</h2>
+    <GuideList posts={guides} />
+    <a href="/journal" class="btn btn-ghost mt-12 ml-1">See them all</a>
   </section>
 
-  {latest && (
-    <section class="mx-auto max-w-7xl px-4 pb-24 grid gap-10 lg:grid-cols-[1.4fr_1fr] items-center">
-      <EpisodePlayer title={latest.data.title} cover={latest.data.cover} youtube={latest.data.youtube} spotify={latest.data.spotify} episode={latest.id} />
-      <div>
-        <h2 class="text-4xl">{latest.data.title}</h2>
-        <p class="mt-4 text-muted">{latest.data.summary}</p>
-        <a href={`/podcast/${latest.id}`} class="btn btn-white mt-6">Show notes</a>
-      </div>
-    </section>
-  )}
-
-  <section class="band-night"><div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
-    <h2 class="big neon mb-12">Guides</h2>
-    <GuideList posts={guides} />
-    <a href="/journal" class="btn btn-ghost mt-12 ml-1">All guides</a>
+  <section class="band-steel"><div class="mx-auto max-w-7xl px-4 py-16 md:py-20">
+    <h2 class="text-4xl md:text-5xl">You can hire the studio too</h2>
+    <p class="mt-4 text-lg max-w-2xl">Record your own show where we make ours. It is near Chelmsford, with easy access and room to drive your car in.</p>
+    <dl class="mt-10 grid gap-8 md:grid-cols-3">
+      {packages.map((p) => <div class="border-t-4 border-current pt-4"><dt class="font-display uppercase text-3xl">{p.data.title}</dt><dd class="mt-2 text-lg">{p.data.duration && `${p.data.duration}. `}{p.data.summary}</dd></div>)}
+    </dl>
+    <a href="/studio" class="btn btn-red mt-10 ml-1">See studio hire</a>
   </div></section>
 </Base>

@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
 const showStreet = a.street && !a.street.includes('STREET');
 ---
 
-<footer class="bg-ink border-t-2 border-pink">
+<footer class="band-steel">
   <div class="mx-auto max-w-7xl px-4 py-14 grid gap-10 md:grid-cols-4">
     <div class="md:col-span-2">
       <Logo size="lg" />
@@ -20,10 +20,10 @@ const showStreet = a.street && !a.street.includes('STREET');
         {site.email && <><br /><a href={`mailto:${site.email}`} class="hover:text-red-bright">{site.email}</a></>}
       </address>
     </div>
-    <nav class="grid gap-2 text-sm text-white/75 content-start" aria-label="Footer">
-      <a href="/studio" class="hover:text-red-bright">Studio hire</a>
+    <nav class="grid gap-2 text-base text-white content-start" aria-label="Footer">
       <a href="/podcast" class="hover:text-red-bright">Podcast</a>
-      <a href="/journal" class="hover:text-red-bright">Guides</a>
+      <a href="/journal" class="hover:text-red-bright">Reviews & articles</a>
+      <a href="/studio" class="hover:text-red-bright">Studio hire</a>
       <a href="/about" class="hover:text-red-bright">About</a>
       <a href="/book" class="hover:text-red-bright">Book the studio</a>
       <a href="/privacy" class="hover:text-red-bright">Privacy</a>
