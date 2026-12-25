@@ -52,4 +52,4 @@ Low cars need more planning at ramps and door thresholds. Measure the lowest poi
 
 Check that your policy covers the car while it's being filmed and driven by anyone else. If the car is borrowed, get the owner's permission in writing.
 
-Ready to bring it in? [Tell us about the car](/car-reviews#book).
+Ready to bring it in? [Tell us about the car](/studio#book).

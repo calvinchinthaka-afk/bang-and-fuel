@@ -55,4 +55,4 @@ If a dealer or brand lent you the car, or paid you, say so clearly. Paid content
 
 Do the walkaround, details, interior and verdict in a studio, where the light doesn't change. Film the driving on the road on a different day. It's easier to plan, and the two halves cut together well.
 
-Next: [how to light a car indoors](/journal/how-to-film-and-light-a-car-indoors), or [film your review with us](/car-reviews).
+Next: [how to light a car indoors](/journal/how-to-film-and-light-a-car-indoors), or [film your review with us](/studio).

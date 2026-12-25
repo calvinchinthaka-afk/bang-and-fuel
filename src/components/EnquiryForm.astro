@@ -1,26 +1,22 @@
 ---
-// One form, five variants. All post to Formspree (set formEndpoint in src/data/site.json).
-// On success it sends a GA4 event: studio_enquiry, training_enquiry, guest_application or activation_enquiry.
+// One form, three variants. All post to Formspree (set formEndpoint in src/data/site.json).
+// On success it sends a GA4 event: studio_enquiry or guest_application.
 import site from '../data/site.json';
 import { isReal } from '../lib/links';
 
-type Variant = 'studio' | 'training' | 'guest' | 'activation' | 'general';
+type Variant = 'studio' | 'guest' | 'general';
 interface Props { variant: Variant; packages?: string[]; submitLabel?: string }
 const { variant, packages = [], submitLabel = 'Send enquiry' } = Astro.props;
 
 const meta: Record<Variant, { subject: string; event: string }> = {
   studio: { subject: 'Studio hire enquiry', event: 'studio_enquiry' },
-  training: { subject: 'Training enquiry', event: 'training_enquiry' },
   guest: { subject: 'Podcast guest application', event: 'guest_application' },
-  activation: { subject: 'Brand activation enquiry', event: 'activation_enquiry' },
   general: { subject: 'Booking enquiry', event: 'studio_enquiry' },
 };
 // For the general form, the event follows the booking type picked.
 const bookingTypes = [
   ['Studio hire', 'studio_enquiry'],
-  ['Training day / workshop', 'training_enquiry'],
   ['Come on the podcast', 'guest_application'],
-  ['Brand activation', 'activation_enquiry'],
   ['Something else', 'general_enquiry'],
 ];
 // Until Formspree is connected, the form opens a ready-written email instead (needs `email` in site.json).
@@ -59,32 +55,6 @@ const today = new Date().toISOString().slice(0, 10);
       <label class="label">Project type
         <select class="field" name="project_type">
           <option>Podcast</option><option>Car review</option><option>Video shoot</option><option>Photo shoot</option><option>Livestream</option><option>Other creative project</option>
-        </select>
-      </label>
-    </div>
-  )}
-
-  {variant === 'training' && (
-    <div class="grid gap-5 sm:grid-cols-2">
-      <label class="label">Session type
-        <select class="field" name="session_type">
-          <option>Paint training</option><option>Detailing course</option><option>Product demo</option><option>Workshop</option><option>Community session</option>
-        </select>
-      </label>
-      <label class="label">Group size
-        <input class="field" type="number" min="1" name="group_size" inputmode="numeric" />
-      </label>
-    </div>
-  )}
-
-  {variant === 'activation' && (
-    <div class="grid gap-5 sm:grid-cols-2">
-      <label class="label">Brand / company
-        <input class="field" name="company" required autocomplete="organization" />
-      </label>
-      <label class="label">What are you planning?
-        <select class="field" name="activation_type">
-          <option>Product launch</option><option>Sales event</option><option>Content day</option><option>Training / demo</option><option>Something else</option>
         </select>
       </label>
     </div>
@@ -146,9 +116,9 @@ const today = new Date().toISOString().slice(0, 10);
 )}
 
 <script>
-  // /book?type=training etc. preselects the booking type on the general form.
+  // /book?type=podcast etc. preselects the booking type on the general form.
   const pre = new URLSearchParams(location.search).get('type');
-  const map: Record<string, string> = { studio: 'Studio hire', training: 'Training day / workshop', podcast: 'Come on the podcast', activations: 'Brand activation' };
+  const map: Record<string, string> = { studio: 'Studio hire', podcast: 'Come on the podcast' };
   const sel = document.querySelector<HTMLSelectElement>('[data-booking-type]');
   if (sel && pre && map[pre]) sel.value = map[pre];
 

@@ -8,7 +8,7 @@ const products = await getProducts();
 ---
 
 <Base title="Merch Shop" description="Bang and Fuel merch: tees, shirts and more in the red and white branding. Printed to order and shipped to you." noindex={products.length === 0}>
-  <PageHeader lead="Bang & Fuel" title="merch" intro={products.length ? "Printed to order and shipped to you." : "The first tee is being finished. It will appear here when it's ready to buy."} />
+  <PageHeader title="Bang & Fuel merch" intro={products.length ? "Printed to order and shipped to you." : "The first tee is being finished. It will appear here when it's ready to buy."} />
   <section class="mx-auto max-w-6xl px-4 pt-14 grid gap-5 grid-cols-2 lg:grid-cols-3">
     {products.map((p) => (
       <a href={`/shop/${p.id}`} class="card group block">

@@ -16,15 +16,13 @@ npm run build      # builds the finished site into dist/
 |---|---|
 | Address, phone, email, socials, listen links, form address, shop link, videos | `src/data/site.json` |
 | Podcast episodes | `src/content/episodes/` |
-| Studio, training and activation packages | `src/content/packages/` |
-| Brand logos ("brands we've worked with") | `src/content/partners/` |
+| Studio packages | `src/content/packages/` |
 | Merch | `src/content/products/` |
 | Journal articles | `src/content/journal/` |
 | Photos | `src/assets/images/…` (resized and converted to WebP automatically) |
 | Brand red | `--color-red` at the top of `src/styles/global.css` |
 | Logo (file in `src/assets/images/logo.png`, more versions in `brand/`) | `src/components/Logo.astro` |
 | Studio kit list | top of `src/pages/studio.astro` |
-| Training capacities | top of `src/pages/training.astro` |
 | Size charts | `src/components/SizeGuide.astro` |
 
 The **file name becomes the web address**: `episodes/003-jdm-special.md` → `/podcast/003-jdm-special`. Use lowercase and dashes. Files starting with `_` are templates and are ignored.
@@ -65,14 +63,14 @@ Paste the transcript here (YouTube's auto-captions are a good start).
 
 Each episode gets its own page with the player, show notes and transcript — good for Google. The newest episode appears on the home page automatically. Players only load when someone presses play, which keeps pages fast and counts as an `episode_play` event in Analytics.
 
-### A package (studio hire, training or activation)
+### A studio package
 
 Create `src/content/packages/studio-evening.md`:
 
 ```markdown
 ---
 title: Evening session
-kind: studio            # studio | training | activation
+kind: studio
 price: "From £XXX"      # any text, e.g. "POA"
 duration: 3 hours       # optional
 order: 4                # position on the page
@@ -85,18 +83,6 @@ includes:
 ```
 
 The example packages all say `From £XXX` or `POA` — put your real prices in.
-
-### A brand logo
-
-Put the logo in `src/assets/images/partners/`, then create `src/content/partners/brand-name.md`:
-
-```markdown
----
-name: Brand Name
-logo: ../../assets/images/partners/brand-name.png
-url: https://brand.com
----
-```
 
 ### A merch product
 
@@ -135,7 +121,7 @@ cluster: podcasting     # podcasting | filming-cars | studio-hire | activations 
 pillar: false           # true for the one big guide in each cluster
 cover: ../../assets/images/journal/guest-prep.jpg
 coverAlt: Describe the photo
-cta: podcast            # box at the end: studio | training | activations | podcast
+cta: podcast            # box at the end: studio | podcast
 target: ["how to prepare for a podcast interview"]   # notes only
 draft: true             # visible in `npm run dev`, hidden on the live site
 ---
@@ -160,9 +146,9 @@ Every image is a placeholder. Replace any file in `src/assets/images/` with a re
 
 ## Forms (free)
 
-All forms — studio booking, training, guest application, brand activation, and the general Book page — post to [Formspree](https://formspree.io). Create a free form there and paste its endpoint into `formEndpoint` in `site.json`. The free plan covers 50 submissions a month; each email says which form it came from.
+All forms — studio booking, guest application and the general Book page — post to [Formspree](https://formspree.io). Create a free form there and paste its endpoint into `formEndpoint` in `site.json`. The free plan covers 50 submissions a month; each email says which form it came from.
 
-`/book?type=training` (or `studio`, `podcast`, `activations`) opens the Book page with that option already picked — handy for Instagram bio links.
+`/book?type=podcast` (or `studio`) opens the Book page with that option already picked — handy for Instagram bio links.
 
 ## Merch checkout (Printify Pop-Up Store)
 
@@ -203,9 +189,7 @@ The site already includes LocalBusiness schema with the address from `site.json`
 | Event | When |
 | --- | --- |
 | `studio_enquiry` | Studio booking form sent (or Book page, type "Studio hire") |
-| `training_enquiry` | Training form sent |
 | `guest_application` | Be-a-guest form sent |
-| `activation_enquiry` | Brand activation form sent |
 | `merch_click` | "Buy now" clicked on a product page |
 | `episode_play` | Play pressed on an episode |
 | `package_click` | A package's button clicked |
@@ -215,7 +199,7 @@ The site already includes LocalBusiness schema with the address from `site.json`
 | `store_click` | Link to the Printify store on the Shop page |
 | `social_click` | Instagram, TikTok, Facebook, YouTube, Spotify or Apple Podcasts link |
 
-Mark the four enquiry events as **key events** in GA4 (Admin → Events).
+Mark the two enquiry events as **key events** in GA4 (Admin → Events).
 
 **Search Console:** [search.google.com/search-console](https://search.google.com/search-console) → Add property → Domain → add the TXT record at your registrar → Verify → submit `sitemap-index.xml` → check pages are indexed after launch. Link it to GA4 under Admin → Product links.
 
@@ -232,7 +216,7 @@ Mark the four enquiry events as **key events** in GA4 (Admin → Events).
 - Domain (`astro.config.mjs`, `public/robots.txt`)
 - Studio address, phone, email (`site.json`) — and the same details in Google Business Profile
 - Formspree endpoint, social handles, listen links (`site.json`)
-- Package prices, kit list, training capacities, size charts
+- Package prices, kit list, size charts
 - Real episodes (delete the two examples), photos, hero video, walkthrough
 - Each product's Pop-Up Store link (`buyUrl`)
 - `[CALVIN: …]` notes on the About page and in the 5 draft articles

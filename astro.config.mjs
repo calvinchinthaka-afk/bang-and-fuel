@@ -82,6 +82,8 @@ function dropNoindexFromSitemap() {
 export default defineConfig({
   site,
   base,
+  // Pages removed in the December 2026 redesign send visitors to studio hire.
+  redirects: { '/training': '/studio/', '/activations': '/studio/', '/car-reviews': '/studio/' },
   integrations: [sitemap(), prefixRootLinks(), dropNoindexFromSitemap()],
   vite: { plugins: [tailwindcss()] },
 });

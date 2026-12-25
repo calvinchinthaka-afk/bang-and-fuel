@@ -1,14 +1,19 @@
 ---
-// Page title block. `lead` is outlined, `title` sits on the red slab. Together they are the H1.
-import CarTrace from './CarTrace.astro';
-interface Props { lead?: string; title: string; intro?: string; car?: boolean }
-const { lead, title, intro, car = false } = Astro.props;
+// Page title over the neon street.
+import { Image } from 'astro:assets';
+import street from '../assets/images/neon-street.jpg';
+interface Props { title: string; intro?: string; }
+const { title, intro } = Astro.props;
 ---
-<section class="relative overflow-hidden">
-  <div class="mx-auto max-w-7xl px-4 pt-14 md:pt-20 pb-14">
-    <h1 class="big md:text-8xl">{lead && <><span class="outlined block pb-2">{lead}</span>{' '}</>}<span class="slab">{title}</span></h1>
-    {intro && <p class="mt-8 text-lg md:text-xl text-white/85 max-w-2xl leading-relaxed">{intro}</p>}
-    <slot />
+<section class="relative overflow-hidden isolate">
+  <Image src={street} alt="" widths={[640, 1024, 1536]} sizes="100vw" loading="eager" decoding="sync" class="absolute inset-0 -z-10 w-full h-full object-cover object-[70%_40%]" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/85 via-ink/40 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 h-24 -z-10 bg-gradient-to-t from-ink to-transparent"></div>
+  <div class="mx-auto max-w-7xl px-4 py-16 md:py-28">
+    <div>
+      <h1 class="big md:text-7xl max-w-4xl neon">{title}</h1>
+      {intro && <p class="mt-7 text-lg md:text-xl max-w-xl leading-relaxed">{intro}</p>}
+      <slot />
+    </div>
   </div>
-  {car && <div class="roll-in mx-auto max-w-7xl px-4 pb-10"><CarTrace class="block w-full max-w-5xl ml-auto" /></div>}
 </section>

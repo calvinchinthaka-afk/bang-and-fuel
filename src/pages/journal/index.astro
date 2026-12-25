@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import GuideList from '../../components/GuideList.astro';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getJournal, clusters } from '../../lib/content';
@@ -8,20 +8,12 @@ const posts = await getJournal();
 const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluster === c));
 ---
 
-<Base title="Podcast and Car Filming Guides" description="Podcasting guides, filming cars, studio hire advice and brand activation ideas from Bang & Fuel in Essex.">
-  <PageHeader lead="Podcast and car" title="guides" intro="Plain guides to starting a podcast, hiring a studio, filming cars and running brand days." />
+<Base title="Podcast and Car Filming Guides" description="Guides to starting a podcast, hiring a podcast studio and filming cars, from Bang & Fuel in Essex.">
+  <PageHeader title="Podcast and car guides" intro="Plain guides to starting a podcast, hiring a studio and filming cars." />
   {posts.length === 0 ? <p class="mx-auto max-w-6xl px-4 pt-12 text-muted">First guides coming soon.</p> : used.map((c) => (
-    <section class="mx-auto max-w-7xl px-4 pb-20">
-      <h2 class="text-4xl md:text-5xl">{clusters[c]}</h2>
-      <ul class="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.filter((p) => p.data.cluster === c).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar)).map((p) => (
-          <li><a href={`/journal/${p.id}`} class="group block h-full">
-            <Image src={p.data.cover} alt="" widths={[400, 800]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" class="w-full aspect-video object-cover" />
-            <h3 class="mt-4 text-2xl group-hover:text-red-bright">{p.data.title}{p.data.draft && ' (draft)'}</h3>
-            <p class="mt-2 text-white/80">{p.data.description}</p>
-          </a></li>
-        ))}
-      </ul>
+    <section class="mx-auto max-w-7xl px-4 py-12">
+      <h2 class="text-4xl md:text-5xl neon neon-cyan">{clusters[c]}</h2>
+      <div class="mt-8"><GuideList posts={posts.filter((p) => p.data.cluster === c).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar))} /></div>
     </section>
   ))}
 </Base>

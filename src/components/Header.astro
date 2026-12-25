@@ -2,12 +2,8 @@
 import Logo from './Logo.astro';
 const links = [
   { href: '/studio', label: 'Studio hire' },
-  { href: '/car-reviews', label: 'Car reviews' },
-  { href: '/activations', label: 'Brands' },
-  { href: '/training', label: 'Training' },
   { href: '/podcast', label: 'Podcast' },
   { href: '/journal', label: 'Guides' },
-  { href: '/about', label: 'About' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
@@ -17,9 +13,9 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   <div class="mx-auto max-w-7xl px-4 h-20 flex items-center justify-between gap-4">
     <a href="/" aria-label="Bang and Fuel home"><Logo /></a>
 
-    <nav class="hidden lg:flex items-center gap-6 text-base font-semibold" aria-label="Main">
+    <nav class="hidden lg:flex items-center gap-9 text-lg font-semibold" aria-label="Main">
       {links.map((l) => (
-        <a href={l.href} class:list={['hover:text-white transition-colors', isActive(l.href) ? 'text-white underline decoration-red decoration-4 underline-offset-8' : 'text-white/75']}
+        <a href={l.href} class:list={['hover:text-white transition-colors', isActive(l.href) ? 'text-white underline decoration-pink decoration-4 underline-offset-8' : 'text-white']}
            aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
       <a href="/book" class="btn btn-red !py-2.5 !px-4">Book the studio</a>

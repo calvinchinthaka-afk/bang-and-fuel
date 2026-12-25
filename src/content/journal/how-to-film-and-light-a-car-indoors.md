@@ -53,4 +53,4 @@ Lock the exposure and white balance, or the picture will shift as the camera pas
 - Check the glass for your own reflection.
 - Hide cables and tape.
 
-Read [how to prepare a car for filming](/journal/how-to-prepare-a-car-for-filming), or [film it in our studio](/car-reviews).
+Read [how to prepare a car for filming](/journal/how-to-prepare-a-car-for-filming), or [film it in our studio](/studio).

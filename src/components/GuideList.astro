@@ -1,16 +1,15 @@
 ---
-// Guide links as big ruled rows.
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 interface Props { posts: CollectionEntry<'journal'>[] }
 const { posts } = Astro.props;
 ---
-<ul>
+<ul class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
   {posts.map((p) => (
-    <li class="border-t-2 border-current last:border-b-2">
-      <a href={`/journal/${p.id}`} class="group grid gap-2 py-6 md:grid-cols-[1.2fr_1fr] md:gap-10 md:items-center">
-        <span class="font-display uppercase text-3xl md:text-4xl leading-none group-hover:text-red">{p.data.title}</span>
-        <span class="opacity-80">{p.data.description}</span>
-      </a>
-    </li>
+    <li><a href={`/journal/${p.id}`} class="group block">
+      <Image src={p.data.cover} alt="" widths={[400, 800]} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" class="w-full aspect-video object-cover" />
+      <h3 class="mt-4 text-2xl group-hover:text-cyan">{p.data.title}{p.data.draft && ' (draft)'}</h3>
+      <p class="mt-2 text-muted">{p.data.description}</p>
+    </a></li>
   ))}
 </ul>

@@ -25,14 +25,14 @@ _Last updated 25 December 2026_
 3. **Fix the Printify UK shipping setting.** Printify → Settings → Store name → GPSR is currently "Non-EU", which removes the UK from shipping for some products.
 4. **Launch the tee.** Set its price in Printify, publish it, then put its Pop-Up Store link in `buyUrl` and the price in `src/content/products/bang-and-fuel-tee.md`.
 5. **Add the logo to the Pop-Up Store.** Printify → More → Customize store → Brand → Add Logo, using `brand/logo-white-transparent.png`, then Publish changes.
-6. **Mark key events in GA4** once events have arrived (Admin → Events → star the event): `studio_enquiry`, `training_enquiry`, `activation_enquiry`, `guest_application` and `book_click`. GA only lets you star an event after it has received it, so the enquiry events can't be starred until the forms work.
+6. **Mark key events in GA4** once events have arrived (Admin → Events → star the event): `studio_enquiry`, `guest_application` and `book_click`. GA only lets you star an event after it has received it, so the enquiry events can't be starred until the forms work.
 
 ## Still needed from Calvin
 
 - Studio street address, postcode, phone and email
 - Formspree form ID
 - Social handles (Instagram, YouTube, TikTok, Facebook) and podcast links (Spotify, Apple Podcasts, YouTube)
-- Package prices (currently `From £XXX` or `POA`), the studio kit list, training capacities and size charts
+- Package prices (currently `From £XXX` or `POA`), the studio kit list and size charts
 - Merch prices, and any more merch designs
 - Real podcast episodes, so the two example episodes can be deleted
 - Real photos, a hero video loop and a studio walkthrough video
@@ -69,7 +69,7 @@ one.com switched off its own standard website records automatically. The email r
 
 | Event | When |
 |---|---|
-| `studio_enquiry`, `training_enquiry`, `activation_enquiry`, `guest_application` | An enquiry form is sent successfully. Can't happen until Formspree is connected |
+| `studio_enquiry`, `guest_application` | An enquiry form is sent successfully. Can't happen until Formspree is connected |
 | `book_click` | Any link to the Book page |
 | `package_click` | A package's button |
 | `phone_click`, `email_click` | Phone number or email address clicked |
@@ -90,8 +90,8 @@ one.com switched off its own standard website records automatically. The email r
 ## Brand
 
 - **Logo:** the white version is used in the header and footer (`src/assets/images/logo.png`, via `src/components/Logo.astro`).
-- **Colours:** brand red `#bb002d` (`--color-red`) for buttons and blocks of colour; `#ef2a52` (`--color-red-bright`) for red text, because the brand red is too dark to read as small text on black. Both are in `src/styles/global.css`.
-- **Font:** headings use Roboto Condensed Black Italic, the closest free match to the logo's English lettering. Body text is Inter.
+- **Colours:** neon red `#e0002f` (`--color-red`; the logo artwork's red is `#bb002d`), pink, cyan and violet, all at the top of `src/styles/global.css`.
+- **Font:** headings use Chakra Petch Bold Italic. Body text is Inter. Japanese signs use the visitor's own Japanese font.
 - **Icons and share image:** `public/favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png`, `icon-512.png` and `og-default.jpg`, all generated from the logo.
 - **`brand/` folder** (for merch, Printify and socials):
   - `logo-white-transparent.png`, `logo-black-transparent.png`, `logo-red-transparent.png`: for screens
@@ -126,15 +126,12 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 
 | Page | Path | Notes |
 |---|---|---|
-| Home | `/` | Hero with a video slot, four audience "doors", the latest episode and a merch strip |
+| Home | `/` | Neon street hero, studio and podcast panels, access, how booking works, guides |
 | Studio hire | `/studio` | Kit list, packages and booking form. The kit list is at the top of `studio.astro` |
-| Training | `/training` | Packages and an enquiry form |
-| Activations | `/activations` | Brand activation packages and a form |
 | Podcast | `/podcast`, `/podcast/[id]` | Episode list, a be-a-guest form, show notes and transcripts |
 | Shop | `/shop`, `/shop/[id]` | "Buy now" goes to the Printify Pop-Up Store. Shows "Coming soon" until a product has a `buyUrl` |
-| Book | `/book` | General enquiry form. `?type=studio\|training\|podcast\|activations` preselects the type |
-| About | `/about` | Has a `[CALVIN: …]` note to fill in |
-| Car reviews | `/car-reviews` | Filming car reviews in the studio, with a form |
+| Book | `/book` | General enquiry form. `?type=studio\|podcast` preselects the type |
+| About | `/about` | Linked from the footer |
 | Guides | `/journal`, `/journal/[id]` | 8 guides, live |
 | Privacy | `/privacy` | Explains analytics, forms and Printify; switch analytics on or off |
 | Also | `/rss.xml`, sitemap, robots.txt, 404 | |
@@ -142,7 +139,7 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 ## Key files
 
 - `src/data/site.json`: name, description, address, contact details, Formspree endpoint, socials, listen links, shop link and videos
-- `src/content/`: episodes, packages, partners, products and journal articles, one Markdown file each
+- `src/content/`: episodes, packages, products and journal articles, one Markdown file each
 - `src/layouts/Base.astro`: head tags, schema, the GA loader and site-wide click tracking
 - `src/components/CookieBanner.astro`: the consent banner
 - `src/lib/links.ts`: hides placeholder links
@@ -152,17 +149,20 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 - `brand/`: logo and print files
 - `README.md`: the full how-to for adding content, forms, merch, GA4, Search Console and Google Business Profile
 
-## Design (December 2026 redesign)
+## Design (neon redesign, December 2026)
 
-- Bold type led, inspired by the Fluro agency site: an outlined line, a solid line and a tilted red slab, then full black, white and red bands.
-- There are no stand-in photos. The car is drawn in code (`src/components/CarTrace.astro`) and the guide covers come from `scripts/make-covers.mjs`. Swap in real photos when they exist.
+- Japanese neon street look: violet night base, red, pink and cyan neon, upright Japanese signs. Calvin asked for this and rejected the earlier black design and its line-drawn car, so don't bring either back.
+- `src/assets/images/neon-street.jpg` is **AI-made artwork** (ElevenLabs), not a photo of the studio. Don't caption it as the studio. Swap in real photos when they exist.
+- Guide covers are neon signs drawn by `scripts/make-covers.mjs`; each word's meaning is noted in that file.
+- The menu is only Studio hire, Podcast and Guides. `/training`, `/activations` and `/car-reviews` were removed and redirect to `/studio` (`astro.config.mjs`). The shop page still exists but nothing links to it.
 - Example episodes and products without a `buyUrl` only show on `npm run dev`. Prices containing `XXX` or `POA` show as "Ask for a price".
-- `src/pages/car-reviews.astro` is new. The menu calls the journal "Guides"; its address is still `/journal`.
 - The cost guide quotes two local studios' published prices, checked in December 2026. Recheck them now and then.
 
 ## History
 
 - **25 Dec 2026:** Redesign, car reviews page, 8 guides published, placeholder images and prices removed.
+
+- **25 Dec 2026 (later):** Neon redesign; car drawing, training, activations and car reviews pages removed.
 
 - **28 Nov 2026:**
   - Built in the "Team Calvin Racing website" Claude session, then moved to the "Bang & Fuel website" session, which is now the only session for this site.

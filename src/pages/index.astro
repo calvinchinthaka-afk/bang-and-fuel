@@ -1,80 +1,70 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import CarTrace from '../components/CarTrace.astro';
 import GuideList from '../components/GuideList.astro';
 import EpisodePlayer from '../components/EpisodePlayer.astro';
 import { getEpisodes, getJournal } from '../lib/content';
+import street from '../assets/images/neon-street.jpg';
 
 const [latest] = await getEpisodes();
-const guides = (await getJournal()).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar)).slice(0, 5);
-
-const uses = [
-  { href: '/studio', title: 'Podcasts', text: 'Hire the studio for a half day or a full day. Bring your guests, sit down and record.' },
-  { href: '/car-reviews', title: 'Car reviews', text: 'Drive the car in and film it properly: walkaround, details and your verdict, whatever the weather.' },
-  { href: '/activations', title: 'Brands', text: 'Launch a product, film a content day or come and talk about your cars on camera.' },
-  { href: '/training', title: 'Training', text: 'Teach paint, detailing or product skills with a real car in the room.' },
-];
+const lead = ['podcast-studio-hire-chelmsford-essex', 'how-to-start-a-car-podcast', 'how-to-film-a-car-review'];
+const guides = (await getJournal()).filter((g) => lead.includes(g.id)).sort((a, b) => lead.indexOf(a.id) - lead.indexOf(b.id));
 const steps = [
   { title: 'Send a date', text: 'Tell us what you want to make and whether a car is coming.' },
   { title: 'We confirm', text: 'You get the price, the address and arrival details.' },
-  { title: 'Drive in and record', text: 'Film it yourself, or have our team film and edit it for you.' },
+  { title: 'Roll in and record', text: 'Film it yourself, or have our team film and edit it for you.' },
 ];
 ---
 
 <Base title="Podcast Studio Hire Near Chelmsford, Essex">
-  <section class="relative overflow-hidden">
-    <div class="mx-auto max-w-7xl px-4 pt-10 md:pt-14">
-      <h1 class="mega">
-        <span class="outlined block pb-[.06em]">The podcast</span>
-        <span class="block">studio you can</span>
-        <span class="slab">drive into</span>
-      </h1>
-      <div class="mt-9 grid gap-7 md:grid-cols-[1fr_auto] md:items-end">
-        <p class="text-lg md:text-2xl max-w-2xl leading-snug">Podcast studio hire near Chelmsford, Essex. Park the car on set, sit down next to it and start recording.</p>
-        <div class="flex flex-wrap gap-4 pl-1">
-          <a href="/book" class="btn btn-red">Book the studio</a>
-          <a href="/studio" class="btn btn-ghost">See the studio</a>
-        </div>
+  <section class="relative isolate overflow-hidden min-h-[calc(100svh-5rem)] flex items-end">
+    <Image src={street} alt="" widths={[640, 1024, 1536]} sizes="100vw" loading="eager" fetchpriority="high" decoding="sync" class="absolute inset-0 -z-10 w-full h-full object-cover object-[72%_50%]" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/10 to-transparent"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/45 to-transparent"></div>
+    <div class="mx-auto w-full max-w-7xl px-4 pt-24 pb-12 md:pb-16">
+      <h1 class="mega neon">Podcast studio hire, Essex</h1>
+      <p class="mt-7 text-xl md:text-2xl max-w-2xl leading-snug font-medium">For import car people, podcasters and anyone with a story. Drive your car onto the set. Near Chelmsford.</p>
+      <div class="mt-9 flex flex-wrap gap-4 pl-1">
+        <a href="/book" class="btn btn-red">Book the studio</a>
+        <a href="/studio" class="btn btn-ghost">See the studio</a>
       </div>
     </div>
-    <div class="roll-in mx-auto max-w-7xl px-4 pt-8 pb-10"><CarTrace class="block w-full" /></div>
   </section>
 
-  <section class="on-white" aria-labelledby="uses">
-    <div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
-      <h2 id="uses" class="text-3xl md:text-4xl">What people hire it for</h2>
-      <ul class="mt-10 border-b-2 border-black">
-        {uses.map((u) => (
-          <li class="border-t-2 border-black">
-            <a href={u.href} class="group grid gap-3 py-6 md:grid-cols-[1.5fr_1fr] md:items-center md:gap-10">
-              <span class="big font-display uppercase group-hover:text-red">{u.title}</span>
-              <span class="text-lg">{u.text}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
+  <section class="band-night"><div class="mx-auto max-w-7xl px-4 py-20 md:py-28 grid gap-8 md:grid-cols-2">
+    <a href="/studio" class="tile bg-ink/70 p-7 md:p-10 flex justify-between gap-6 min-h-96" style="--glow:#ff2fa0">
+      <span class="flex flex-col justify-between">
+        <span><span class="big font-display uppercase neon block">Studio hire</span>
+        <span class="block mt-6 text-lg">Record your podcast or film your car review. Half days, full days, or let us film and edit it.</span></span>
+        <span class="mt-8 font-bold underline underline-offset-4 decoration-2">See how to book</span>
+      </span>
+      <span lang="ja" aria-hidden="true" class="sign sign-pink self-start text-4xl md:text-5xl">スタジオ</span>
+    </a>
+    <a href="/podcast" class="tile bg-ink/70 p-7 md:p-10 flex justify-between gap-6 min-h-96" style="--glow:#00b7ff">
+      <span class="flex flex-col justify-between">
+        <span><span class="big font-display uppercase neon neon-cyan block">Our podcast</span>
+        <span class="block mt-6 text-lg">Car people, their builds and their stories. Bring yours and be a guest.</span></span>
+        <span class="mt-8 font-bold underline underline-offset-4 decoration-2">Go to the podcast</span>
+      </span>
+      <span lang="ja" aria-hidden="true" class="sign sign-cyan self-start text-4xl md:text-5xl">録音中</span>
+    </a>
+  </div></section>
 
-  <section class="on-red">
-    <div class="mx-auto max-w-7xl px-4 py-20 md:py-28 grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-      <h2 class="big">Near Chelmsford. Easy to get into, even in a car.</h2>
+  <section class="band-red">
+    <div class="mx-auto max-w-7xl px-4 py-20 md:py-28 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+      <h2 class="big">Near Chelmsford, with easy access</h2>
       <div class="text-lg leading-relaxed">
-        <p>The studio has its own car bay, so you can arrive, drive in and unload next to the set.</p>
-        <p class="mt-4">It suits hosts and guests coming from Chelmsford, across Essex and out of London.</p>
-        <a href="/book" class="btn btn-red mt-8">Check a date</a>
+        <p>Drive in, unload next to the set and get started. It suits hosts and guests coming from Chelmsford, across Essex and out of London.</p>
+        <a href="/book" class="btn btn-red mt-8 ml-1">Check a date</a>
       </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-7xl px-4 py-20 md:py-28">
-    <h2 class="big">How booking works</h2>
-    <ol class="mt-10 grid gap-10 md:grid-cols-3">
+    <h2 class="big neon neon-cyan">How booking works</h2>
+    <ol class="mt-12 grid gap-10 md:grid-cols-3">
       {steps.map((s, i) => (
-        <li class="border-t-4 border-red pt-5">
-          <h3 class="text-3xl">{i + 1}. {s.title}</h3>
-          <p class="mt-3 text-lg text-white/85">{s.text}</p>
-        </li>
+        <li><h3 class="text-3xl">{i + 1}. {s.title}</h3><p class="mt-3 text-lg text-muted">{s.text}</p></li>
       ))}
     </ol>
   </section>
@@ -84,19 +74,15 @@ const steps = [
       <EpisodePlayer title={latest.data.title} cover={latest.data.cover} youtube={latest.data.youtube} spotify={latest.data.spotify} episode={latest.id} />
       <div>
         <h2 class="text-4xl">{latest.data.title}</h2>
-        <p class="mt-4 text-white/85">{latest.data.summary}</p>
+        <p class="mt-4 text-muted">{latest.data.summary}</p>
         <a href={`/podcast/${latest.id}`} class="btn btn-white mt-6">Show notes</a>
       </div>
     </section>
   )}
 
-  {guides.length > 0 && (
-    <section class="on-white">
-      <div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
-        <h2 class="big mb-10">Guides</h2>
-        <GuideList posts={guides} />
-        <a href="/journal" class="btn btn-ghost mt-10">All guides</a>
-      </div>
-    </section>
-  )}
+  <section class="band-night"><div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
+    <h2 class="big neon mb-12">Guides</h2>
+    <GuideList posts={guides} />
+    <a href="/journal" class="btn btn-ghost mt-12 ml-1">All guides</a>
+  </div></section>
 </Base>

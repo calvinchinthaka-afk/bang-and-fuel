@@ -30,7 +30,7 @@ const packages = defineCollection({
   loader: md('packages'),
   schema: z.object({
     title: z.string(),
-    kind: z.enum(['studio', 'training', 'activation']),
+    kind: z.enum(['studio']),
     price: z.string(), // free text, e.g. "From £XXX" or "POA"
     duration: z.string().optional(),
     summary: z.string(),
@@ -38,16 +38,6 @@ const packages = defineCollection({
     featured: z.boolean().default(false),
     order: z.number().default(99),
   }),
-});
-
-const partners = defineCollection({
-  loader: md('partners'),
-  schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      logo: image().optional(),
-      url: z.string().url().optional(),
-    }),
 });
 
 const products = defineCollection({
@@ -78,11 +68,11 @@ const journal = defineCollection({
       pillar: z.boolean().default(false),
       cover: image(),
       coverAlt: z.string(),
-      // Page to send readers to at the end: studio | training | activations | podcast
-      cta: z.enum(['studio', 'training', 'activations', 'podcast']).default('studio'),
+      // Page to send readers to at the end: studio | podcast
+      cta: z.enum(['studio', 'podcast']).default('studio'),
       target: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
     }),
 });
 
-export const collections = { episodes, packages, partners, products, journal };
+export const collections = { episodes, packages, products, journal };

@@ -7,7 +7,7 @@ export const fmtDate = (d: Date) =>
 export const getEpisodes = async () =>
   (await getCollection('episodes', (e) => import.meta.env.DEV || !/replace me/i.test(e.data.title))).sort((a, b) => b.data.number - a.data.number);
 
-export const getPackages = async (kind: 'studio' | 'training' | 'activation') =>
+export const getPackages = async (kind: 'studio') =>
   (await getCollection('packages', (p) => p.data.kind === kind)).sort((a, b) => a.data.order - b.data.order);
 
 export const getProducts = async () =>
@@ -17,7 +17,7 @@ export const clusters: Record<string, string> = {
   podcasting: 'Podcasting',
   'filming-cars': 'Filming cars',
   'studio-hire': 'Studio hire',
-  activations: 'Brand activations',
+  activations: 'For car brands',
   training: 'Training & workshops',
   episodes: 'Episode write-ups',
 };

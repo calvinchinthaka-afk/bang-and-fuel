@@ -22,7 +22,7 @@ const schema = {
 ---
 
 <Base title="The Bang and Fuel Podcast" description="Car owners, builders and brands in the Bang and Fuel studio, with their cars in shot. Apply to be a guest." schema={schema}>
-  <PageHeader lead="The Bang & Fuel" title="podcast" intro="Car people, their cars and their stories, filmed with the car in the studio.">
+  <PageHeader title="The Bang & Fuel podcast" intro="Car people, their cars and their stories, filmed with the car in the studio.">
     <div class="mt-8 flex flex-wrap gap-3">
       {listen.map((l) => <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">{l.name}</a>)}
       <a href="#be-a-guest" class="btn btn-red">Be a guest</a>
@@ -42,7 +42,7 @@ const schema = {
     </section>
   )}
 
-  {episodes.length === 0 && <section class="on-red"><p class="big font-display uppercase mx-auto max-w-7xl px-4 py-16">First episodes are on the way. Want to be in one?</p></section>}
+  {episodes.length === 0 && <section class="band-red"><p class="big font-display uppercase mx-auto max-w-7xl px-4 py-16">First episodes are on the way. Want to be in one?</p></section>}
 
   {rest.length > 0 && (
     <section class="mx-auto max-w-6xl px-4 pt-20">
@@ -53,7 +53,7 @@ const schema = {
 
   <section id="be-a-guest" class="mx-auto max-w-3xl px-4 pt-20 scroll-mt-20">
     <div class="pb-24">
-      <h2 class="big">Bring your car. Tell your story.</h2>
+      <h2 class="big neon">Bring your car. Tell your story.</h2>
       <p class="mt-2 mb-8 text-muted">For car owners, builders and brands. Tell us about you and your car.</p>
       <EnquiryForm variant="guest" submitLabel="Apply to be a guest" />
     </div>

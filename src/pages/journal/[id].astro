@@ -18,8 +18,6 @@ const related = [
 ].slice(0, 3);
 const ctas = {
   studio: { title: 'Hire the studio', text: 'Podcast studio with a drive-in car bay near Chelmsford, Essex.', href: '/studio', label: 'See packages' },
-  training: { title: 'Run a training day', text: 'Paint, detailing and product training with the car in the room.', href: '/training', label: 'Plan a session' },
-  activations: { title: 'Plan a brand activation', text: 'Launches, sales events and content days, filmed in-house.', href: '/activations', label: 'Enquire' },
   podcast: { title: 'Come on the podcast', text: 'Bring your car and your story.', href: '/podcast#be-a-guest', label: 'Apply' },
 }[d.cta];
 const og = await getImage({ src: d.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
@@ -52,7 +50,7 @@ const schema = {
   </article>
 
   <section class="mx-auto max-w-3xl px-4 pt-14">
-    <div class="card p-8 grid gap-4 ">
+    <div class="tile p-8 grid gap-4" style="--glow:#ff2fa0">
       <h2 class="text-2xl">{ctas.title}</h2>
       <p class="text-white/75">{ctas.text}</p>
       <a href={ctas.href} class="btn btn-red justify-self-start">{ctas.label}</a>

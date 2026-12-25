@@ -6,7 +6,7 @@ cluster: activations
 pillar: true
 cover: ../../assets/images/journal/activations.jpg
 coverAlt: ""
-cta: activations
+cta: studio
 target: ["brand activation ideas", "car product launch", "automotive marketing events"]
 draft: false
 ---
@@ -45,4 +45,4 @@ Pick one number before the day: enquiries, orders with a code, training places f
 
 Agree in writing what they'll make, when it goes live and how you may reuse it. In the UK, paid or gifted content must be clearly labelled as advertising.
 
-[Plan a brand day](/activations) at Bang & Fuel, near Chelmsford.
+You can [hire the studio](/studio) at Bang & Fuel, near Chelmsford, for a content day.

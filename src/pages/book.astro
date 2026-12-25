@@ -9,9 +9,9 @@ const a = site.address;
 const canBook = isReal(site.formEndpoint) || !!site.email;
 ---
 
-<Base title="Book the Podcast Studio Near Chelmsford" description="Book the Bang and Fuel studio near Chelmsford, Essex, or enquire about training days, brand activations and podcast guest spots.">
-  <PageHeader lead="Book" title="the studio" intro={canBook ? "Pick a date and tell us what you're making. We'll reply with availability and a price." : "A podcast studio near Chelmsford, Essex, with a drive-in car bay."} />
-  <section class="mx-auto max-w-6xl px-4 pb-24 grid gap-10 md:grid-cols-[1fr_300px]">
+<Base title="Book the Podcast Studio Near Chelmsford" description="Book the Bang and Fuel studio near Chelmsford, Essex, or apply to be a podcast guest.">
+  <PageHeader title="Book the studio" intro={canBook ? "Pick a date and tell us what you're making. We'll reply with availability and a price." : "A podcast studio near Chelmsford, Essex, with a drive-in car bay."} />
+  <section class="mx-auto max-w-6xl px-4 py-20 grid gap-10 md:grid-cols-[1fr_300px]">
     <div><EnquiryForm variant="general" /></div>
     <aside class="grid gap-6 content-start">
       <div class="card p-6">
