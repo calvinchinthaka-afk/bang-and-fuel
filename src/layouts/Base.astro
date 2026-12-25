@@ -15,10 +15,14 @@ interface Props {
   type?: 'website' | 'article';
   /** Keep this page out of Google (placeholders, 404). It's also dropped from the sitemap. */
   noindex?: boolean;
+  /** Pages above this one, for the breadcrumb Google shows. Must match the links on the page. */
+  crumbs?: { name: string; href: string }[];
+  /** What the share image shows */
+  imageAlt?: string;
 }
 
-const { title, description = site.description, image = '/og-default.jpg', schema, type = 'website', noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: Podcast Studio Near Chelmsford, Essex`;
+const { title, description = site.description, image = '/og-default.jpg', schema, type = 'website', noindex = false, crumbs, imageAlt = 'Bang & Fuel logo above a black Subaru Impreza lit in red' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(withBase(image), Astro.site);
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
@@ -56,7 +60,14 @@ const website = Astro.url.pathname === withBase('/') ? {
   alternateName: site.alternateName,
   url: new URL(withBase('/'), Astro.site).toString(),
 } : null;
-const schemas = [business, ...(website ? [website] : []), ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+const breadcrumb = crumbs ? {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [...crumbs, { name: title ?? site.name, href: Astro.url.pathname }].map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(withBase(c.href === '/' || c.href.endsWith('/') ? c.href : c.href + '/'), Astro.site).toString(),
+  })),
+} : null;
+const schemas = [business, ...(breadcrumb ? [breadcrumb] : []), ...(website ? [website] : []), ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
 ---
 
 <!doctype html>
@@ -80,6 +91,9 @@ const schemas = [business, ...(website ? [website] : []), ...(schema ? (Array.is
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

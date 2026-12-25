@@ -7,9 +7,9 @@ import site from '../../data/site.json';
 const products = await getProducts();
 ---
 
-<Base title="Merch Shop" description="Bang and Fuel merch: tees, shirts and more in the red and white branding. Printed to order and shipped to you." noindex={products.length === 0}>
+<Base title="Merch Shop" description="Bang & Fuel T-shirts and merch, printed to order." noindex={products.length === 0}>
   <PageHeader title="Bang & Fuel merch" intro={products.length ? "Printed to order and shipped to you." : "The first tee is being finished. It will appear here when it's ready to buy."} />
-  <section class="mx-auto max-w-6xl px-4 pt-14 grid gap-5 grid-cols-2 lg:grid-cols-3">
+  <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-8 pb-20 grid gap-5 grid-cols-2 lg:grid-cols-3">
     {products.map((p) => (
       <a href={`/shop/${p.id}`} class="card group block">
         <Image src={p.data.images[0].src} alt={p.data.images[0].alt} widths={[300, 600]} sizes="(min-width: 1024px) 360px, 50vw" class="w-full aspect-square object-cover group-hover:scale-[1.03] transition duration-500" />

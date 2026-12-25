@@ -8,8 +8,8 @@ const posts = await getJournal();
 const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluster === c));
 ---
 
-<Base title="Car Reviews and Articles" description="Car reviews and articles from the Bang & Fuel podcast in Essex, plus guides to filming cars and starting a podcast.">
-  <PageHeader photo="track" pos="42% 50%" title="Reviews and articles" intro="Car reviews, plus how to film cars and make a show of your own." />
+<Base title={used.includes('reviews') ? 'Car Reviews, Articles and Guides' : 'Car Articles and Filming Guides'} description="Articles from the Bang & Fuel car podcast in Essex: how to film and light a car, start a podcast, choose a studio and plan content for a car brand.">
+  <PageHeader photo="track" pos="42% 50%" title="Reviews and articles" intro={used.includes('reviews') ? 'Car reviews, plus how to film cars and make a show of your own.' : 'How to film cars and make a show of your own.'} />
   {!used.includes('reviews') && (
     <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-20 md:pt-28">
       <h2 class="big">Car reviews</h2>

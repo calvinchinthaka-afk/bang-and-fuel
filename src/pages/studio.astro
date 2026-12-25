@@ -6,33 +6,32 @@ import PackageGrid from '../components/PackageGrid.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import EpisodePlayer from '../components/EpisodePlayer.astro';
 import Faq from '../components/Faq.astro';
+import { canBook } from '../lib/links';
 import { getPackages } from '../lib/content';
 import site from '../data/site.json';
 import cover from '../assets/images/journal/studio-hire-essex.jpg';
 
 const packages = await getPackages('studio');
 
-// Add camera and microphone models here once confirmed.
+// Only confirmed facts here. Add cameras, microphones and any editing service once Calvin confirms them.
 const kit = [
-  { group: 'Space', text: 'A drive-in car bay beside the podcast set, plus an edit suite.' },
-  { group: 'Light', text: 'Hexagon ceiling lights that trace the shape of a car, with extra lights for faces.' },
-  { group: 'Sound', text: 'Microphones and headphones for the people talking.' },
-  { group: 'Picture', text: 'More than one camera, so you can cut between host, guest and car.' },
+  { group: 'Space', text: 'Room to bring a car in, beside the podcast set.' },
+  { group: 'Light', text: 'Hexagon ceiling lights that trace the shape of a car, plus coloured light tubes on the walls.' },
+  { group: 'Set', text: 'A leather corner sofa, a round table and an On Air sign.' },
 ];
 const faqs = [
-  { q: 'Where is the studio?', a: 'Near Chelmsford in Essex. We send the full address and arrival details when your booking is confirmed.' },
-  { q: 'Can I really bring a car inside?', a: 'Yes. The studio has a drive-in car bay. Tell us the make and model when you enquire so we can check it fits and plan where it sits.' },
-  { q: 'Do I need a car to book?', a: 'No. Plenty of shows have nothing to do with cars. You can hire the podcast set on its own.' },
-  { q: 'Can you film and edit it for me?', a: 'Yes. Choose Record + edit and our team films the session, edits it and cuts short clips for social.' },
-  { q: 'How much does it cost?', a: 'It depends on how long you need, whether a car is coming and whether we edit it. Send us a date and we will reply with a price.' },
-  { q: 'Is it only for podcasts?', a: 'No. People can also use it for car reviews, interviews, product shoots and music videos.' },
+  { q: 'Where is the studio?', a: 'Near Chelmsford in Essex. We send the full address when your booking is confirmed.' },
+  { q: 'Can I really bring a car inside?', a: 'Yes. Tell us the make, model and size first, so we can check it fits.' },
+  { q: 'Do I need a car to book?', a: 'No. You can hire the podcast set on its own, whatever your show is about.' },
+  { q: 'How much does it cost to hire this studio?', a: canBook ? 'It depends on how long you need and whether a car is coming. Send us a date and we will reply with a price.' : 'We have not published our prices yet. It will depend on how long you need and whether a car is coming.' },
+  { q: 'Is it only for podcasts?', a: 'No. It also suits car reviews, interviews and product films.' },
 ];
 const schema = [{
   '@context': 'https://schema.org',
   '@type': 'Service',
   serviceType: 'Podcast studio hire',
   provider: { '@id': new URL(withBase('/#business'), Astro.site).toString() },
-  areaServed: ['Chelmsford', 'Essex', 'London'],
+  areaServed: ['Chelmsford', 'Essex'],
 }, {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -40,40 +39,40 @@ const schema = [{
 }];
 ---
 
-<Base title="Podcast Studio Hire in Essex, Near Chelmsford" description="Hire a podcast studio near Chelmsford, Essex, with a drive-in car bay. Record it yourself or have our team film and edit it. Half days and full days." schema={schema}>
+<Base title="Podcast Studio Hire in Essex, Near Chelmsford" description="Hire a podcast studio near Chelmsford, Essex, with room to bring a car inside. Use the podcast set with or without a car, by the half day or the full day." schema={schema}>
   <PageHeader photo="studio" pos="50% 62%" title="Podcast studio hire in Essex" intro="The home of the Bang & Fuel car podcast, near Chelmsford. When we are not filming in it, you can: by the half day or the full day, with room for your car.">
-    <div class="mt-8 flex flex-wrap gap-4 pl-1">
-      <a href="#book" class="btn btn-red">Check a date</a>
-      <a href="#packages" class="btn btn-ghost">See the options</a>
+    <div class="mt-8 flex flex-wrap gap-4">
+      {canBook && <a href="#book" class="btn btn-red">Check a date</a>}
+      <a href="#packages" class:list={['btn', !canBook && 'btn-red']}>See the options</a>
     </div>
   </PageHeader>
 
   <section id="packages" class="scroll-mt-20">
-    <div class="mx-auto max-w-[88rem] px-5 md:px-12 py-24 md:py-36">
+    <div class="mx-auto max-w-[88rem] px-5 md:px-12 py-20 md:py-32">
       <h2 class="big mb-12">Ways to book</h2>
-      <PackageGrid packages={packages} cta="Book this" ctaHref="#book" />
+      <PackageGrid packages={packages} {...(canBook ? { cta: "Book this", ctaHref: "#book" } : {})} />
     </div>
   </section>
 
-  <section class="bg-panel"><div class="mx-auto max-w-[88rem] px-5 md:px-12 py-24 md:py-36">
+  <section class="bg-panel"><div class="mx-auto max-w-[88rem] px-5 md:px-12 py-20 md:py-32">
     <h2 class="big">In the studio</h2>
-    <dl class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+    <dl class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
       {kit.map((k) => <div class="border-t border-line pt-5"><dt class="font-display uppercase text-3xl">{k.group}</dt><dd class="mt-2 text-lg">{k.text}</dd></div>)}
     </dl>
     {site.walkthroughVideo && <div class="mt-14"><EpisodePlayer title="Studio walkthrough" cover={cover} youtube={site.walkthroughVideo} episode="studio-walkthrough" /></div>}
   </div></section>
 
-  <section class="">
-    <div class="mx-auto max-w-4xl px-4 py-20 md:py-28">
+  <section>
+    <div class="mx-auto max-w-[88rem] px-5 md:px-12 pt-20 md:pt-28">
       <h2 class="big mb-10">Before you book</h2>
       <Faq items={faqs} />
       <p class="mt-8 text-lg">Comparing studios? Read <a class="font-bold underline underline-offset-4" href="/journal/podcast-studio-hire-chelmsford-essex">what to look for</a> and <a class="font-bold underline underline-offset-4" href="/journal/podcast-studio-hire-cost">what it costs</a>.</p>
     </div>
   </section>
 
-  <section id="book" class="mx-auto max-w-3xl px-4 py-20 md:py-28 scroll-mt-20">
-    <h2 class="big mb-5">Check a date</h2>
-    <p class="mb-10 text-lg">Tell us when and what you're making. We'll reply with availability and a price.</p>
-    <EnquiryForm variant="studio" packages={packages.map((p) => p.data.title)} submitLabel="Send booking request" />
+  <section id="book" class="mx-auto max-w-[88rem] px-5 md:px-12 py-20 md:py-28 scroll-mt-20">
+    <h2 class="big mb-5">{canBook ? "Check a date" : "Booking"}</h2>
+    {canBook && <p class="mb-10 text-lg">Tell us when and what you're making. We'll reply with availability and a price.</p>}
+    <div class="max-w-3xl"><EnquiryForm variant="studio" packages={packages.map((p) => p.data.title)} submitLabel="Send booking request" /></div>
   </section>
 </Base>

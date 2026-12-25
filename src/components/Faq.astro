@@ -1,5 +1,5 @@
 ---
-interface Props { items: { q: string; a: string }[] }
+interface Props { items: { q: string; a: string; url?: string; source?: string }[] }
 const { items } = Astro.props;
 ---
-<div class="faq">{items.map((i) => <details><summary>{i.q}</summary><p>{i.a}</p></details>)}</div>
+<div class="faq">{items.map((i) => <details><summary>{i.q}</summary><p>{i.a}{i.url && <>{' '}<a href={i.url} class="font-semibold underline underline-offset-4">{i.source}</a>.</>}</p></details>)}</div>

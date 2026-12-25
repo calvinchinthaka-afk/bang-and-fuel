@@ -1,14 +1,14 @@
 ---
 // Asks before Google Analytics runs. Accept and Decline are equally prominent, as the
-// ICO expects. The choice can be changed any time on /privacy.
+// ICO expects. The choice can be changed any time on /cookies.
 ---
 
-<div data-cookie-banner hidden class="fixed inset-x-3 top-20 lg:top-auto lg:left-auto lg:right-4 lg:bottom-4 lg:w-64 z-30 bg-panel border border-line p-4">
-  <p class="text-sm text-white/85">
+<div data-cookie-banner hidden class="fixed inset-x-0 bottom-0 z-30 bg-panel border-t border-line px-5 py-3 sm:flex sm:items-center sm:gap-5 lg:block lg:left-auto lg:right-4 lg:bottom-4 lg:w-64 lg:border lg:p-4">
+  <p class="text-sm text-white/85 sm:flex-1">
     Can we use analytics cookies to see how the site is used? No ads.{' '}
-    <a href="/privacy" class="underline hover:text-red-bright">Privacy</a>
+    <a href="/cookies" class="underline hover:text-red-bright">Cookies</a>
   </p>
-  <div class="mt-3 flex gap-3">
+  <div class="mt-2 sm:mt-0 lg:mt-3 flex gap-3 sm:w-64 lg:w-auto">
     <button type="button" class="btn flex-1 !min-h-11 !px-2 !py-2 !text-sm" data-consent="granted">Accept</button>
     <button type="button" class="btn flex-1 !min-h-11 !px-2 !py-2 !text-sm" data-consent="denied">Decline</button>
   </div>
@@ -18,13 +18,14 @@
   const banner = document.querySelector<HTMLElement>('[data-cookie-banner]')!;
   let choice: string | null = null;
   try { choice = localStorage.getItem('bf-analytics'); } catch {}
-  if (!choice) banner.hidden = false;
+  const ask = (on: boolean) => { banner.hidden = !on; document.documentElement.classList.toggle('asking', on); };
+  if (!choice) ask(true);
   banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
     b.addEventListener('click', () => {
       const value = b.dataset.consent!;
       try { localStorage.setItem('bf-analytics', value); } catch {}
       if (value === 'granted') (window as any).bfLoadGA?.();
-      banner.hidden = true;
+      ask(false);
     }),
   );
 </script>

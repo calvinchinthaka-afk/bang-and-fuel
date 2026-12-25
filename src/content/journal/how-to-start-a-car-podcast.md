@@ -1,7 +1,8 @@
 ---
 title: "How to Start a Car Podcast"
-description: "Car podcast ideas, episode formats and guest questions, plus how to put the car itself on camera without the audio suffering."
+description: "How to start a car podcast: choose your corner of the car world, use episode ideas that work, ask better guest questions and get the car itself on camera."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: podcasting
 pillar: false
 cover: ../../assets/images/journal/car-podcast.jpg
@@ -9,9 +10,18 @@ coverAlt: "Podcast table and microphone arms in the studio"
 cta: podcast
 target: ["car podcast", "how to start a car podcast", "car podcast ideas"]
 draft: false
+question: "How do you start a car podcast?"
+answer: "Pick one corner of the car world, bring guests with a story to tell, and show the car whenever you can. The best episodes are about people and their decisions. The car is the reason they are talking, not the whole subject."
+faqs:
+  - q: "What equipment do I need for a two-person podcast?"
+    a: "Two microphones, two stands and something that records each voice on its own track. Add closed headphones so you can hear problems as they happen. To film it, use one camera on each person and a wide shot if you can."
+  - q: "How many podcast episodes are in a season?"
+    a: "There is no set number. Choose one you can finish, such as six or eight, and plan them before you start. A season gives you a natural break, which helps if your guests are busy in show season."
+  - q: "How long should a podcast intro be?"
+    a: "Keep it under 30 seconds. Say who is on, which car they have brought and why it is worth staying. Save the thank-yous and sponsor messages for later."
+  - q: "How do I play a podcast in my car?"
+    a: "Connect your phone by Bluetooth, Apple CarPlay or Android Auto, then open your podcast app. Older cars may need a cable or an adapter. Choose the episode before you set off."
 ---
-
-A car podcast works when it is about people and decisions, with the car as the reason they are talking. Pick one corner of the car world, bring guests with a story to tell, and show the car whenever you can.
 
 ## Pick your corner
 

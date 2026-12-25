@@ -22,16 +22,16 @@ const guides = [
 ].slice(0, 3);
 ---
 
-<Base title="The Car Podcast From Essex">
+<Base title="Car Podcast and Podcast Studio in Essex" description="The Bang & Fuel car podcast covers Japanese imports, builds, reviews and the people behind them. Made near Chelmsford, Essex, in a studio you can hire.">
   <section class="scene scene-open">
-    <Image src={night} alt="Black Subaru Impreza at a night meet with red light glowing under it" widths={[640, 1080, 1600, 1920]} sizes="(max-aspect-ratio: 2/1) 200vh, 100vw" loading="eager" fetchpriority="high" decoding="sync" class="settle object-[62%_50%]" />
+    <Image src={night} alt="Black Subaru Impreza at a night meet with red light glowing under it" widths={[640, 1080, 1600, 1920]} sizes="max(100vw, 165vh)" loading="eager" fetchpriority="high" decoding="sync" class="settle object-[56%_50%] md:object-[62%_50%]" />
     <div class="scene-in">
       <h1 class="mega">The car podcast</h1>
       <a href="/podcast" class="btn btn-red mt-8">Go to the podcast</a>
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-5 md:px-12 py-28 md:py-44">
+  <section class="mx-auto max-w-6xl px-5 md:px-12 py-20 md:py-36">
     <p class="font-display text-3xl md:text-6xl leading-[1.12] md:leading-[1.1] text-balance">Japanese imports, builds, reviews and the people behind them. Filmed in Essex, with the car in the studio.</p>
   </section>
 
@@ -61,19 +61,19 @@ const guides = [
   </section>
 
   <section class="scene">
-    <Image src={track} alt="Number 61 Subaru Impreza race build at a car show" widths={[640, 1080, 1600, 1920]} sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" class="object-[42%_50%]" />
+    <Image src={track} alt="Number 61 Subaru Impreza race build at a car show" widths={[640, 1080, 1600, 1920]} sizes="max(100vw, 178vh)" class="object-[42%_50%]" />
     <div class="scene-in">
       <h2 class="mega">Reviews and articles</h2>
-      <a href="/journal" class="btn mt-8">Read them all</a>
+      <a href="/journal" class="btn mt-8">See all articles</a>
     </div>
   </section>
-  <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-6 pb-28 md:pb-40"><GuideList posts={guides} /></section>
+  <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-6 pb-20 md:pb-36"><GuideList posts={guides} /></section>
 
   <section class="grid lg:grid-cols-2 bg-panel">
     <div class="flex items-center px-5 md:px-12 lg:px-20 py-20 order-2 lg:order-1">
       <div class="max-w-lg w-full">
         <h2 class="big">Hire the studio</h2>
-        <p class="mt-6 text-lg leading-relaxed text-muted">Record your own show where we make ours. Near Chelmsford, with easy access and room to drive your car in.</p>
+        <p class="mt-6 text-lg leading-relaxed text-muted">Record your own show where we make ours. Near Chelmsford, with room to bring your car inside.</p>
         <dl class="mt-10 border-b border-line">
           {packages.map((p) => <div class="border-t border-line py-5"><dt class="font-display uppercase text-2xl">{p.data.title}{p.data.duration && `, ${p.data.duration}`}</dt><dd class="mt-1 text-muted">{p.data.summary}</dd></div>)}
         </dl>

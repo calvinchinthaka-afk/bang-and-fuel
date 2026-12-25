@@ -6,13 +6,23 @@ import track from '../assets/images/photos/impreza-61.jpg';
 import studio from '../assets/images/photos/studio.jpg';
 import studioRed from '../assets/images/photos/studio-red.jpg';
 import sparks from '../assets/images/photos/mini-sparks.jpg';
-const photos = { night, track, studio, studioRed, sparks };
-interface Props { title: string; intro?: string; photo?: keyof typeof photos; pos?: string }
+const photos = {
+  night: { src: night, alt: 'Black Subaru Impreza at a night meet with red light glowing under it' },
+  track: { src: track, alt: 'Number 61 Subaru Impreza race build at a car show' },
+  studio: { src: studio, alt: 'The Bang & Fuel studio with hexagon ceiling lights, light tubes, a leather sofa and an On Air sign' },
+  studioRed: { src: studioRed, alt: 'The Bang & Fuel studio, shown in black and red' },
+  sparks: { src: sparks, alt: 'Sparks flying as a classic Mini shell is ground back to bare metal' },
+};
+interface Props {  title: string; intro?: string; photo?: keyof typeof photos; pos?: string }
 const { title, intro, photo, pos = '50% 50%' } = Astro.props;
+const pic = photo && photos[photo];
+// The photo is cropped to fill 78% of the screen height, so tall screens need a wider file.
+const ratio = pic ? pic.src.width / pic.src.height : 1;
+const tall = Math.round(78 * ratio);
 ---
-{photo ? (
+{pic ? (
   <section class="scene !min-h-[78svh]">
-    <Image src={photos[photo]} alt="" widths={[640, 1080, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" decoding="sync" class="settle" style={`object-position:${pos}`} />
+    <Image src={pic.src} alt={pic.alt} widths={[640, 1080, 1600, 1920].filter((w) => w <= pic.src.width)} sizes={`max(100vw, ${tall}vh)`} loading="eager" fetchpriority="high" decoding="sync" class="settle" style={`object-position:${pos}`} />
     <div class="scene-in">
       <h1 class="mega max-w-5xl">{title}</h1>
       {intro && <p class="mt-6 text-lg md:text-xl max-w-xl leading-relaxed">{intro}</p>}
@@ -20,7 +30,8 @@ const { title, intro, photo, pos = '50% 50%' } = Astro.props;
     </div>
   </section>
 ) : (
-  <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-40 pb-10">
+  <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-32 pb-6">
+    <slot name="before" />
     <h1 class="mega max-w-5xl">{title}</h1>
     {intro && <p class="mt-6 text-lg md:text-xl max-w-xl leading-relaxed">{intro}</p>}
     <slot />

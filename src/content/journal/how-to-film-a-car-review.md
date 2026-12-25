@@ -1,7 +1,8 @@
 ---
 title: "How to Film a Car Review: Shot List and Structure"
-description: "A simple structure for a car review video, a shot list you can copy, and the mistakes that make viewers leave."
+description: "How to film a car review that people finish: a simple structure, a shot list you can copy, tips for clear sound and the mistakes that lose viewers early."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: filming-cars
 pillar: true
 cover: ../../assets/images/journal/car-review.jpg
@@ -9,9 +10,19 @@ coverAlt: "Number 61 Subaru Impreza race build at a car show"
 cta: studio
 target: ["how to film a car review", "car review shot list"]
 draft: false
+seoTitle: "How to Film a Car Review: Shot List"
+question: "How do you film a car review?"
+answer: "Start with your verdict, then spend the video proving it. Film the talking parts first and collect the detail shots afterwards. Make sure every claim has a picture to go with it, then finish by repeating the verdict with your reasons."
+faqs:
+  - q: "How do I become a car reviewer with no experience?"
+    a: "Review the car you own, then ask friends and family for theirs. Be specific about what it costs to run and who it suits. A small set of honest reviews is what you will need to show before anyone lends you a car."
+  - q: "How do you film inside a car while driving?"
+    a: "Fix the camera in place before you set off, somewhere that does not block your view, and do not touch it on the move. It is illegal to hold a phone or similar device while driving, including to film."
+    url: "https://www.gov.uk/using-mobile-phones-when-driving-the-law"
+    source: "GOV.UK on phones and driving"
+  - q: "How do you film a car interior?"
+    a: "Park in even shade or a studio, clear out the clutter and slide the front seats back to make room. Use a wide lens from the back seat, then switch to a longer one for stitching, buttons and badges."
 ---
-
-Start with your verdict, then spend the video proving it. Film the talking parts first, collect the detail shots after, and make sure every claim you make has a picture to go with it.
 
 ## A structure that works
 
@@ -49,7 +60,7 @@ Use a clip-on microphone for the walkaround and check it before every take. Wind
 - Praising everything
 - Not saying who lent you the car
 
-If a dealer or brand lent you the car, or paid you, say so clearly. Paid content also has to be labelled as advertising in the UK.
+If a dealer or brand lent you the car, or paid you, say so clearly. In the UK, that content [must also be labelled as an ad](https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers).
 
 ## What to film indoors
 

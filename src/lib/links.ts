@@ -6,3 +6,6 @@ import site from '../data/site.json';
 export const isReal = (url?: string) => !!url && !/YOUR_|VIDEO_ID|SHOW_ID/.test(url);
 export const socials = site.socials.filter((s) => isReal(s.url));
 export const listen = site.listen.filter((l) => isReal(l.url));
+
+/** True once enquiries have somewhere to go (a Formspree form or an email in site.json). */
+export const canBook = isReal(site.formEndpoint) || !!site.email;

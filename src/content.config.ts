@@ -36,6 +36,7 @@ const packages = defineCollection({
     summary: z.string(),
     includes: z.array(z.string()).default([]),
     featured: z.boolean().default(false),
+    draft: z.boolean().default(false), // true keeps it off the site
     order: z.number().default(99),
   }),
 });
@@ -70,6 +71,12 @@ const journal = defineCollection({
       coverAlt: z.string(),
       // Page to send readers to at the end: studio | podcast
       cta: z.enum(['studio', 'podcast']).default('studio'),
+      // Shorter browser-tab title, when the heading is too long for Google.
+      seoTitle: z.string().optional(),
+      // Shown near the top: the main question and a 40 to 60 word answer.
+      question: z.string(),
+      answer: z.string(),
+      faqs: z.array(z.object({ q: z.string(), a: z.string(), url: z.string().url().optional(), source: z.string().optional() })).default([]),
       target: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
     }),

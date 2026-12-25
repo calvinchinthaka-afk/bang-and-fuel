@@ -1,0 +1,7 @@
+---
+interface Props { items: { name: string; href: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Breadcrumb"><ol class="flex flex-wrap items-center text-base text-muted">
+  {items.map((c, i) => <li class="flex items-center">{i > 0 && <span class="px-2" aria-hidden="true">/</span>}<a href={c.href} class="inline-flex items-center min-h-11 underline underline-offset-4 hover:text-white">{c.name}</a></li>)}
+</ol></nav>

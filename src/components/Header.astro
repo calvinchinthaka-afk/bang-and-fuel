@@ -13,7 +13,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   <div class="mx-auto max-w-[88rem] px-5 md:px-12 h-20 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
     <nav class="hidden lg:flex items-center gap-8 font-medium" aria-label="Main">
       {links.map((l) => (
-        <a href={l.href} class:list={['py-2 underline-offset-8 decoration-2 decoration-red hover:underline', isActive(l.href) && 'underline']} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
+        <a href={l.href} class:list={['inline-flex items-center min-h-11 underline-offset-8 decoration-2 decoration-red hover:underline', isActive(l.href) && 'underline']} aria-current={isActive(l.href) ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
 
@@ -24,15 +24,15 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           <path class="hidden group-open:block" d="M6 6l12 12M18 6L6 18" />
         </svg>
       </summary>
-      <nav class="fixed inset-x-0 top-20 bottom-0 bg-ink px-5 pt-10 flex flex-col gap-7 font-display uppercase text-4xl" aria-label="Mobile">
-        {links.map((l) => <a href={l.href} class:list={[isActive(l.href) && 'text-red-bright']}>{l.label}</a>)}
-        <a href="/about">About</a>
+      <nav class="fixed inset-x-0 top-20 bottom-0 bg-ink px-5 pt-6 pb-10 overflow-y-auto flex flex-col gap-3 font-display uppercase text-4xl" aria-label="Mobile">
+        {links.map((l) => <a href={l.href} class:list={['py-1', isActive(l.href) && 'text-red-bright']}>{l.label}</a>)}
+        <a href="/about" class="py-1">About</a>
         <a href="/podcast#be-a-guest" class="btn btn-red self-start mt-4 font-sans not-italic normal-case">Be a guest</a>
       </nav>
     </details>
 
-    <a href="/" class="justify-self-center" aria-label="Bang and Fuel home"><Logo /></a>
-    <a href="/podcast#be-a-guest" class="hidden sm:inline-block justify-self-end py-2 font-medium underline-offset-8 decoration-2 decoration-red hover:underline">Be a guest</a>
+    <a href="/" class="justify-self-center py-1" aria-label="Bang and Fuel home"><Logo /></a>
+    <a href="/podcast#be-a-guest" class="hidden sm:inline-flex items-center min-h-11 justify-self-end font-medium underline-offset-8 decoration-2 decoration-red hover:underline">Be a guest</a>
   </div>
 </header>
 

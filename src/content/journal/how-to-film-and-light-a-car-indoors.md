@@ -1,7 +1,8 @@
 ---
 title: "How to Film and Light a Car Indoors"
-description: "Cars are mirrors. How to light one indoors, control the reflections, choose camera angles and avoid the most common mistakes."
+description: "How to light a car indoors: place large, soft lights for the reflections they make, with three set-ups to try, camera angles, settings and a final checklist."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: filming-cars
 pillar: true
 cover: ../../assets/images/journal/film-a-car.jpg
@@ -9,9 +10,16 @@ coverAlt: "Headlight of a black Subaru Impreza lit against the dark"
 cta: studio
 target: ["how to light a car indoors", "car photography lighting", "how to film a car"]
 draft: false
+question: "How do you light a car indoors?"
+answer: "Use large, soft lights and place them for how they look in the paint, not for how bright they make the car. A car is a curved mirror, so you are really filming the room around it. Remove unwanted reflections before you add any lights."
+faqs:
+  - q: "What aperture is best for car photography?"
+    a: "Start around f/8 for the whole car, which keeps the front and back reasonably sharp. Open up to f/2.8 or f/4 for badges, lights and other details, where a soft background helps."
+  - q: "How do I set up lights for an indoor photoshoot?"
+    a: "Begin with one light and get it right. Turn off the room lights so you can see what yours is doing. Add a second only to fix a part that is too dark, and take a test photo after each change."
+  - q: "How do you photograph a black car?"
+    a: "Expose for the bright lines, not the panels, and let the body go properly black. If the car disappears into the background, light the wall behind it a little so the outline shows."
 ---
-
-To light a car indoors, use large, soft lights and place them for what they look like in the paint, not for how bright they make the car. A car is a curved mirror. You are really filming the room it's in.
 
 ## Look at the reflections first
 

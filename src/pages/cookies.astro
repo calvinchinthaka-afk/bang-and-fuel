@@ -1,0 +1,56 @@
+---
+import Policy from '../layouts/Policy.astro';
+---
+<Policy title="Cookies" description="The cookies Bang & Fuel uses, what each one does and how long it lasts. Analytics cookies are only set if you accept them, and you can change your mind here." updated="2026-12-25">
+  <p>We only use cookies to count visits, and only if you say yes. We don't use advertising cookies.</p>
+
+  <h2>Change your choice</h2>
+  <p>You can turn analytics on or off in this browser at any time.</p>
+  <p><button type="button" class="btn" data-optout>Turn off analytics</button></p>
+  <p data-optout-status role="status"></p>
+
+  <h2>If you accept</h2>
+  <p>Google Analytics sets two cookies. These are <a href="https://support.google.com/analytics/answer/11397207?hl=en-GB">Google's standard lengths</a>, and some browsers delete them sooner.</p>
+  <ul>
+    <li><strong>_ga</strong> tells one visitor from another. It lasts up to 2 years.</li>
+    <li><strong>_ga_ZRSRNTZTT6</strong> keeps track of a single visit. It lasts up to 2 years.</li>
+  </ul>
+
+  <h2>If you decline, or don't choose</h2>
+  <p>No analytics cookies are set and Google Analytics doesn't load.</p>
+
+  <h2>Remembering your choice</h2>
+  <p>When you accept or decline, your browser saves the answer under the name <strong>bf-analytics</strong>, so we don't ask on every page. It isn't sent to us. It stays until you clear your browser's data.</p>
+
+  <p>Read our <a href="/privacy">privacy policy</a> for what we do with the information.</p>
+</Policy>
+
+<script>
+  const KEY = 'bf-analytics';
+  const btn = document.querySelector<HTMLButtonElement>('[data-optout]')!;
+  const status = document.querySelector<HTMLElement>('[data-optout-status]')!;
+  const read = () => { try { return localStorage.getItem(KEY) === 'granted'; } catch { return false; } };
+  const clearGaCookies = () => {
+    const host = location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga')).forEach((n) => {
+      for (const d of ['', `; domain=${host}`, `; domain=.${host}`]) document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d}`;
+    });
+  };
+  const render = () => {
+    const on = read();
+    btn.textContent = on ? 'Turn off analytics' : 'Turn on analytics';
+    status.textContent = on ? 'Analytics is on in this browser.' : 'Analytics is off in this browser.';
+  };
+  btn.addEventListener('click', () => {
+    if (read()) {
+      try { localStorage.setItem(KEY, 'denied'); } catch {}
+      clearGaCookies();
+      location.reload();
+    } else {
+      try { localStorage.setItem(KEY, 'granted'); } catch {}
+      (window as any).bfLoadGA?.();
+    }
+    render();
+  });
+  render();
+</script>

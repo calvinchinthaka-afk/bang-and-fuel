@@ -4,9 +4,8 @@ kind: studio
 price: "From £XXX"
 duration: 8 hours
 order: 2
-summary: Batch-record episodes or run a full content day.
+summary: Record several episodes, or spend the day filming.
 includes:
   - Everything in the half day
-  - Time for multiple episodes or set-ups
-  - Help with car positioning and lighting
+  - Time for more than one episode or set-up
 ---

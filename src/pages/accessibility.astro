@@ -1,0 +1,23 @@
+---
+import Policy from '../layouts/Policy.astro';
+import site from '../data/site.json';
+---
+<Policy title="Accessibility" description="How the Bang & Fuel website is built to be easy to use on phones, with a keyboard and with a screen reader, and what has not been tested so far." updated="2026-12-25">
+  <p>We want everyone to be able to use this site. We aim to meet the <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility Guidelines 2.2, level AA</a>.</p>
+
+  <h2>What we've done</h2>
+  <ul>
+    <li>Pages fit phones, tablets and computers without sideways scrolling.</li>
+    <li>Photos have written descriptions.</li>
+    <li>Menus and questions work with a keyboard, and there is a link to skip to the main content.</li>
+    <li>Movement is switched off if your device asks for less motion.</li>
+    <li>You can read every page without running scripts.</li>
+  </ul>
+
+  <h2>What we haven't done yet</h2>
+  <p>The site hasn't been checked by an independent accessibility specialist or tested by people who use assistive technology every day. We can't say that it fully meets the guidelines.</p>
+
+  <h2>Visiting the studio</h2>
+  <p>We haven't published details of step-free access, parking or toilets yet.</p>
+  {site.email && <><h2>Tell us about a problem</h2><p>Email <a href={`mailto:${site.email}`}>{site.email}</a> and say which page it's on.</p></>}
+</Policy>

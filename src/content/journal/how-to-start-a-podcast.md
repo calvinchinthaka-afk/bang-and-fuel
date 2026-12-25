@@ -1,7 +1,8 @@
 ---
 title: "How to Start a Podcast in the UK"
-description: "Pick a subject, choose a format, record three episodes, then launch. A plain guide to starting a podcast without buying kit you do not need."
+description: "How to start a podcast in the UK without buying kit you do not need: choose a subject, pick a format, record, edit and publish. Plus costs, music and tax."
 date: 2026-12-25
+updated: 2026-12-25
 cluster: podcasting
 pillar: true
 cover: ../../assets/images/journal/start-a-podcast.jpg
@@ -9,9 +10,24 @@ coverAlt: "On Air sign and gear-shift light on the studio wall"
 cta: studio
 target: ["how to start a podcast UK", "podcast for beginners"]
 draft: false
+question: "How do I start a podcast in the UK?"
+answer: "Choose a narrow subject, record three episodes before you launch, upload them to a podcast host and publish on the same day each week. You do not need expensive kit. You do need a subject you can still talk about in a year."
+faqs:
+  - q: "How much does it cost to start a podcast in the UK?"
+    a: "It can cost very little if you record sound only on kit you already own. The usual costs are a microphone, podcast hosting and editing time. Filming costs more, because you need cameras and lights as well."
+  - q: "How do I start a podcast with no experience?"
+    a: "Record a ten-minute test on your phone and listen back the next day. Fix the one thing that bothers you most, then record another. Do not publish the tests. You will learn more from three of them than from reading about microphones."
+  - q: "Do you need a licence to do a podcast?"
+    a: "We know of no general licence needed to make a podcast in the UK. Music is different: you cannot use someone else’s track without permission."
+    url: "https://www.gov.uk/using-somebody-elses-intellectual-property/copyright"
+    source: "GOV.UK on using copyright material"
+  - q: "How long should a podcast episode be?"
+    a: "As long as it stays interesting. Pick a length you can fill every week, and cut anything that repeats. A tight 25 minutes is better than an hour with a slow middle."
+  - q: "Do podcasts make any money?"
+    a: "Some do, through sponsors, paid memberships or selling the host’s own work. Many make nothing. If yours earns money in the UK, you may not need to report trading income of £1,000 or less a year, but check the exceptions."
+    url: "https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income"
+    source: "GOV.UK on the trading allowance"
 ---
-
-To start a podcast, choose a narrow subject, record three episodes before you launch, upload them to a podcast host and publish on the same day each week. You do not need expensive kit. You do need a subject you can still talk about in a year.
 
 ## 1. Choose a subject you won't run out of
 
@@ -53,4 +69,4 @@ You upload the audio to a podcast host, which sends it to Spotify, Apple Podcast
 
 Release on the same day each week. Send guests two or three ready-made clips, because they are far more likely to share something they don't have to make. Judge it after ten episodes, not two.
 
-Making a show about cars? Read [how to start a car podcast](/journal/how-to-start-a-car-podcast).
+Thinking of hiring? See [what an Essex studio costs](/journal/podcast-studio-hire-cost). Making a show about cars? Read [how to start a car podcast](/journal/how-to-start-a-car-podcast).

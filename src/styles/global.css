@@ -24,7 +24,7 @@
 
 @layer components {
   .font-display { font-weight: 800; font-style: italic; letter-spacing: .01em; }
-  .mega { font-size: clamp(3.1rem, 8.6vw, 8rem); line-height: .94; }
+  .mega { font-size: clamp(2.7rem, 8.6vw, 8rem); line-height: .94; }
   .big { font-size: clamp(2.3rem, 4.6vw, 4.2rem); }
 
   /* Quiet buttons: one red, the rest a fine white outline */
@@ -42,6 +42,13 @@
   .scene-open > img { height: 80%; }
   .scene-open::after { background: linear-gradient(to top, #000 20%, #000000a6 27%, transparent 42%, transparent 80%, #0000008c 100%); }
   .scene-open .scene-in { padding-bottom: 3rem; }
+  /* While the cookie message is showing, keep it off the headline and the footer */
+  @media (max-width: 1023px) {
+    .asking .scene-open .scene-in { padding-bottom: 8.5rem; }
+    .asking footer { padding-bottom: 7rem; }
+  }
+  /* On a phone held sideways, let photo sections grow instead of squeezing the words */
+  @media (max-height: 500px) { .scene-in { padding-top: 6rem; padding-bottom: 2.5rem; } }
   /* The opening photo settles into place once */
   .settle { animation: settle 2.4s cubic-bezier(.2, .7, .2, 1) 1; }
   @keyframes settle { from { transform: scale(1.07); } }
@@ -50,13 +57,13 @@
 
   .faq details { border-top: 1px solid var(--color-line); }
   .faq details:last-child { border-bottom: 1px solid var(--color-line); }
-  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; font-size: 1.15rem; font-weight: 700; }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; min-height: 3.25rem; align-items: center; padding: .9rem 0; font-size: 1.15rem; font-weight: 700; }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: '+'; font-size: 1.6rem; line-height: 1; }
   .faq details[open] summary::after { content: '\2212'; }
   .faq details p { padding: 0 2.5rem 1.4rem 0; max-width: 65ch; line-height: 1.65; }
 
-  .prose-bf { color: #dcdcdf; line-height: 1.75; max-width: 68ch; }
+  .prose-bf { overflow-wrap: break-word; color: #dcdcdf; line-height: 1.75; max-width: 68ch; }
   .prose-bf > * + * { margin-top: 1em; }
   .prose-bf h2 { font-size: 1.6rem; margin-top: 1.8em; }
   .prose-bf h3 { font-size: 1.2rem; margin-top: 1.4em; }
@@ -66,8 +73,10 @@
   .prose-bf li::marker { color: var(--color-red-bright); }
   .prose-bf blockquote { border-left: 2px solid var(--color-red); background: var(--color-panel); padding: .8em 1.1em;  }
   .prose-bf table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
-  .prose-bf th { text-align: left; border-bottom: 3px solid var(--color-red); padding: .5em .8em; font-size: .8rem; }
+  .prose-bf th { text-align: left; border-bottom: 3px solid var(--color-red); padding: .5em .8em; font-size: .95rem; }
   .prose-bf td { border-bottom: 1px solid var(--color-line); padding: .55em .8em; vertical-align: top; }
+
+  @media (max-width: 480px) { .prose-bf th, .prose-bf td { padding-inline: .3em; } }
 
   .field { font-weight: 400; text-transform: none; letter-spacing: normal; width: 100%; background: var(--color-panel); border: 1px solid #77777c; padding: .8rem 1rem; color: #fff; color-scheme: dark; font-size: 1rem; }
   .field:focus { border-color: var(--color-red); outline: none; box-shadow: 0 0 0 3px #d0021b66; }

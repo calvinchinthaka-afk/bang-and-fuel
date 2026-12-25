@@ -64,7 +64,7 @@ one.com switched off its own standard website records automatically. The email r
 
 - Property **"Bang & Fuel - bangandfuel.com"** (ID 566307796, Measurement ID `G-ZRSRNTZTT6`), in Calvin's existing Analytics account. It's separate from his other properties. UK time zone, GBP.
 - The ID is the `PUBLIC_GA_ID` repository variable (GitHub → Settings → Secrets and variables → Actions → Variables).
-- **Consent:** GA loads only after a visitor clicks Accept on the cookie banner (`src/components/CookieBanner.astro`), as UK PECR/GDPR require. Accept and Decline are equally prominent. Visitors can change their choice on /privacy, and turning analytics off deletes the `_ga` cookies.
+- **Consent:** GA loads only after a visitor clicks Accept on the cookie banner (`src/components/CookieBanner.astro`), as UK PECR/GDPR require. Accept and Decline are equally prominent. Visitors can change their choice on /cookies, and turning analytics off deletes the `_ga` cookies.
 - **Events sent by the site** (also listed in the README):
 
 | Event | When |
@@ -133,8 +133,8 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 | Book | `/book` | General enquiry form. `?type=studio\|podcast` preselects the type |
 | About | `/about` | Linked from the footer |
 | Reviews & articles | `/journal`, `/journal/[id]` | 8 articles live, no car reviews yet |
-| Privacy | `/privacy` | Explains analytics, forms and Printify; switch analytics on or off |
-| Also | `/rss.xml`, sitemap, robots.txt, 404 | |
+| Policies | `/privacy`, `/cookies`, `/terms`, `/accessibility`, `/images-and-ai` | Analytics is switched on or off on `/cookies` |
+| Also | `/rss.xml`, sitemap, robots.txt, llms.txt, 404 | |
 
 ## Key files
 
@@ -156,11 +156,18 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 - More studio photos exist in `Claude/Squarespace/bang-photos/owner/` (a black MR2 and a 350Z in the studio), but they belong to the owner of Bang Custom Paintworks. Get their OK before using them here.
 - The menu is Podcast, Reviews & articles and Studio hire, plus Be a guest. `/training`, `/activations` and `/car-reviews` redirect to `/studio` (`astro.config.mjs`). The shop page still exists but nothing links to it.
 - **Car reviews:** add an article with `cluster: reviews`. The newest ones then lead the home page list and the "first reviews are on the way" notice disappears.
-- Example episodes and products without a `buyUrl` only show on `npm run dev`. Prices containing `XXX` or `POA` show as "Ask for a price".
+- **Until an email or Formspree form is set** (`canBook` in `src/lib/links.ts`), the booking buttons are hidden, forms show "opens soon", prices say "Price to be confirmed" and the privacy page says there are no working forms. All of this switches over by itself.
+- **Unconfirmed, so kept off the site:** cameras, microphones, headphones, edit suite, same-day files, the "Record + edit" package (`draft: true`) and Calvin's job title.
+- **Articles** need `question`, `answer` (40 to 60 words) and `faqs` in the front matter. They fill the short answer, the Common questions section and the FAQ data for Google. Change `updated` only when the article really changes.
+- **FAQ questions** came from Google UK "People also ask" and search suggestions on 25 December 2026. Search Console and Google Ads were not available. Do not answer the same question on two pages.
+- **Policies:** `privacy`, `cookies`, `terms`, `accessibility` and `images-and-ai`, using `src/layouts/Policy.astro`. Update the date at the top of each file when it changes.
+- `robots.txt` and `llms.txt` are generated from `src/pages/`.
+- Example episodes and products without a `buyUrl` only show on `npm run dev`. Prices containing `XXX` or `POA` show as "Price to be confirmed" or "Ask for a price".
 - The cost guide quotes two local studios' published prices, checked in December 2026. Recheck them now and then.
 
 ## History
 
+- **25 Dec 2026 (site check):** Phone and iPad fixes, short answers and FAQs on all articles, policy pages, llms.txt, unconfirmed studio claims removed.
 - **25 Dec 2026:** Redesign, car reviews page, 8 guides published, placeholder images and prices removed.
 
 - **25 Dec 2026 (final):** Black and red photo-led redesign using real photos. Team Calvin Racing link corrected to teamracing.uk.
