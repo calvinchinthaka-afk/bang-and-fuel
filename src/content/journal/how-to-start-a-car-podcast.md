@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: podcasting
 pillar: false
 cover: ../../assets/images/journal/car-podcast.jpg
-coverAlt: ""
+coverAlt: "Podcast table and microphone arms in the studio"
 cta: podcast
 target: ["car podcast", "how to start a car podcast", "car podcast ideas"]
 draft: false

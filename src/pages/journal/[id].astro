@@ -37,20 +37,20 @@ const schema = {
 
 <Base title={d.title} description={d.description} image={og.src} type="article" schema={schema}>
   <article>
-    <header class="mx-auto max-w-3xl px-4 pt-12">
+    <header class="mx-auto max-w-3xl px-4 pt-36">
       <a href="/journal" class="font-bold underline underline-offset-4 hover:text-red-bright">All reviews and articles</a>
       {d.draft && <p class="mt-6 text-red-bright">Draft, not on the live site</p>}
       <h1 class="mt-6 text-5xl md:text-7xl">{d.title}</h1>
       <p class="mt-4 text-lg">{d.description}</p>
-      <p class="mt-5 text-sm text-muted">By <span class="">{d.author}</span> · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
-        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}</p>
+      <p class="mt-5 text-sm text-muted">By <span class="">{d.author}</span>, <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        {d.updated && <>. Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}</p>
     </header>
     <Image src={d.cover} alt={d.coverAlt} widths={[640, 1024, 1600]} sizes="(min-width: 1152px) 1120px, 100vw" loading="eager" decoding="sync" class="mt-8 mx-auto max-w-6xl w-full aspect-[16/8] object-cover" />
     <div class="mx-auto max-w-3xl px-4 pt-10"><div class="prose-bf text-lg"><Content /></div></div>
   </article>
 
   <section class="mx-auto max-w-3xl px-4 pt-14">
-    <div class="border-y-4 border-current py-8 grid gap-4">
+    <div class="border-y border-line py-8 grid gap-4">
       <h2 class="text-2xl">{ctas.title}</h2>
       <p class="">{ctas.text}</p>
       <a href={ctas.href} class="btn btn-red justify-self-start">{ctas.label}</a>

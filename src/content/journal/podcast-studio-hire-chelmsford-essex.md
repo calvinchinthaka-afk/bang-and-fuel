@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: studio-hire
 pillar: true
 cover: ../../assets/images/journal/studio-hire-essex.jpg
-coverAlt: ""
+coverAlt: "The Bang & Fuel studio with a leather sofa, light tubes and an On Air sign"
 cta: studio
 target: ["podcast studio hire Essex", "podcast studio Chelmsford"]
 draft: false

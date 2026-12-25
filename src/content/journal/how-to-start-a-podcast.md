@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: podcasting
 pillar: true
 cover: ../../assets/images/journal/start-a-podcast.jpg
-coverAlt: ""
+coverAlt: "On Air sign and gear-shift light on the studio wall"
 cta: studio
 target: ["how to start a podcast UK", "podcast for beginners"]
 draft: false

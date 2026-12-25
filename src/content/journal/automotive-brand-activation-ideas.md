@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: activations
 pillar: true
 cover: ../../assets/images/journal/activations.jpg
-coverAlt: ""
+coverAlt: "Crowd around a black Subaru Impreza at a night meet"
 cta: studio
 target: ["brand activation ideas", "car product launch", "automotive marketing events"]
 draft: false

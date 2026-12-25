@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: filming-cars
 pillar: true
 cover: ../../assets/images/journal/film-a-car.jpg
-coverAlt: ""
+coverAlt: "Headlight of a black Subaru Impreza lit against the dark"
 cta: studio
 target: ["how to light a car indoors", "car photography lighting", "how to film a car"]
 draft: false

@@ -90,7 +90,7 @@ one.com switched off its own standard website records automatically. The email r
 ## Brand
 
 - **Logo:** the white version is used in the header and footer (`src/assets/images/logo.png`, via `src/components/Logo.astro`).
-- **Colours:** red `#be0428` (`--color-red`; the logo artwork's red is `#bb002d`), dark steel and light concrete, at the top of `src/styles/global.css`.
+- **Colours:** black, white and red `#d0021b` (`--color-red`; the logo artwork's red is `#bb002d`), at the top of `src/styles/global.css`.
 - **Font:** headings use Roboto Condensed Black Italic, the closest free match to the logo's English lettering (Calvin's choice; he rejected the squarer Chakra Petch). If the original logo font file turns up, use that. Body text is Inter. 
 - **Icons and share image:** `public/favicon-32.png`, `favicon-48.png`, `apple-touch-icon.png`, `icon-512.png` and `og-default.jpg`, all generated from the logo.
 - **`brand/` folder** (for merch, Printify and socials):
@@ -149,12 +149,11 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 - `brand/`: logo and print files
 - `README.md`: the full how-to for adding content, forms, merch, GA4, Search Console and Google Business Profile
 
-## Design (industrial garage, December 2026)
+## Design (black and red, December 2026)
 
-- Calvin's direction: an industrial garage feel, with the car podcast first, reviews and articles second and studio hire third. The reference is driven.site for its culture and structure, **without its card boxes**. Earlier versions he turned down: black with a line-drawn car, and Japanese neon. The Japanese line in the logo stays.
-- Materials: light concrete, chipped red paint, dark steel, and a roller door with a red and white safety rail. `scripts/make-textures.mjs` makes the concrete, paint, article covers and share image. The door rolls up once on the home page.
-- Articles are listed as long headline rows (`src/components/GuideList.astro`), not cards.
-- There are no photos yet. Real pictures of the studio and cars are the biggest improvement left.
+- Calvin's direction: premium, black with a little red, led by big photos like bugatti.com. The car podcast comes first, reviews and articles second, studio hire third. Things he turned down: a line-drawn car, Japanese neon, an industrial concrete look, square lettering and rows of card boxes.
+- **Photos** (`src/assets/images/photos/`) come from the Team Calvin Racing site (originally Instagram), graded to black and red. In `impreza-night.jpg` the Midnight Run event text and the number plate were removed. Who took each photo is not recorded: confirm with Calvin. `studio.jpg` keeps its real colours and is used on the Studio hire page. Article covers are crops of the same photos.
+- More studio photos exist in `Claude/Squarespace/bang-photos/owner/` (a black MR2 and a 350Z in the studio), but they belong to the owner of Bang Custom Paintworks. Get their OK before using them here.
 - The menu is Podcast, Reviews & articles and Studio hire, plus Be a guest. `/training`, `/activations` and `/car-reviews` redirect to `/studio` (`astro.config.mjs`). The shop page still exists but nothing links to it.
 - **Car reviews:** add an article with `cluster: reviews`. The newest ones then lead the home page list and the "first reviews are on the way" notice disappears.
 - Example episodes and products without a `buyUrl` only show on `npm run dev`. Prices containing `XXX` or `POA` show as "Ask for a price".
@@ -164,6 +163,7 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 
 - **25 Dec 2026:** Redesign, car reviews page, 8 guides published, placeholder images and prices removed.
 
+- **25 Dec 2026 (final):** Black and red photo-led redesign using real photos. Team Calvin Racing link corrected to teamracing.uk.
 - **25 Dec 2026 (latest):** Industrial garage redesign, logo-matched heading font, car podcast first, reviews and articles section.
 - **25 Dec 2026 (later):** Neon redesign; car drawing, training, activations and car reviews pages removed.
 

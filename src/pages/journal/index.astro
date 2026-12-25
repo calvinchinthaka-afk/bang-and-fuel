@@ -9,16 +9,16 @@ const used = Object.keys(clusters).filter((c) => posts.some((p) => p.data.cluste
 ---
 
 <Base title="Car Reviews and Articles" description="Car reviews and articles from the Bang & Fuel podcast in Essex, plus guides to filming cars and starting a podcast.">
-  <PageHeader title="Reviews and articles" intro="Car reviews, plus how to film cars and make a show of your own." />
+  <PageHeader photo="track" pos="42% 50%" title="Reviews and articles" intro="Car reviews, plus how to film cars and make a show of your own." />
   {!used.includes('reviews') && (
-    <section class="band-red"><div class="mx-auto max-w-7xl px-4 py-14 md:py-20">
+    <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-20 md:pt-28">
       <h2 class="big">Car reviews</h2>
-      <p class="mt-4 text-xl">The first reviews are on the way.</p>
-    </div></section>
+      <p class="mt-4 text-lg text-muted">The first reviews are on the way.</p>
+    </section>
   )}
   {posts.length === 0 ? <p class="mx-auto max-w-6xl px-4 pt-12 text-muted">First articles coming soon.</p> : used.map((c) => (
-    <section class="mx-auto max-w-7xl px-4 py-12 md:py-16">
-      <h2 class="text-4xl md:text-5xl">{clusters[c]}</h2>
+    <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-20 md:pt-28 last:pb-28">
+      <h2 class="big">{clusters[c]}</h2>
       <div class="mt-8"><GuideList posts={posts.filter((p) => p.data.cluster === c).sort((a, b) => Number(b.data.pillar) - Number(a.data.pillar))} /></div>
     </section>
   ))}

@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: filming-cars
 pillar: false
 cover: ../../assets/images/journal/prepare-car.jpg
-coverAlt: ""
+coverAlt: "Gold wheel and red underglow on a black Subaru Impreza"
 cta: studio
 target: ["prepare car for photoshoot", "car filming checklist"]
 draft: false

@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: filming-cars
 pillar: true
 cover: ../../assets/images/journal/car-review.jpg
-coverAlt: ""
+coverAlt: "Number 61 Subaru Impreza race build at a car show"
 cta: studio
 target: ["how to film a car review", "car review shot list"]
 draft: false

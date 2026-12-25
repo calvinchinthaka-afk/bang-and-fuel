@@ -5,7 +5,7 @@ date: 2026-12-25
 cluster: studio-hire
 pillar: false
 cover: ../../assets/images/journal/studio-cost.jpg
-coverAlt: ""
+coverAlt: "Hexagon lights on the studio ceiling"
 cta: studio
 target: ["podcast studio hire cost", "podcast studio prices Essex"]
 draft: false

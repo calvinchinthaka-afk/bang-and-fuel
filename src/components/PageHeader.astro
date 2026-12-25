@@ -1,13 +1,28 @@
 ---
-// Page title on the concrete wall, under a half-raised roller door.
-interface Props { title: string; intro?: string }
-const { title, intro } = Astro.props;
+// Page title over a full-width photo. Pick the photo with `photo`; `pos` sets which part stays in view.
+import { Image } from 'astro:assets';
+import night from '../assets/images/photos/impreza-night.jpg';
+import track from '../assets/images/photos/impreza-61.jpg';
+import studio from '../assets/images/photos/studio.jpg';
+import studioRed from '../assets/images/photos/studio-red.jpg';
+import sparks from '../assets/images/photos/mini-sparks.jpg';
+const photos = { night, track, studio, studioRed, sparks };
+interface Props { title: string; intro?: string; photo?: keyof typeof photos; pos?: string }
+const { title, intro, photo, pos = '50% 50%' } = Astro.props;
 ---
-<section>
-  <div aria-hidden="true"><div class="shutter h-[60px]"></div><div class="rail"></div></div>
-  <div class="mx-auto max-w-7xl px-4 pt-14 pb-10 md:pt-24 md:pb-14">
-    <h1 class="big md:text-8xl max-w-5xl">{title}</h1>
-    {intro && <p class="mt-6 text-xl max-w-2xl leading-relaxed">{intro}</p>}
+{photo ? (
+  <section class="scene !min-h-[78svh]">
+    <Image src={photos[photo]} alt="" widths={[640, 1080, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" decoding="sync" class="settle" style={`object-position:${pos}`} />
+    <div class="scene-in">
+      <h1 class="mega max-w-5xl">{title}</h1>
+      {intro && <p class="mt-6 text-lg md:text-xl max-w-xl leading-relaxed">{intro}</p>}
+      <slot />
+    </div>
+  </section>
+) : (
+  <section class="mx-auto max-w-[88rem] px-5 md:px-12 pt-40 pb-10">
+    <h1 class="mega max-w-5xl">{title}</h1>
+    {intro && <p class="mt-6 text-lg md:text-xl max-w-xl leading-relaxed">{intro}</p>}
     <slot />
-  </div>
-</section>
+  </section>
+)}
