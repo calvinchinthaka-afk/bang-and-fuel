@@ -4,7 +4,6 @@ kind: studio
 price: "From £XXX"
 duration: 8 hours
 order: 2
-featured: true
 summary: Batch-record episodes or run a full content day.
 includes:
   - Everything in the half day

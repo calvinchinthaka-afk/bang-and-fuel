@@ -1,53 +1,56 @@
 ---
-title: "How to Film and Light a Car Indoors for Video"
-description: "Lighting set-ups, controlling reflections, camera angles and the kit you need to film a car indoors — with behind-the-scenes from our hexagon-lit studio."
-date: 2027-01-06
+title: "How to Film and Light a Car Indoors"
+description: "Cars are mirrors. How to light one indoors, control the reflections, choose camera angles and avoid the most common mistakes."
+date: 2026-12-25
 cluster: filming-cars
 pillar: true
 cover: ../../assets/images/journal/film-a-car.jpg
-coverAlt: A car lit under hexagon lights in the studio
+coverAlt: ""
 cta: studio
-target: ["how to film a car", "car photography lighting", "how to light a car indoors"]
-draft: true
+target: ["how to light a car indoors", "car photography lighting", "how to film a car"]
+draft: false
 ---
 
-> **[CALVIN: add behind-the-scenes photos of a car being lit in the studio.]**
+To light a car indoors, use large, soft lights and place them for what they look like in the paint, not for how bright they make the car. A car is a curved mirror. You are really filming the room it's in.
 
-A car is basically a big, curved mirror. Lighting it is less about lighting the car and more about controlling what it reflects.
+## Look at the reflections first
 
-## 1. Think reflections, not light
+Stand where the camera goes and look only at the paint. You'll see lights, walls, the tripod and yourself. Remove what you don't want before you add any lights.
 
-Look at the paint from the camera's position. Every light, wall and person in the room shows up in it. Your job is to choose what shows.
+- **Big, soft lights** make long, smooth highlights.
+- **Small, bare lights** make hot white dots.
+- **Dark surroundings** make paint look deep.
 
-- **Large, soft light sources** give long, clean reflections along the body lines.
-- **Small, hard lights** create harsh hotspots.
-- **Dark surroundings** keep the paint deep and glossy.
+## Three set-ups
 
-## 2. Basic lighting set-ups
+**One big light overhead.** It shows the roof, bonnet and shoulders of the car. The safest place to start.
 
-- **Overhead soft light** — one big diffused source above the car. Clean and simple.
-- **Strip lights along the sides** — trace the body lines.
-- **Hexagon or grid lighting** — the look you'll see in our studio. Shapes in the reflection make a car instantly recognisable on camera.
+**Strips along the side.** A long light parallel to the car draws a line down its flank. Move it up and down until the line follows the bodywork.
 
-## 3. Camera angles that work
+**A grid or hexagon ceiling.** The pattern shows in the paint, which suits modern and modified cars. Keep the rest of the room dark so the pattern stays clean.
 
-- **Front three-quarter** at headlight height — the classic hero shot.
-- **Low and wide** for aggression, especially on modified cars.
-- **Details** — badges, wheels, interior stitching, engine bay.
-- **Slow slider moves** past the car look far more expensive than they are.
+## Dark cars and light cars
 
-## 4. Kit checklist
+Black paint shows every reflection and every swirl, so light it with fewer, larger sources. White paint loses its shape under too much light. Turn the lights down and let the sides fall into shadow.
 
-- Camera that shoots log or flat profile
-- Circular polariser to control reflections
-- Tripod and slider
-- Soft lights or LED panels
-- Black flags or cloth to block unwanted reflections
+## Camera angles
 
-## 5. Prep the car
+- Front three-quarter at headlight height
+- Low and close for width and stance
+- Straight on for symmetry
+- Slow slides past a highlight, so the light travels along the car
 
-Clean it properly. Every swirl and fingerprint shows under studio light. A quick detailer on set is a must.
+A longer lens from further back keeps the proportions right. A wide lens up close stretches the nose.
 
-> **[CALVIN: your favourite shot from the studio and how you lit it.]**
+## Settings
 
-Want to film your car here? [See the studio](/studio).
+Lock the exposure and white balance, or the picture will shift as the camera passes a highlight. A polarising filter cuts reflections on glass and paint, but turn it slowly, because it can remove the highlight you want too. If LED lights flicker on camera, try a 1/50 or 1/100 second shutter, which suits the UK's mains supply.
+
+## Before you press record
+
+- Wipe the car again. Dust shows under studio lights.
+- Straighten the wheels, or turn them to show the rim.
+- Check the glass for your own reflection.
+- Hide cables and tape.
+
+Read [how to prepare a car for filming](/journal/how-to-prepare-a-car-for-filming), or [film it in our studio](/car-reviews).

@@ -1,53 +1,50 @@
 ---
-title: "How Much Does It Cost to Hire a Podcast Studio?"
-description: "Hourly vs day rates, what's included, editing add-ons and the hidden costs to watch for when you hire a podcast studio in the UK."
-date: 2026-12-16
+title: "How Much Does It Cost to Hire a Podcast Studio in Essex?"
+description: "Published Essex prices run from about \u00a389 to \u00a3100 an hour for podcast studio hire. Here is what changes the price and which extras to check."
+date: 2026-12-25
 cluster: studio-hire
+pillar: false
 cover: ../../assets/images/journal/studio-cost.jpg
-coverAlt: Podcast studio set ready for recording
+coverAlt: ""
 cta: studio
-target: ["podcast studio hire cost", "podcast studio prices UK", "how much to rent a podcast studio"]
-draft: true
+target: ["podcast studio hire cost", "podcast studio prices Essex"]
+draft: false
 ---
 
-> **[CALVIN: fill in real UK price ranges below and Bang and Fuel's own packages before publishing. Don't publish without numbers — that's what people are searching for.]**
+Expect to pay roughly £90 to £100 an hour for a podcast studio in Essex. That comes from the published prices of two local studios we checked in December 2026. A half day at one of them was £350 and a full day was £650.
 
-Studio prices vary a lot, and the headline rate rarely tells the whole story. Here's how pricing usually works.
+These are other studios' prices, not ours, and they change. Check each studio's own page before you budget.
 
-## Hourly vs day rates
+## Published Essex prices, December 2026
 
-| Booking | Typical UK price | Best for |
+| Booking | Published price | Good for |
 | --- | --- | --- |
-| Hourly (audio only) | [£ range] | Short, audio-only episodes |
-| Hourly (with video) | [£ range] | One episode with video |
-| Half day | [£ range] | 2–3 episodes, or one long shoot |
-| Full day | [£ range] | Batch recording a month of episodes |
+| One hour | £89 to £100 | One short episode |
+| Half day, 4 hours | £350 | Two or three episodes |
+| Full day, 8 hours | £650 | A month of episodes |
 
-Day rates almost always work out cheaper per episode.
+Sources: [Paul Alexander Media](https://www.paulalexander.media/services/podcast-production) for the £89 hourly rate, and [Echelon Studios](https://www.studioessex.co.uk/pricing) for the £100, £350 and £650 rates. Ask whether VAT is included.
 
-## What should be included
+## Why two similar prices can mean different things
 
-- The room, microphones and headphones
-- Cameras and lighting (if video is offered)
-- A technician to run the session
-- Raw files delivered after the session
+One studio may include cameras and microphones in its hourly rate. Another may charge for them separately. At the two studios above, extras ranged from £48 an hour for someone to film it to £400 for a full day of kit. So compare the total for your booking, not the headline rate.
 
-## Common add-ons
+## Extras to ask about
 
-- **Editing** — full episode edit, priced per episode
-- **Short clips** — vertical edits for social
-- **Extra cameras or angles**
-- **Rush delivery**
+- **Someone to run the session.** Useful if you are hosting.
+- **Editing.** Usually priced per episode or per hour of editing.
+- **Short clips.** Often sold in sets for Reels, TikTok and Shorts.
+- **Running over.** Ask for the rate before you start.
+- **Moving the date.** Check how much notice you need to give.
 
-## Hidden costs to ask about
+## How to spend less
 
-- Overtime if you overrun
-- Set-up and pack-down time counted in your booking
-- File delivery or storage fees
-- Cancellation terms
+1. Record more than one episode per visit.
+2. Send guests the questions beforehand, so you need fewer retakes.
+3. Arrive with your intro written.
+4. Bring your own drive and leave with the files.
+5. Edit the simple episodes yourself and pay for the important ones.
 
-## Bang and Fuel packages
+## What Bang & Fuel costs
 
-> **[CALVIN: list half day, full day and record + edit with prices.]**
-
-See [what's in the studio](/studio) — including the drive-in car bay.
+Our price depends on how long you need, whether you are bringing a car and whether you want us to film and edit. [Send us a date](/studio#book) and we'll reply with a price.

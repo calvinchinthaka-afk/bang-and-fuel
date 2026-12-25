@@ -1,6 +1,6 @@
 # Bang & Fuel website: handoff
 
-_Last updated 30 November 2026_
+_Last updated 25 December 2026_
 
 **Live at https://bangandfuel.com.** The site and all its services are set up, but most of the content is still placeholder. The forms don't work yet, and the shop has nothing for sale.
 
@@ -15,12 +15,12 @@ _Last updated 30 November 2026_
 | Search | Google Search Console | ✅ Verified, sitemap submitted |
 | Analytics | Google Analytics 4, `G-ZRSRNTZTT6` | ✅ Recording; only runs after cookie consent |
 | Merch | Printify Pop-Up Store https://bang-fuel.printify.me | ⚠️ Store is live, but the one product is an unpublished draft |
-| Enquiry forms | Formspree | ❌ Not connected: submissions fail |
-| Content | `src/content/`, `src/data/site.json` | ⚠️ Mostly placeholder |
+| Enquiry forms | Formspree | ❌ Not connected: pages show "Online booking opens soon" |
+| Content | `src/content/`, `src/data/site.json` | ⚠️ 8 guides live; no real photos, prices or episodes yet |
 
 ## Do these first
 
-1. **Connect the forms.** This is the most urgent. Sign up at formspree.io (free), create a form, and put its ID in `formEndpoint` in `src/data/site.json`. Until then, every enquiry form on the site fails, and nobody can book through it.
+1. **Connect the forms.** This is the most urgent. Sign up at formspree.io (free), create a form, and put its ID in `formEndpoint` in `src/data/site.json`. Quicker stopgap: put a booking address in `email` in the same file, and the forms open a ready-written email instead. Until one of these is set, nobody can book through the site.
 2. **Add the studio address, postcode, phone and email** to `src/data/site.json`. They appear in the footer, on the Book page and in the business details Google reads. Then set up a **Google Business Profile**, which brings in most local search traffic.
 3. **Fix the Printify UK shipping setting.** Printify → Settings → Store name → GPSR is currently "Non-EU", which removes the UK from shipping for some products.
 4. **Launch the tee.** Set its price in Printify, publish it, then put its Pop-Up Store link in `buyUrl` and the price in `src/content/products/bang-and-fuel-tee.md`.
@@ -36,7 +36,6 @@ _Last updated 30 November 2026_
 - Merch prices, and any more merch designs
 - Real podcast episodes, so the two example episodes can be deleted
 - Real photos, a hero video loop and a studio walkthrough video
-- Answers to the 11 `[CALVIN: …]` notes (1 on the About page, 10 across the 5 draft journal articles). The cost article needs real prices.
 
 ## Services and accounts
 
@@ -111,7 +110,7 @@ one.com switched off its own standard website records automatically. The email r
 - The brand name is **"Bang & Fuel"**, with "Bang and Fuel" as `alternateName`.
 - **Hidden from Google until real:** the example episodes (title contains "replace me"), products without a `buyUrl`, and the 404 page. They get `noindex` and are dropped from the sitemap after each build (`dropNoindexFromSitemap` in `astro.config.mjs`). This lifts automatically once the content is real.
 - **Placeholder links are hidden:** social and listen links still containing `YOUR_…` aren't shown and aren't in the schema (`src/lib/links.ts`). They appear once filled in.
-- **Biggest SEO wins still to come:** the real address, a Google Business Profile, and publishing the 5 journal articles. Set `draft: false` on each. Publish "Podcast studio hire in Chelmsford" and "How much does it cost" together, because they link to each other.
+- **Biggest SEO wins still to come:** the real address, a Google Business Profile, real photos and real prices.
 
 ## Run it
 
@@ -135,7 +134,8 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 | Shop | `/shop`, `/shop/[id]` | "Buy now" goes to the Printify Pop-Up Store. Shows "Coming soon" until a product has a `buyUrl` |
 | Book | `/book` | General enquiry form. `?type=studio\|training\|podcast\|activations` preselects the type |
 | About | `/about` | Has a `[CALVIN: …]` note to fill in |
-| Journal | `/journal`, `/journal/[id]` | 5 launch articles, all `draft: true` |
+| Car reviews | `/car-reviews` | Filming car reviews in the studio, with a form |
+| Guides | `/journal`, `/journal/[id]` | 8 guides, live |
 | Privacy | `/privacy` | Explains analytics, forms and Printify; switch analytics on or off |
 | Also | `/rss.xml`, sitemap, robots.txt, 404 | |
 
@@ -152,7 +152,17 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 - `brand/`: logo and print files
 - `README.md`: the full how-to for adding content, forms, merch, GA4, Search Console and Google Business Profile
 
+## Design (December 2026 redesign)
+
+- Bold type led, inspired by the Fluro agency site: an outlined line, a solid line and a tilted red slab, then full black, white and red bands.
+- There are no stand-in photos. The car is drawn in code (`src/components/CarTrace.astro`) and the guide covers come from `scripts/make-covers.mjs`. Swap in real photos when they exist.
+- Example episodes and products without a `buyUrl` only show on `npm run dev`. Prices containing `XXX` or `POA` show as "Ask for a price".
+- `src/pages/car-reviews.astro` is new. The menu calls the journal "Guides"; its address is still `/journal`.
+- The cost guide quotes two local studios' published prices, checked in December 2026. Recheck them now and then.
+
 ## History
+
+- **25 Dec 2026:** Redesign, car reviews page, 8 guides published, placeholder images and prices removed.
 
 - **28 Nov 2026:**
   - Built in the "Team Calvin Racing website" Claude session, then moved to the "Bang & Fuel website" session, which is now the only session for this site.

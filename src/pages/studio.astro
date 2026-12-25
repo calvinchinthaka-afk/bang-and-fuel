@@ -5,81 +5,75 @@ import PageHeader from '../components/PageHeader.astro';
 import PackageGrid from '../components/PackageGrid.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import EpisodePlayer from '../components/EpisodePlayer.astro';
-import Gallery from '../components/Gallery.astro';
+import Faq from '../components/Faq.astro';
 import { getPackages } from '../lib/content';
 import site from '../data/site.json';
-import carBay from '../assets/images/studio/car-bay.jpg';
-import set from '../assets/images/studio/set.jpg';
-import lights from '../assets/images/studio/lights.jpg';
-import edit from '../assets/images/studio/edit-suite.jpg';
+import cover from '../assets/images/journal/studio-hire-essex.jpg';
 
 const packages = await getPackages('studio');
 
-// TODO: replace with the real kit list.
+// Add camera and microphone models here once confirmed.
 const kit = [
-  { group: 'Cameras', items: ['Multi-camera setup (models TBC)', '4K recording'] },
-  { group: 'Audio', items: ['Broadcast microphones (models TBC)', 'Headphones for every seat', 'Audio interface / mixer'] },
-  { group: 'Lighting', items: ['Hexagon ceiling lighting', 'Key and fill lights', 'RGB accent lighting'] },
-  { group: 'Space', items: ['Drive-in car bay', 'Podcast set for up to X guests', 'Edit suite'] },
+  { group: 'Space', text: 'A drive-in car bay beside the podcast set, plus an edit suite.' },
+  { group: 'Light', text: 'Hexagon ceiling lights that trace the shape of a car, with extra lights for faces.' },
+  { group: 'Sound', text: 'Microphones and headphones for the people talking.' },
+  { group: 'Picture', text: 'More than one camera, so you can cut between host, guest and car.' },
 ];
-const schema = {
+const faqs = [
+  { q: 'Where is the studio?', a: 'Near Chelmsford in Essex. We send the full address and arrival details when your booking is confirmed.' },
+  { q: 'Can I really bring a car inside?', a: 'Yes. The studio has a drive-in car bay. Tell us the make and model when you enquire so we can check it fits and plan where it sits.' },
+  { q: 'Do I need a car to book?', a: 'No. Plenty of shows have nothing to do with cars. You can hire the podcast set on its own.' },
+  { q: 'Can you film and edit it for me?', a: 'Yes. Choose Record + edit and our team films the session, edits it and cuts short clips for social.' },
+  { q: 'How much does it cost?', a: 'It depends on how long you need, whether a car is coming and whether we edit it. Send us a date and we will reply with a price.' },
+  { q: 'Is it only for podcasts?', a: 'No. People can also use it for car reviews, interviews, product shoots, music videos, training days and launches.' },
+];
+const schema = [{
   '@context': 'https://schema.org',
   '@type': 'Service',
-  serviceType: 'Podcast and video studio hire',
+  serviceType: 'Podcast studio hire',
   provider: { '@id': new URL(withBase('/#business'), Astro.site).toString() },
   areaServed: ['Chelmsford', 'Essex', 'London'],
-};
+}, {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
 ---
 
-<Base title="Podcast Studio Hire in Chelmsford, Essex" description="Hire the Bang and Fuel podcast and video studio in Chelmsford, Essex. Drive a car inside, record with pro cameras, mics and lighting, and have it edited in-house." schema={schema}>
-  <PageHeader kicker="Studio hire" title="Drive it in. Switch it on." intro="A podcast and content studio with a drive-in car bay — open to podcasts, shoots and any creative project." image={carBay} imageAlt="A car parked inside the Bang and Fuel studio">
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="#book" class="btn btn-red"><span class="on-air"></span>Check availability</a>
-      <a href="#packages" class="btn btn-ghost">See packages</a>
+<Base title="Podcast Studio Hire in Essex, Near Chelmsford" description="Hire a podcast studio near Chelmsford, Essex, with a drive-in car bay. Record it yourself or have our team film and edit it. Half days and full days." schema={schema}>
+  <PageHeader lead="Podcast studio" title="hire in Essex" intro="A podcast and video studio near Chelmsford with room for a car. Record it yourself, or turn up, talk and let us film and edit it." car>
+    <div class="mt-8 flex flex-wrap gap-4 pl-1">
+      <a href="#book" class="btn btn-red">Check a date</a>
+      <a href="#packages" class="btn btn-ghost">See the options</a>
     </div>
   </PageHeader>
 
-  <!-- Headline feature -->
-  <section class="mx-auto max-w-6xl px-4 pt-20 grid gap-10 md:grid-cols-2 items-center">
-    <div>
-      <p class="kicker">The headline feature</p>
-      <h2 class="mt-4 text-3xl md:text-5xl">Drive a car inside</h2>
-      <p class="mt-5 text-lg text-white/80">Guests sit with the car in shot. No green screen, no stock footage — the real car, under the hexagon lights, on camera.</p>
-    </div>
-    {site.walkthroughVideo
-      ? <EpisodePlayer title="Studio walkthrough" cover={lights} youtube={site.walkthroughVideo} episode="studio-walkthrough" />
-      : <Gallery images={[{ src: set, alt: 'The podcast set' }, { src: lights, alt: 'Hexagon ceiling lights' }, { src: edit, alt: 'The edit suite' }]} />}
-  </section>
-
-  <!-- Kit list -->
-  <section class="mx-auto max-w-6xl px-4 pt-20">
-    <p class="kicker">Kit list</p>
-    <h2 class="mt-4 text-3xl md:text-4xl">What's in the room</h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {kit.map((k) => (
-        <div class="card p-6">
-          <h3 class="text-lg text-red-bright">{k.group}</h3>
-          <ul class="mt-3 grid gap-1.5 text-sm text-white/80">{k.items.map((i) => <li>{i}</li>)}</ul>
-        </div>
-      ))}
+  <section id="packages" class="on-white scroll-mt-20">
+    <div class="mx-auto max-w-7xl px-4 py-20 md:py-28">
+      <h2 class="big mb-10">Ways to book</h2>
+      <PackageGrid packages={packages} cta="Book this" ctaHref="#book" />
     </div>
   </section>
 
-  <!-- Packages -->
-  <section id="packages" class="mx-auto max-w-6xl px-4 pt-20 scroll-mt-20">
-    <p class="kicker">Packages</p>
-    <h2 class="mt-4 text-3xl md:text-4xl">Half day, full day, or we edit it</h2>
-    <p class="mt-3 text-muted max-w-2xl">Not just podcasts — the studio is open to music videos, product shoots, interviews and other creative projects.</p>
-    <div class="mt-8"><PackageGrid packages={packages} cta="Book this" ctaHref="#book" /></div>
+  <section class="mx-auto max-w-7xl px-4 py-20 md:py-28">
+    <h2 class="big">In the studio</h2>
+    <dl class="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+      {kit.map((k) => <div class="border-t-4 border-red pt-5"><dt class="font-display uppercase text-3xl">{k.group}</dt><dd class="mt-2 text-lg text-white/85">{k.text}</dd></div>)}
+    </dl>
+    {site.walkthroughVideo && <div class="mt-14"><EpisodePlayer title="Studio walkthrough" cover={cover} youtube={site.walkthroughVideo} episode="studio-walkthrough" /></div>}
   </section>
 
-  <!-- Booking form -->
-  <section id="book" class="mx-auto max-w-3xl px-4 pt-20 scroll-mt-20">
-    <div class="card p-6 md:p-10">
-      <p class="kicker">Book</p>
-      <h2 class="mt-4 text-3xl">Check availability</h2>
-      <p class="mt-2 mb-8 text-muted">Tell us the date and what you're making. We'll confirm availability and price.</p>
-      <EnquiryForm variant="studio" packages={packages.map((p) => p.data.title)} submitLabel="Request booking" />
+  <section class="on-red">
+    <div class="mx-auto max-w-4xl px-4 py-20 md:py-28">
+      <h2 class="big mb-10">Before you book</h2>
+      <Faq items={faqs} />
+      <p class="mt-8 text-lg">Comparing studios? Read <a class="font-bold underline underline-offset-4" href="/journal/podcast-studio-hire-chelmsford-essex">what to look for</a> and <a class="font-bold underline underline-offset-4" href="/journal/podcast-studio-hire-cost">what it costs</a>.</p>
     </div>
+  </section>
+
+  <section id="book" class="mx-auto max-w-3xl px-4 py-20 md:py-28 scroll-mt-20">
+    <h2 class="big mb-4">Check a date</h2>
+    <p class="mb-10 text-lg text-white/85">Tell us when and what you're making. We'll reply with availability and a price.</p>
+    <EnquiryForm variant="studio" packages={packages.map((p) => p.data.title)} submitLabel="Send booking request" />
   </section>
 </Base>

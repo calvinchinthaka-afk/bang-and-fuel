@@ -15,17 +15,17 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'PodcastSeries',
   name: 'Bang and Fuel Podcast',
-  description: 'Car owners, builders and brands in the studio — with their cars in shot.',
+  description: 'Car owners, builders and brands in the studio, with their cars in shot.',
   url: new URL(withBase('/podcast'), Astro.site).toString(),
   author: { '@type': 'Person', name: site.host },
 };
 ---
 
-<Base title="The Bang and Fuel Podcast" description="Car owners, builders and brands in the Bang and Fuel studio, with their cars in shot. Watch on YouTube, listen on Spotify." schema={schema}>
-  <PageHeader kicker="The podcast" title="Bang and Fuel Podcast" intro="Car people, their cars and their stories — filmed with the car in the studio.">
+<Base title="The Bang and Fuel Podcast" description="Car owners, builders and brands in the Bang and Fuel studio, with their cars in shot. Apply to be a guest." schema={schema}>
+  <PageHeader lead="The Bang & Fuel" title="podcast" intro="Car people, their cars and their stories, filmed with the car in the studio.">
     <div class="mt-8 flex flex-wrap gap-3">
       {listen.map((l) => <a href={l.url} target="_blank" rel="noopener" class="btn btn-ghost">{l.name}</a>)}
-      <a href="#be-a-guest" class="btn btn-red"><span class="on-air"></span>Be a guest</a>
+      <a href="#be-a-guest" class="btn btn-red">Be a guest</a>
     </div>
   </PageHeader>
 
@@ -42,6 +42,8 @@ const schema = {
     </section>
   )}
 
+  {episodes.length === 0 && <section class="on-red"><p class="big font-display uppercase mx-auto max-w-7xl px-4 py-16">First episodes are on the way. Want to be in one?</p></section>}
+
   {rest.length > 0 && (
     <section class="mx-auto max-w-6xl px-4 pt-20">
       <h2 class="text-3xl">All episodes</h2>
@@ -50,9 +52,8 @@ const schema = {
   )}
 
   <section id="be-a-guest" class="mx-auto max-w-3xl px-4 pt-20 scroll-mt-20">
-    <div class="card p-6 md:p-10">
-      <p class="kicker">Be a guest</p>
-      <h2 class="mt-4 text-3xl">Bring your car. Tell your story.</h2>
+    <div class="pb-24">
+      <h2 class="big">Bring your car. Tell your story.</h2>
       <p class="mt-2 mb-8 text-muted">For car owners, builders and brands. Tell us about you and your car.</p>
       <EnquiryForm variant="guest" submitLabel="Apply to be a guest" />
     </div>

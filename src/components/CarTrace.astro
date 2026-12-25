@@ -1,0 +1,17 @@
+---
+// The car drawn as a line of studio light. Decorative, so hidden from screen readers.
+interface Props { class?: string; stroke?: string; tail?: string; fill?: string }
+const { class: cls = '', stroke = '#fff', tail = '#ef2a52', fill = 'none' } = Astro.props;
+---
+<svg viewBox="0 0 1220 350" class={cls} fill="none" stroke={stroke} stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path fill={fill} d="M56 258C44 232 48 196 74 178C120 160 190 154 262 150C340 98 430 66 545 62C655 58 735 92 806 142C910 150 1020 162 1096 188C1146 205 1168 228 1164 262L1034 272A84 84 0 0 0 866 272L346 272A84 84 0 0 0 178 272Z" />
+  <path d="M322 150C388 108 462 88 540 86L548 146ZM568 86C640 86 700 108 752 144L574 146Z" />
+  <path d="M556 150C562 190 560 230 548 268M806 142C800 180 806 220 838 246M590 182H632M262 150C400 166 640 160 806 164" stroke-width="3" />
+  <path d="M1064 190C1096 192 1124 202 1138 216L1092 214Z" />
+  <path d="M60 192C84 186 108 186 128 190" stroke={tail} stroke-width="11" />
+  {[262, 950].map((cx) => (
+    <g><circle cx={cx} cy="272" r="66" /><circle cx={cx} cy="272" r="48" stroke-width="3" /><circle cx={cx} cy="272" r="9" />
+      {[0, 72, 144, 216, 288].map((a) => <path d={`M${cx} 263V226`} transform={`rotate(${a} ${cx} 272)`} stroke-width="8" />)}
+    </g>
+  ))}
+</svg>
