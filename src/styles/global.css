@@ -79,9 +79,10 @@
   @media (max-width: 480px) { .prose-bf th, .prose-bf td { padding-inline: .3em; } }
 
   /* Lists made only of links: easy to tap */
-  .prose-bf ul.tap { list-style: none; padding-left: 0; }
-  .prose-bf ul.tap li { margin: 0; }
-  .prose-bf ul.tap a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .prose-bf h2[id] { scroll-margin-top: 6rem; }
+  .prose-bf :is(ul, ol).tap { list-style: none; padding-left: 0; }
+  .prose-bf :is(ul, ol).tap li { margin: 0; }
+  .prose-bf :is(ul, ol).tap a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 
   .field { font-weight: 400; text-transform: none; letter-spacing: normal; width: 100%; background: var(--color-panel); border: 1px solid #77777c; padding: .8rem 1rem; color: #fff; color-scheme: dark; font-size: 1rem; }
   .field:focus { border-color: var(--color-red); outline: none; box-shadow: 0 0 0 3px #d0021b66; }

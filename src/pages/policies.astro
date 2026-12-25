@@ -1,16 +1,142 @@
 ---
+// Every policy in one place. Short ones are here in full; longer ones have their own page.
+// Only state what is true. Do not add insurance, ICO, DBS or first aid details until Calvin confirms them for this business.
 import Policy from '../layouts/Policy.astro';
-const list = [
-  ['/privacy', 'Privacy', 'What information we collect and your rights.'],
-  ['/cookies', 'Cookies', 'What they do, and how to change your choice.'],
-  ['/terms', 'Terms of use', 'Using our words, photos and guides.'],
-  ['/accessibility', 'Accessibility', 'What we have done and what is left to do.'],
-  ['/images-and-ai', 'Images and AI', 'How photos are edited and where AI helped.'],
-  ['/environmental-responsibility', 'Environmental responsibility', 'What we can and cannot claim.'],
+import site from '../data/site.json';
+const sections = [
+  ['health-and-safety', 'Health and safety'],
+  ['cars', 'Cars in the studio'],
+  ['risk', 'Risk assessments'],
+  ['respect', 'Equality and respect'],
+  ['under-18s', 'Safeguarding and under-18s'],
+  ['filming', 'Being filmed or recorded'],
+  ['data', 'Privacy and data'],
+  ['images-and-ai', 'Images and AI'],
+  ['honest-content', 'Honest reviews and ads'],
+  ['environment', 'Environment'],
+  ['accessibility', 'Accessibility'],
+  ['conduct', 'Code of conduct'],
+  ['modern-slavery', 'Modern slavery'],
+  ['bribery', 'Bribery and raising concerns'],
+  ['complaints', 'Complaints'],
+  ['website', 'Using this website'],
 ];
+const n = (id: string) => sections.findIndex(([s]) => s === id) + 1;
 ---
-<Policy title="All Our Policies in One Place" heading="All policies" description="Every Bang & Fuel policy in one place: privacy, cookies, terms of use, accessibility, images and AI, and environmental responsibility. In plain English.">
-  <p>Each one is short and written in plain English.</p>
-  {list.map(([href, name, text]) => <><h2><a href={href} class="inline-flex items-center min-h-11">{name}</a></h2><p>{text}</p></>)}
-  <p>Studio booking and cancellation terms will be added before bookings open.</p>
+<Policy title="Policies: Safety, Fairness, Privacy and AI" heading="Policies" description="How Bang & Fuel works: health and safety, cars in the studio, under-18s, being filmed, privacy, AI, honest reviews, fair treatment and complaints." updated="2026-12-25">
+  <p>These are the rules we work by. They apply to everyone: guests, studio hirers, crew, suppliers and us.</p>
+
+  <nav aria-labelledby="on-this-page">
+    <h2 id="on-this-page">On this page</h2>
+    <ol class="tap md:columns-2">{sections.map(([id, name], i) => <li><a href={`#${id}`}>{i + 1}. {name}</a></li>)}</ol>
+  </nav>
+
+  <h2 id="health-and-safety">{n('health-and-safety')}. Health and safety</h2>
+  <ul>
+    <li>We check the space before each recording for trip hazards, electrics, hot lights and anything that could fall.</li>
+    <li>Cables are kept off walkways or taped down. Light stands are weighted.</li>
+    <li>Fire exits stay clear, with or without a car inside.</li>
+    <li>Nobody is asked to do anything unsafe for a shot. Anyone can stop a recording if something looks wrong.</li>
+    <li>Accidents and near misses are written down, so we can stop them happening again.</li>
+  </ul>
+
+  <h2 id="cars">{n('cars')}. Cars in the studio</h2>
+  <ul>
+    <li>Agree the car with us first, including its size and ground clearance.</li>
+    <li>Tell us about leaks, loose parts, battery problems or modifications that affect safety.</li>
+    <li>The engine stays off inside, except to move the car in or out with the doors open. Exhaust fumes contain <a href="https://www.hse.gov.uk/gas/domestic/co.htm">carbon monoxide, a poisonous gas</a>.</li>
+    <li>One person guides the driver, and everyone else stands clear.</li>
+    <li>Once parked, the car is secured so it can't roll.</li>
+    <li>No smoking, no refuelling and no spare fuel cans inside.</li>
+  </ul>
+  <p>Our guide explains <a href="/journal/how-to-prepare-a-car-for-filming">how to prepare a car for filming</a>.</p>
+
+  <h2 id="risk">{n('risk')}. Risk assessments</h2>
+  <p>We assess the risks before a recording and follow the <a href="https://www.hse.gov.uk/simple-health-safety/risk/steps-needed-to-manage-risk.htm">Health and Safety Executive's steps</a>. We look at:</p>
+  <ul>
+    <li>the space: access, exits, lighting and trip hazards</li>
+    <li>the car: moving it, fumes, leaks and battery</li>
+    <li>the kit: stands, cables, electrics and heat</li>
+    <li>the people: numbers, breaks, access needs and anyone under 18</li>
+    <li>filming outside: weather, traffic, the public and any permission needed</li>
+  </ul>
+  <p>If you hire the studio, tell us about anything unusual you plan to do, so we can assess it together.</p>
+
+  <h2 id="respect">{n('respect')}. Equality and respect</h2>
+  <p>Everyone is welcome, whatever they drive and whoever they are. It's <a href="https://www.gov.uk/discrimination-your-rights">against the law to discriminate</a> against someone because of age, disability, race, religion or belief, sex, sexual orientation, gender reassignment, marriage or civil partnership, or pregnancy and maternity.</p>
+  <p>We don't accept harassment, bullying or abuse, in the studio or in our comments. We may stop a recording or ask someone to leave.</p>
+
+  <h2 id="under-18s">{n('under-18s')}. Safeguarding and under-18s</h2>
+  <ul>
+    <li>Anyone under 18 needs a parent or guardian with them the whole time.</li>
+    <li>We need written consent from a parent or guardian before we record or show anyone under 18.</li>
+    <li>We don't share a child's school, address or other private details.</li>
+    <li>Adults can bring someone with them too. Just tell us beforehand.</li>
+    <li>If we're worried about a child, we'll report it. If a child is in immediate danger, call 999. GOV.UK explains <a href="https://www.gov.uk/report-child-abuse">how to report child abuse</a>.</li>
+  </ul>
+
+  <h2 id="filming">{n('filming')}. Being filmed or recorded</h2>
+  <ul>
+    <li>We tell guests what we're making and where it will be shown before we record.</li>
+    <li>You can ask us not to discuss a subject, and you can ask for a break at any time.</li>
+    <li>If you say something by mistake, tell us before the episode is published and we'll talk about taking it out.</li>
+    <li>If you want your number plate hidden, ask before we film.</li>
+    <li>If you hire the studio, you're responsible for getting permission from the people you film.</li>
+  </ul>
+
+  <h2 id="data">{n('data')}. Privacy and data</h2>
+  <p>We ask only for the details we need, and we don't sell them. Read our <a href="/privacy">privacy policy</a> to see what we collect and your rights. You can change your cookie choice on the <a href="/cookies">cookies page</a>.</p>
+  <p>If something goes wrong with your information and it could affect you, we'll tell you.</p>
+
+  <h2 id="images-and-ai">{n('images-and-ai')}. Images and AI</h2>
+  <p>We don't use AI to invent cars, people, reviews or quotes. AI tools did help to write our articles and build this website, and our photos are edited. Our <a href="/images-and-ai">images and AI page</a> says exactly how.</p>
+  <p>Search engines and AI assistants may read this website and link to it. Please ask before you reuse our photos.</p>
+
+  <h2 id="honest-content">{n('honest-content')}. Honest reviews and ads</h2>
+  <ul>
+    <li>Nobody can pay for a good review.</li>
+    <li>If we're paid, given something or lent something for a video or post, we'll label it as an ad, in line with <a href="https://www.gov.uk/government/publications/social-media-endorsements-guidance-for-content-creators/social-media-endorsements-being-transparent-with-your-followers">GOV.UK guidance for content creators</a>.</li>
+    <li>If we get a fact wrong, we'll correct it.</li>
+  </ul>
+
+  <h2 id="environment">{n('environment')}. Environment</h2>
+  <p>Cars burn fuel, and we don't claim to be green. Our page on <a href="/environmental-responsibility">cars and the environment</a> says what we can't claim and how to cut waste when you film.</p>
+
+  <h2 id="accessibility">{n('accessibility')}. Accessibility</h2>
+  <p>Our <a href="/accessibility">accessibility page</a> says what we've done to make this website easy to use, and what is left to do. If you have access needs for a visit, tell us before you book so we can give you an honest answer.</p>
+
+  <h2 id="conduct">{n('conduct')}. Code of conduct</h2>
+  <p>We expect anyone who works or records with us to:</p>
+  <ul>
+    <li>treat everyone with respect</li>
+    <li>follow these safety and safeguarding rules</li>
+    <li>keep unreleased cars, products and episodes private until they are public</li>
+    <li>ask before posting pictures from someone else's recording</li>
+    <li>ask before touching, sitting in or moving someone else's car</li>
+    <li>keep other people's private footage and details out of public AI tools</li>
+    <li>pay their own team fairly</li>
+  </ul>
+  <p>We'll stop working with anyone who ignores these.</p>
+
+  <h2 id="modern-slavery">{n('modern-slavery')}. Modern slavery</h2>
+  <p>We don't accept slavery, forced labour, child labour or human trafficking in our work or from our suppliers. People who work with us do so by choice, on agreed terms, and are free to leave.</p>
+  <p>If we have a concern about a supplier, we'll raise it, and we'll stop working with them if it isn't put right.</p>
+
+  <h2 id="bribery">{n('bribery')}. Bribery and raising concerns</h2>
+  <p>It's <a href="https://www.gov.uk/anti-bribery-policy">illegal to offer or accept a bribe</a>. We don't do either, and we don't take secret payments for coverage.</p>
+  <p>If you see something unsafe, unfair or illegal, tell us. We'll look into it, and nobody will be treated badly for speaking up honestly.</p>
+
+  <h2 id="complaints">{n('complaints')}. Complaints</h2>
+  <p>If you're unhappy with something, tell us what happened and what you'd like us to do.</p>
+  <ul>
+    <li>We'll reply within two working days to say we've got it.</li>
+    <li>We'll give you a full answer within 14 days, or tell you why it needs longer.</li>
+    <li>If it's about your personal information, you can also <a href="https://ico.org.uk/make-a-complaint/">complain to the Information Commissioner's Office</a>.</li>
+  </ul>
+  {site.email
+    ? <p>Email <a href={`mailto:${site.email}`}>{site.email}</a> with "Complaint" in the subject line.</p>
+    : <p>We can't receive messages through this website yet. We'll add an email address here before bookings open.</p>}
+
+  <h2 id="website">{n('website')}. Using this website</h2>
+  <p>Our <a href="/terms">terms of use</a> cover our words, photos, guides and links. Studio booking and cancellation terms will be added before bookings open.</p>
 </Policy>

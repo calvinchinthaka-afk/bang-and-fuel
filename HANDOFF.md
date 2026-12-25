@@ -161,6 +161,7 @@ Node v26 is installed with Homebrew. If `node` isn't found, run `export PATH=/op
 - **Articles** need `question`, `answer` (40 to 60 words) and `faqs` in the front matter. They fill the short answer, the Common questions section and the FAQ data for Google. Change `updated` only when the article really changes.
 - **FAQ questions** came from Google UK "People also ask" and search suggestions on 25 December 2026. Search Console and Google Ads were not available. Do not answer the same question on two pages.
 - **Policies:** `privacy`, `cookies`, `terms`, `accessibility` and `images-and-ai`, using `src/layouts/Policy.astro`. Update the date at the top of each file when it changes.
+- **`/policies`** follows the layout of chinthaka.co.uk/policies. Insurance, ICO registration, DBS and first aid details are left out until Calvin confirms them for Bang & Fuel.
 - **Footer links** live in `src/data/footer.ts`, which also feeds the site map page. Confirmed events go in `events` in `site.json`. The events and contact pages stay out of Google until there is an event or a working contact method.
 - `robots.txt` and `llms.txt` are generated from `src/pages/`.
 - Example episodes and products without a `buyUrl` only show on `npm run dev`. Prices containing `XXX` or `POA` show as "Price to be confirmed" or "Ask for a price".

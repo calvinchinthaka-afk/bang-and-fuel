@@ -29,6 +29,7 @@ ${posts.map((p) => `- [${p.data.title}](${url(`/journal/${p.id}/`)}): ${p.data.d
 
 ## Policies
 
+- [All policies](${url('/policies/')}): safety, cars in the studio, under-18s, being filmed, honest reviews, complaints and more
 - [Privacy](${url('/privacy/')})
 - [Cookies](${url('/cookies/')})
 - [Terms of use](${url('/terms/')})
